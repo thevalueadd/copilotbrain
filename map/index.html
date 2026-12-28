@@ -1,0 +1,623 @@
+<title>Copilot architecture map</title>
+<meta name="claude:search" content="An interactive network graph of how Microsoft 365 Copilot fits together: users, Copilot apps, Copilot in the Office apps, Copilot Studio, connections, model choice and the Foundry model catalogue. Product logos mark the main architecture pieces. Choose a design: a glowing JARVIS hologram, light Microsoft Fluent, an architect's blueprint, a quiet Obsidian graph, or a galaxy of stars. Spin it as a 3D sphere or switch to a flat map, and click nodes to see their links, licence tags, open research questions and official Microsoft documentation. Styled as a glowing holographic heads-up display, like an Obsidian graph view or a sci-fi command console.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, but an occasion feel by request: a holographic command console
+   IDEA a JARVIS-style hologram table projecting the architecture as a live linked-notes graph
+   PICTURE the full-screen force graph itself, the User as an arc reactor at its centre
+   COLOUR deep space #02070d, hologram cyan, with one colour per cluster and Iron Man red/gold as accents
+   TYPE Orbitron for titles and figures + Rajdhani for text
+   LAYOUT graph fills the screen; title top-left, filters bottom-left, detail panel right (bottom sheet on phones) */
+:root{color-scheme:dark;--bg:#02070d;--ink:#d8f6ff;--dim:#6f93a6;--cy:#39d5ff;--line:rgba(57,213,255,.18);--panel:rgba(4,18,30,.82);--red:#ff4d5e;--gold:#ffc145}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Rajdhani,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,#08243a 0%,#030c16 55%,#010407 100%)}
+#stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.25;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);pointer-events:none}
+#stage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(57,213,255,.035) 0 1px,transparent 1px 3px);pointer-events:none}
+svg#g{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+svg#g:active{cursor:grabbing}
+.link{stroke:var(--cy);stroke-opacity:.28;stroke-width:1.1;fill:none}
+.link.tbc{stroke-dasharray:4 4}
+.link.hot{stroke-opacity:.95;stroke-width:1.8;stroke-dasharray:6 6;animation:flow 1s linear infinite}
+.link.dim{stroke-opacity:.05}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.node circle.body{stroke-width:1.6;cursor:pointer}
+.node circle.halo{fill:none;stroke-opacity:.35}
+.node text{font:600 13px Rajdhani,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#02070d;stroke-width:4px;pointer-events:none}
+.node.hub text{font:700 13px Orbitron,sans-serif;letter-spacing:.02em}
+.node.dim{opacity:.14}
+.node.idim{opacity:.1!important}.link.idim{stroke-opacity:.03!important}
+#ilegend{position:fixed;left:max(32px,env(safe-area-inset-left,0px));bottom:30px;display:flex;flex-direction:column;gap:6px;font-size:14px;z-index:5}
+#ilegend div{min-height:34px;padding:0 12px;border:1px solid rgba(57,213,255,.35);border-radius:4px;background:var(--panel)}
+#ilegend .ih{border:0;background:none;padding:0;min-height:0;font-weight:700;letter-spacing:.04em}
+@media (max-width:760px){#ilegend{left:20px;right:20px;bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:row;overflow-x:auto}#ilegend div{flex:none}}
+#ilegend[hidden]{display:none}
+#ilegend div{display:flex;align-items:center;gap:8px}
+.node .flag{fill:var(--gold)}
+svg.far .node:not(.hub):not(.on) text{opacity:0}
+.node.back:not(.on) text{opacity:0}
+.node.mid:not(.hub):not(.on):not(.match) text{opacity:0}
+.node.planned circle.body{stroke-dasharray:3 3}
+.node.match circle.halo{stroke:var(--gold);stroke-opacity:1;stroke-width:2}
+.node.sel circle.halo{stroke-opacity:1;stroke-width:2.5}
+.frame{position:fixed;width:28px;height:28px;border:2px solid var(--cy);opacity:.6;pointer-events:none}
+.tl{top:calc(10px + env(safe-area-inset-top,0px));left:10px;border-right:0;border-bottom:0}
+.tr{top:calc(10px + env(safe-area-inset-top,0px));right:10px;border-left:0;border-bottom:0}
+.bl{bottom:10px;left:10px;border-right:0;border-top:0}
+.br{bottom:10px;right:10px;border-left:0;border-top:0}
+.top{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));left:max(32px,env(safe-area-inset-left,0px));right:max(32px,env(safe-area-inset-right,0px));pointer-events:none}
+.top>*{pointer-events:auto}
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;pointer-events:none}
+h1{font:800 clamp(22px,3vw,36px)/1.05 Orbitron,sans-serif;letter-spacing:-.01em;margin:0;color:#eafcff;text-shadow:0 0 18px rgba(57,213,255,.55)}
+.sub{color:var(--dim);font-weight:600;margin-top:4px}
+.stats{display:flex;gap:22px;pointer-events:none}
+.stat b{display:block;font:700 22px Orbitron,sans-serif;color:var(--cy);font-variant-numeric:tabular-nums}
+.stat span{color:var(--dim);font-size:13px}
+.stat.r b{color:var(--gold)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+input,button,select{font:600 15px Rajdhani,sans-serif;color:var(--ink);background:rgba(4,22,36,.8);border:1px solid rgba(57,213,255,.45);border-radius:4px;min-height:40px;padding:0 12px}
+input{font-size:16px;width:220px}
+input::placeholder{color:var(--dim)}
+button,select{cursor:pointer}
+select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+select option{color:#111;background:#fff}
+button:hover,input:focus{border-color:var(--cy);box-shadow:0 0 12px rgba(57,213,255,.35);outline:none}
+#bRes[aria-pressed=true],#bLic[aria-pressed=true],#bInt[aria-pressed=true],#bSph[aria-pressed=true]{background:rgba(255,193,69,.16);border-color:var(--gold);color:#ffe2a3}
+.legend{position:fixed;left:max(32px,env(safe-area-inset-left,0px));bottom:30px;display:flex;flex-direction:column;gap:6px;max-width:calc(100% - 64px)}
+.legend button{display:flex;align-items:center;gap:8px;min-height:34px;font-size:14px;background:rgba(2,10,18,.7);text-align:left}
+.legend button.off{opacity:.35}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor;background:currentColor}
+aside{position:fixed;top:calc(96px + env(safe-area-inset-top,0px));right:max(32px,env(safe-area-inset-right,0px));width:340px;max-height:calc(100% - 190px);overflow:auto;background:var(--panel);border:1px solid rgba(57,213,255,.4);border-radius:6px;padding:18px 20px;backdrop-filter:blur(6px);box-shadow:0 0 30px rgba(57,213,255,.12) inset}
+aside h2{font:700 20px/1.15 Orbitron,sans-serif;margin:4px 0 6px;color:#fff}
+aside .grp{font-weight:700;font-size:14px}
+aside p{margin:8px 0;color:#bfe3f0}
+aside h3{font:600 14px Rajdhani,sans-serif;color:var(--dim);margin:14px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;border:1px solid;border-radius:3px;padding:1px 7px}
+.res{border-left:3px solid var(--gold);padding:6px 10px;background:rgba(255,193,69,.08);color:#ffe2a3;margin:8px 0;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links button{min-height:32px;font-size:14px;padding:0 9px;display:flex;align-items:center;gap:6px}
+.close{float:right;min-height:30px;padding:0 9px;font-size:14px}
+.hint{color:var(--dim);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:4px}
+th,td{border:1px solid rgba(57,213,255,.25);padding:4px 6px;text-align:left}
+th{color:var(--dim);font-weight:600}
+td.q{color:var(--gold);text-align:center}
+.plogo{float:right;width:48px;height:48px;object-fit:contain;margin:0 0 6px 10px}
+.docs{display:flex;flex-direction:column;gap:6px}
+.docs a{color:#9fe9ff;text-decoration:none;border-left:2px solid rgba(57,213,255,.5);padding:4px 0 4px 10px;font-weight:600;line-height:1.3}
+.docs a:hover,.docs a:focus{color:#fff;border-left-color:var(--gold)}
+.docs small{display:block;color:var(--dim);font-weight:500;font-size:12px;overflow-wrap:anywhere}
+.note{position:fixed;right:max(32px,env(safe-area-inset-right,0px));bottom:30px;color:var(--dim);font-size:13px;text-align:right;pointer-events:none}
+
+/* Fluent theme: Microsoft-style light look over the same graph */
+body.fluent{--cy:#0f6cbd;--dim:#616161;--gold:#b35c00;--ink:#242424;color:#242424;font-family:"Segoe UI Variable","Segoe UI",Rajdhani,system-ui,sans-serif}
+.fluent #stage{background:radial-gradient(ellipse at 50% 45%,#ffffff 0%,#f3f6fb 55%,#e6ecf4 100%)}
+.fluent #stage::before{background-image:linear-gradient(rgba(0,120,212,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(0,120,212,.10) 1px,transparent 1px);opacity:.6}
+.fluent #stage::after{display:none}
+.fluent .frame{border-color:#0078d4;opacity:.35}
+.fluent h1{color:#242424;text-shadow:none;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.fluent .sub,.fluent .stat span,.fluent .note,.fluent .hint{color:#616161}
+.fluent .stat b{color:#0f6cbd;font-family:"Segoe UI",system-ui,sans-serif}
+.fluent .stat.r b{color:#b35c00}
+.fluent input,.fluent button,.fluent select{background:#fff;color:#242424;border:1px solid #d1d1d1;border-radius:6px;font-family:"Segoe UI",system-ui,sans-serif;font-size:14px}
+.fluent input::placeholder{color:#707070}
+.fluent button:hover,.fluent input:focus{border-color:#0078d4;box-shadow:0 0 0 1px #0078d4}
+.fluent #bRes[aria-pressed=true],.fluent #bLic[aria-pressed=true],.fluent #bInt[aria-pressed=true],.fluent #bSph[aria-pressed=true]{background:#ebf3fc;border-color:#0078d4;color:#0f548c}
+.fluent .legend button{background:rgba(255,255,255,.9)}
+.fluent .dot{box-shadow:none}
+.fluent aside{background:rgba(255,255,255,.94);border:1px solid #e0e0e0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.fluent aside h2{color:#242424;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.fluent aside p{color:#424242}
+.fluent aside h3{color:#616161}
+.fluent .res{background:#fff4ce;color:#5c4400;border-left-color:#b35c00}
+.fluent .docs a{color:#0f6cbd;border-left-color:#0078d4}
+.fluent .docs a:hover,.fluent .docs a:focus{color:#0f548c;border-left-color:#0f548c}
+.fluent .docs small{color:#616161}
+.fluent th,.fluent td{border-color:#e0e0e0}
+.fluent td.q{color:#b35c00}
+.fluent .link{stroke:#0078d4;stroke-opacity:.2}
+.fluent .link.hot{stroke-opacity:.9}
+.fluent .link.dim{stroke-opacity:.04}
+.fluent .node text{fill:#242424;stroke:#ffffff;font-family:"Segoe UI",system-ui,sans-serif}
+.fluent .node.hub text{font-family:"Segoe UI Semibold","Segoe UI",system-ui,sans-serif;font-weight:600}
+.fluent .node .flag{fill:#b35c00}
+.fluent .spin{stroke:#0078d4}
+
+/* Blueprint: an architect's drawing in white ink on engineering blue */
+body.blueprint{--cy:#ffffff;--dim:#b9cdf0;--gold:#ffe08a;--ink:#ffffff;font-family:"IBM Plex Mono",monospace}
+.blueprint #stage{background:#0d47a1}
+.blueprint #stage::before{background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;opacity:1;mask-image:none}
+.blueprint #stage::after{display:none}
+.blueprint .frame{border-color:#fff;opacity:.8;border-width:1px}
+.blueprint h1{font-family:"IBM Plex Mono",monospace;font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-shadow:none;color:#fff}
+.blueprint .stat b{font-family:"IBM Plex Mono",monospace;color:#fff}
+.blueprint .stat.r b{color:#ffe08a}
+.blueprint input,.blueprint button,.blueprint select{font-family:"IBM Plex Mono",monospace;font-size:13px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:0}
+.blueprint input::placeholder{color:#b9cdf0}
+.blueprint button:hover,.blueprint input:focus,.blueprint select:focus{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.blueprint #bRes[aria-pressed=true],.blueprint #bLic[aria-pressed=true],.blueprint #bInt[aria-pressed=true],.blueprint #bSph[aria-pressed=true]{background:#fff;color:#0d47a1;border-color:#fff}
+.blueprint .legend button{background:rgba(13,71,161,.85)}
+.blueprint .dot{box-shadow:none;border:1px solid #fff}
+.blueprint aside{background:rgba(13,71,161,.95);border:1px solid #fff;border-radius:0;box-shadow:6px 6px 0 rgba(255,255,255,.18);backdrop-filter:none}
+.blueprint aside h2{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.03em}
+.blueprint aside p{color:#e3ecff}
+.blueprint .res{background:rgba(255,224,138,.12);color:#ffe9a6;border-left-color:#ffe08a}
+.blueprint .docs a{color:#fff;border-left-color:#fff}
+.blueprint .docs small{color:#b9cdf0}
+.blueprint th,.blueprint td{border-color:rgba(255,255,255,.4)}
+.blueprint .link{stroke:#fff;stroke-opacity:.3;stroke-width:.8}
+.blueprint .link.hot{stroke-opacity:1;stroke-width:1.4}
+.blueprint .node text{fill:#fff;stroke:#0d47a1;font-family:"IBM Plex Mono",monospace;font-size:12px}
+.blueprint .node.hub text{font-family:"IBM Plex Mono",monospace;font-weight:600;text-transform:uppercase;font-size:12px}
+.blueprint .node circle.body{stroke-width:1.2}
+.blueprint .node circle.halo{stroke-dasharray:2 3}
+.blueprint .spin{stroke:#fff}
+/* Obsidian: a quiet, flat graph view like the note-taking app */
+body.obsidian{--cy:#a882ff;--dim:#8a8a8a;--gold:#e0af68;--ink:#dcddde;font-family:Inter,system-ui,sans-serif}
+.obsidian #stage{background:#1e1e1e}
+.obsidian #stage::before,.obsidian #stage::after,.obsidian .frame{display:none}
+.obsidian h1{font-family:Inter,system-ui,sans-serif;font-weight:700;text-shadow:none;color:#dcddde;letter-spacing:-.02em}
+.obsidian .stat b{font-family:Inter,system-ui,sans-serif;color:#a882ff}
+.obsidian .stat.r b{color:#e0af68}
+.obsidian input,.obsidian button,.obsidian select{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;background:#2b2b2b;color:#dcddde;border:1px solid #3f3f3f;border-radius:6px}
+.obsidian button:hover,.obsidian input:focus,.obsidian select:focus{border-color:#a882ff;box-shadow:none}
+.obsidian #bRes[aria-pressed=true],.obsidian #bLic[aria-pressed=true],.obsidian #bInt[aria-pressed=true],.obsidian #bSph[aria-pressed=true]{background:#3d3459;border-color:#a882ff;color:#e6dcff}
+.obsidian .legend button{background:#262626}
+.obsidian .dot{box-shadow:none}
+.obsidian aside{background:#262626;border:1px solid #363636;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:none}
+.obsidian aside h2{font-family:Inter,system-ui,sans-serif;color:#dcddde}
+.obsidian aside p{color:#bababa}
+.obsidian .res{background:rgba(224,175,104,.1);color:#f0d3a6;border-left-color:#e0af68}
+.obsidian .docs a{color:#b8a4ff;border-left-color:#7f6df2}
+.obsidian .docs small{color:#8a8a8a}
+.obsidian th,.obsidian td{border-color:#3f3f3f}
+.obsidian .link{stroke:#5a5a5a;stroke-opacity:.55;stroke-width:.8}
+.obsidian .link.hot{stroke:#a882ff;stroke-opacity:1;stroke-dasharray:none;animation:none;stroke-width:1.4}
+.obsidian .link.dim{stroke-opacity:.12}
+.obsidian .node text{fill:#bababa;stroke:#1e1e1e;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:500}
+.obsidian .node.hub text{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:#dcddde}
+.obsidian .node circle.body{stroke-width:0}
+.obsidian .node.on circle.body,.obsidian .node.sel circle.body{stroke:#a882ff;stroke-width:2}
+.obsidian .spin{display:none}
+/* Galaxy: the brain as a constellation of glowing stars in deep space */
+body.galaxy{--cy:#c9a7ff;--dim:#9a8fc7;--gold:#ffd36e;--ink:#f3eeff;font-family:Sora,system-ui,sans-serif}
+.galaxy #stage{background:radial-gradient(ellipse at 30% 35%,rgba(120,60,200,.35),transparent 55%),radial-gradient(ellipse at 75% 70%,rgba(40,90,200,.3),transparent 55%),radial-gradient(ellipse at 50% 50%,#120634 0%,#07021a 60%,#020008 100%)}
+.galaxy #stage::before{background-image:radial-gradient(1px 1px at 12px 18px,#fff,transparent),radial-gradient(1px 1px at 87px 64px,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 150px 120px,#fff,transparent),radial-gradient(1px 1px at 40px 170px,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 190px 30px,rgba(200,220,255,.9),transparent),radial-gradient(1px 1px at 110px 200px,rgba(255,230,255,.7),transparent);background-size:220px 220px;opacity:.7;mask-image:none}
+.galaxy #stage::after{display:none}
+.galaxy .frame{border-color:#c9a7ff;opacity:.45}
+.galaxy h1{font-family:Sora,system-ui,sans-serif;font-weight:700;color:#fff;letter-spacing:-.02em;text-shadow:0 0 24px rgba(201,167,255,.7)}
+.galaxy .stat b{font-family:Sora,system-ui,sans-serif;color:#c9a7ff}
+.galaxy .stat.r b{color:#ffd36e}
+.galaxy input,.galaxy button,.galaxy select{font-family:Sora,system-ui,sans-serif;font-size:14px;background:rgba(20,10,51,.75);color:#f3eeff;border:1px solid rgba(201,167,255,.4);border-radius:999px;padding:0 16px}
+.galaxy select{padding-right:32px}
+.galaxy button:hover,.galaxy input:focus,.galaxy select:focus{border-color:#d48cff;box-shadow:0 0 14px rgba(212,140,255,.45)}
+.galaxy #bRes[aria-pressed=true],.galaxy #bLic[aria-pressed=true],.galaxy #bInt[aria-pressed=true],.galaxy #bSph[aria-pressed=true]{background:rgba(212,140,255,.22);border-color:#d48cff;color:#fff}
+.galaxy .legend button{background:rgba(12,5,35,.7)}
+.galaxy aside{background:rgba(14,6,40,.82);border:1px solid rgba(201,167,255,.35);border-radius:18px;box-shadow:0 0 40px rgba(140,80,255,.18)}
+.galaxy aside h2{font-family:Sora,system-ui,sans-serif}
+.galaxy aside p{color:#d9d0f5}
+.galaxy .res{background:rgba(255,211,110,.1);color:#ffe7b0;border-left-color:#ffd36e}
+.galaxy .docs a{color:#cdb6ff;border-left-color:#d48cff}
+.galaxy .docs small{color:#9a8fc7}
+.galaxy th,.galaxy td{border-color:rgba(201,167,255,.3)}
+.galaxy .link{stroke:#b98cff;stroke-opacity:.22}
+.galaxy .link.hot{stroke:#ffd6ff;stroke-opacity:.95}
+.galaxy .node text{fill:#f3eeff;stroke:#07021a;font-family:Sora,system-ui,sans-serif;font-size:12px}
+.galaxy .node.hub text{font-family:Sora,system-ui,sans-serif;font-weight:600}
+.galaxy .spin{stroke:#ffd6ff}
+@media(max-width:760px){
+.top{left:20px;right:20px;top:calc(18px + env(safe-area-inset-top,0px))}.sub{font-size:14px}.stats{display:none}
+.stats{gap:16px}.stat b{font-size:18px}
+.tools{margin-top:10px}button{min-height:40px}
+input{width:160px}
+.legend{left:20px;right:20px;bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:row;overflow-x:auto;max-width:none;padding-bottom:4px}
+.legend button{flex:none}
+aside{left:12px;right:12px;width:auto;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:46%}
+.note{display:none}
+}
+@media(prefers-reduced-motion:reduce){.link.hot{animation:none}.spin{display:none}}
+</style>
+
+<div id="stage"><svg id="g" role="img" aria-label="Network graph of the Copilot architecture"></svg></div>
+<i class="frame tl"></i><i class="frame tr"></i><i class="frame bl"></i><i class="frame br"></i>
+
+<div class="top"><header>
+  <div><h1>Copilot architecture map</h1><div class="sub">Microsoft AI · working draft · 28 December 2026 · model hosting levels</div></div>
+  <div class="stats"><div class="stat"><b id="sN">0</b><span>nodes</span></div><div class="stat"><b id="sL">0</b><span>links</span></div><div class="stat r"><b id="sR">0</b><span>to research</span></div></div>
+</header>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="Find a node…" aria-label="Find a node">
+  <button id="bRes" aria-pressed="false">Research flags</button>
+  <select id="selTheme" aria-label="Design"><option value="jarvis">JARVIS</option><option value="fluent">Fluent</option><option value="blueprint">Blueprint</option><option value="obsidian">Obsidian</option><option value="galaxy">Galaxy</option></select>
+  <button id="bSph" aria-pressed="true">Sphere view</button>
+  <button id="bLic" aria-pressed="false">Licence view</button>
+  <button id="bInt" aria-pressed="false">Integration view</button>
+  <button id="bFit">Reset view</button>
+</div></div>
+
+<div class="legend" id="legend"></div>
+<div id="ilegend" hidden></div>
+
+<aside id="panel"></aside>
+<div class="note">Drag to spin or move · scroll to zoom · click a node to open it<br>Dashed lines and rings: to confirm or still to build</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const G={
+ core:{n:'User',c:'#fff1c2'},
+ app:{n:'Copilot app',c:'#39d5ff'},
+ m365:{n:'Copilot in Microsoft 365',c:'#5b8cff'},
+ studio:{n:'Copilot Studio',c:'#b07bff'},
+ data:{n:'Data sources',c:'#3ff0b0'},
+ models:{n:'Model choice',c:'#ffc145'},
+ foundry:{n:'Foundry',c:'#ff4d5e'},
+ admin:{n:'Admin and security',c:'#dfe9f2'},
+ hybrid:{n:'Hybrid intelligence',c:'#ff9f43'}
+};
+const L={m365:['Microsoft 365 Copilot licence','#39d5ff'],chat:['Copilot Chat (basic)','#3ff0b0'],credits:['Copilot credits','#ffc145'],foundry:['Azure consumption','#ff4d5e'],core:['Included with Microsoft 365 (core)','#b6f36a'],sep:['Separate licence','#8aa3b3'],cpc:['Copilot+ PC required','#ff9f43'],frontier:['Frontier (early access)','#c792ff'],miq:['Microsoft IQ','#7cf7ff'],preview:['Private preview','#ff7ad9'],us:['US only','#ffffff']};
+const N=[
+['User','core','Starting point of the map. Every person reaches Copilot through one of the branches below.'],
+['Copilot App','app','The standalone Copilot app, available on three surfaces. The Microsoft 365 Copilot app has been renamed the Microsoft Copilot app (rolling out from August 2026); Microsoft\'s own pages still mix the old and new names.',['m365']],
+['Windows','app','Copilot app on Windows.',['m365']],
+['Browser','app','Copilot app in the browser.',['m365']],
+['Mobile','app','Copilot app on phones and tablets, including iPad.',['m365']],
+['Chat','app','Chat in the Copilot app.',['chat', 'm365']],
+['Cowork','app','Cowork in the Copilot app. Uses data sources, Work IQ, MCP servers, skills, workflows and model choice. Needs a Microsoft 365 Copilot licence; usage is billed in Copilot credits, priced from model use, context retrieval, tool calls and runtime.',['m365','credits']],
+['Code','app','Code in the Copilot app. Offers model choice. Publishes single HTML pages to OneDrive, hosts app data in SharePoint, and publishes wider solutions to the Copilot Managed Runtime. Needs the licence; usage is billed in Copilot credits.',['m365','credits']],
+['Autopilots','app','A persistent personal agent. Runs in a cloud computer, not on your device, so no Copilot+ PC is needed. Needs a Microsoft 365 Copilot licence plus Copilot credits (the licence does not include Autopilot usage), Frontier enrolment, an Entra Agent ID, and an MXC isolated environment (Intune Plan 1 or E3). Offers model choice.',['m365','credits','us']],
+['Workflows','app','Workflows in the Copilot app (also shown as automations). Cowork links here.',['m365']],
+['Workspaces','app','Bring files together from several locations, such as OneDrive and SharePoint, and chat with them while they stay in their original source. Evolved from Copilot Notebooks: Frontier from November 2026, worldwide rollout from December 2026. Copilot Chat users get limited capabilities.',['m365']],
+['Plugins','app','Bridges the Copilot app to data sources and agents. Skills plug in here. Forms a triangle with Agents: agents show in plugins and also have their own tab.',['m365']],
+['Home','app','Home in the Copilot app. Generally available since 17 November 2026.',['m365']],
+['Today','app','Command centre for mail, calendar, Teams, meetings and tasks, in the Copilot app and Outlook.',['m365','preview']],
+['Memory','app','Memory in the Copilot app. Work IQ MCP exposes the user memory profile to authorised agents, read-only (rolling out December 2026). Not described as part of Work IQ itself.',['m365']],
+['Skills','app','Reusable procedures in the open Agent Skills format (a SKILL.md file plus optional scripts and references), loaded only when needed. One skill can run across Copilot Chat, Cowork, Word, Excel and PowerPoint, Copilot Studio agents, Foundry agents (managed skills in preview), Agent Framework and GitHub Copilot. Shared through plugins and the Microsoft Plugin Registry.',['m365']],
+['Copilot in M365 Apps','m365','Copilot inside the Office applications. Microsoft lists Word, Excel, PowerPoint, OneNote, Outlook, Teams and SharePoint.',['m365']],
+['Word','m365','Copilot in Word.',['m365']],
+['Excel','m365','Copilot in Excel.',['m365']],
+['PowerPoint','m365','Copilot in PowerPoint.',['m365']],
+['Teams','m365','Copilot in Teams chats, channels, meetings, calls and Rooms, plus the Facilitator and Channel Agent. Intelligent recap and live translated captions also come with Teams Premium. Also an internal publishing channel for Studio agents, and part of Work IQ.',['m365'],0],
+['Transcription','m365','Teams meeting transcription. Feeds Work IQ.',['sep']],
+['Recap','m365','Teams meeting recap. Feeds Work IQ.',['m365']],
+['Facilitator','m365','Facilitator agent in Teams meetings. Teams only.',['m365']],
+['Channel Agent','m365','Microsoft agent in Teams channels. Teams only.',['m365']],
+['Interpreter','m365','Live interpretation in Teams. Teams only. Simultaneous interpretation: 20 hours per person per month included with the licence. Consecutive interpretation is billed separately, in Copilot credits.',['m365','credits']],
+['Agents in Chat and Group Chat','m365','Agents working in Teams 1:1 and group chats. Teams only.',['m365']],
+['Whiteboard','m365','Copilot in Whiteboard: suggest, categorise and summarise ideas, in the app, browser, iPad and Teams. Needs the Microsoft 365 Copilot licence.',['m365']],
+['OneNote','m365','Copilot in OneNote.',['m365']],
+['Agent Mode','m365','Agent mode in Word, Excel and PowerPoint, with model choice.',['m365']],
+['Copilot Chat','m365','Basic tier is grounded in Web IQ only, with Outlook as an exception, where unlicensed users can ask about their inbox, calendar and meetings. Since 15 April 2026, basic users in tenants of more than 2,000 people no longer get Copilot inside Word, Excel, PowerPoint or OneNote. On the full licence it reaches Work IQ.',['chat','m365']],
+['Copilot Studio','studio','Build agents. Linked to Power Platform. Bring your own model: Foundry-hosted models can be used in Studio agents. The Microsoft 365 Copilot licence lets you build agents on the Microsoft Copilot harness, but agents running on that harness use Copilot credits. Licensed users running agents in Copilot Chat, Teams or SharePoint are not charged for answers or Graph grounding. Everything else is billed in Copilot credits.',['m365','credits']],
+['Power Platform','studio','Power Apps and Power Automate alongside Studio. Managed from the admin centre: environments, connectors, Dataverse and the Copilot Managed Runtime.',['sep']],
+['Environments','studio','Power Platform environments, managed from the admin centre.',['sep']],
+['Power Platform Connectors','studio','More than 1,000 prebuilt connectors to third-party and Microsoft services, shared by Power Apps, Power Automate, Copilot Studio and Azure Logic Apps. Standard connectors are covered by Microsoft 365 licences; premium connectors need Power Apps or Power Automate Premium. Some are MCP server connectors. A type of data source, managed from the admin centre.',['sep']],
+['Custom Connectors','studio','Your own connector to any public API or one you host, for services the prebuilt connectors don’t cover. Counts as premium. Can be submitted for Microsoft certification.',['sep']],
+['On-premises Data Gateway','studio','Lets connectors reach data and systems on your own network, such as SQL Server or file shares, without moving them to the cloud.',['sep']],
+['Power Platform Data Policies','studio','Admin rules in the Power Platform admin centre for which connectors each environment can use: business, non-business or blocked, and business and non-business connectors can’t mix. Also governs Copilot Studio agents, including skills, HTTP requests, channels and MCP tools. Separate from Purview DLP.',['sep']],
+['Dataverse','studio','Power Platform data store.',['sep']],
+['Copilot Managed Runtime','studio','Generally available. Run code inside your Microsoft 365 tenant with sharing, live data connections and IT governance. Publish from Copilot Code, Cowork, Copilot Studio, Lovable or the SDK. Managed through Copilot credits and Power Platform environment routing.',['credits']],
+['Power Apps','studio','Part of Power Platform.',['sep']],
+['Power Automate','studio','Part of Power Platform.',['sep']],
+['Agents (Studio)','studio','Agents built in Copilot Studio: harness, tools, connections, publishing and model choice.',['m365', 'credits']],
+['Harness Types','studio','Three harnesses: Microsoft Copilot, Customer Conversation and standard. See the comparison below.',['m365','credits']],
+['Standard Harness','studio','Rule-based agents and structured conversations. Follows the topics and rules you define, and draws on your prompt library and enterprise knowledge. Billed under standard harness licensing; licensed users running agents in Copilot Chat, Teams or SharePoint are not charged for answers or Graph grounding.',['m365','credits']],
+['Microsoft Copilot Harness','studio','Complex multi-step business processes. Reasons through a goal on its own, retries automatically, works with Word, Excel, PowerPoint and PDF files, and has skills and memory. Can call connectors, knowledge, MCP and connected agents. The licence lets you build on it; agents and workflows on it use Copilot credits.',['m365','credits']],
+['Customer Conversation Harness','studio','Customer-facing, contact-centre style agents over voice and chat. Multi-agent, escalates to a human. Has skills and memory. Publishes to website chat or a phone number. Billed in Copilot credits.',['credits']],
+['Tools','studio','The doing side: tools let agents act and write back to systems, so they matter for governance.',['m365', 'credits']],
+['Publishing','studio','Where Studio agents can be published.',['m365', 'credits']],
+['Internal Channels','studio','Publishing inside Microsoft.'],
+['External Channels','studio','Publishing outside Microsoft. Available in the new agents experience: demo website and web app; MCP client and A2A client in preview. Native apps, messaging (Facebook, WhatsApp, Slack, Telegram and others), Twilio, email and contact centres are listed but not yet available there.',0],
+['M365 Copilot (channel)','studio','Publish agents into Microsoft 365 Copilot.'],
+['SharePoint','data','Part of Work IQ. Internal publishing channel for Studio agents, and where Copilot Code apps can host their data.',['sep']],
+['OneDrive','data','Part of Work IQ. Copilot Code can publish single HTML pages here.',['sep']],
+['Websites','studio','External publishing channel.'],
+['Custom Apps','studio','External publishing channel.'],
+['Messaging Channels','studio','External publishing, such as WhatsApp or Facebook.'],
+['Data Sources','data','The hub for every data source: Work IQ, Web IQ, Fabric IQ, Foundry IQ, MCP servers, APIs and Power Platform connectors. Studio knowledge sources fold in here.'],
+['Work IQ','data','Grounding for everything on the full licence. Draws on Outlook, OneDrive, SharePoint, Teams and meeting transcripts and recaps, and knows about your agents. Also draws on Dynamics 365 and Power Apps data in Dataverse, and external data through Copilot connectors, Power Platform connectors and federated connectors.',['m365', 'miq']],
+['Web IQ','data','Web grounding. Copilot Chat on the basic tier reaches the web only (Outlook is an exception).',['chat','m365','miq']],
+['Fabric IQ','data','Fabric data as a source.',['sep', 'miq']],
+['Foundry IQ','data','Foundry knowledge as a source.',['foundry', 'miq']],
+['Microsoft IQ','data','The family of IQ data sources: Work IQ, Web IQ, Fabric IQ and Foundry IQ.',['m365', 'miq']],
+['Outlook','data','Mail and calendar, part of Work IQ.',['m365']],
+['Work IQ Extensibility','data','Extend Work IQ through A2A (agent to agent), the REST API, Work IQ MCP, Copilot connectors and the Work IQ CLI.',0],
+['Work IQ API','data','Reach Work IQ through an API.',['credits']],
+['Work IQ MCP','data','Reach Work IQ through the Model Context Protocol.',['credits']],
+['Copilot Connectors','data','Index non-Microsoft data into Microsoft Graph so Copilot can search and ground on it. Feeds Work IQ. Different from Power Platform connectors, which give agents actions to take.',['m365']],
+['Microsoft MCP Servers','data','MCP servers built by Microsoft, such as Work IQ MCP and Dataverse.'],
+['Third-party MCP Servers','data','MCP servers from partners and vendors.'],
+['Custom MCP Servers','data','MCP servers your organisation builds.'],
+['External Solutions','data','Systems outside Microsoft that use Work IQ through its API or MCP.'],
+['MCP Servers','data','Model Context Protocol servers: Microsoft-built, third-party and custom. Governed in Agent 365, authenticated through Entra, and the way outside tools reach in. Kept separate from Work IQ on purpose.'],
+['APIs','data','Copilot Studio agent tools come in three types: Power Platform connectors, MCP servers and workflows.',0],
+['Agents','data','All agents. Registered and governed in Agent 365, built with Agent Builder or Copilot Studio, with their own tab in the Copilot app.',['m365']],
+['Agent Builder','data','Build agents inside Copilot.',['m365']],
+['Model Choice','models','One shared node: model choice appears almost everywhere. Premium models vary by service, so they are not tagged individually. How a model is governed depends on its hosting level, not its name: see Model Hosting Levels.',['m365']],
+['Auto','models','Microsoft picks the model.',['m365']],
+['Model Hosting Levels','models','Microsoft classifies every AI provider into one of three levels, and the level, not the model name, decides which terms apply. 1) Hosted and operated by Microsoft: on Azure under Microsoft’s DPA and Product Terms, data does not leave Microsoft. 2) Microsoft subprocessor: a third party handles data on Microsoft’s behalf, still under Microsoft’s DPA, Product Terms and enterprise data protection, switched on by admins. 3) Independent processor: the provider’s own terms, outside Microsoft’s DPA, only if admins turn it on. Foundry is separate: models sold directly by Azure, or by partners under their own terms.',0],
+['Anthropic Models','models','In Copilot, Anthropic is a Microsoft subprocessor (since 7 January 2026), under Microsoft’s DPA and Product Terms; admins turn it on in the Microsoft 365 admin centre. Processing moves inside the EU Data Boundary from December 2026. In Foundry, Anthropic is the seller and an independent processor under its own terms, whether hosted on Azure or on Anthropic’s infrastructure.',['m365', 'foundry']],
+['OpenAI Models','models','In Copilot, mostly hosted and operated by Microsoft in Azure, so data does not leave Microsoft. Models operated by OpenAI itself run as a Microsoft subprocessor, with their own admin setting. In Foundry, sold directly by Azure under Microsoft Product Terms.',['m365', 'foundry']],
+['xAI Grok','models','In Copilot model choice beyond the Frontier programme: admin setting rolling out from 15 December 2026 (off by default, on by default from 21 January 2027). Usage is billed in Copilot credits. Also hosted in Foundry.',['m365','credits','foundry'],'Confirm Grok’s hosting level in Copilot: hosted by Microsoft, subprocessor or independent processor.'],
+['Foundry Model Catalogue','foundry','11,000+ models, all hosted in Foundry. Copilot Studio consumes them from there. Charged per token on consumption. Providers include Microsoft, OpenAI, Anthropic, xAI, Meta, Mistral AI, Cohere, Hugging Face, NVIDIA, Stability AI and Black Forest Labs.',['foundry']],
+['Microsoft MAI Models','foundry','Microsoft AI’s own model family across reasoning, coding, image, voice and transcription. Hosted and operated by Microsoft, so data does not leave Microsoft. Already inside Copilot features such as image generation in Copilot and PowerPoint, and in GitHub Copilot; sold directly by Azure in Foundry, with speech models also in Azure Speech. Several are still in preview, and none are open source.',['foundry'],'Watch whether MAI models become selectable in Copilot model choice; for now they power features in the background.'],
+['Meta Models','foundry','Hosted in Foundry.',['foundry']],
+['Hugging Face Models','foundry','Hosted in Foundry.',['foundry']],
+['Mistral AI Models','foundry','Mistral models are available in Copilot Studio, and a Mistral model is rolling out through Cowork for Frontier customers from mid-December 2026, billed in Copilot credits. In Copilot, Mistral AI is a Microsoft subprocessor. Also hosted in Foundry.',['m365','credits','foundry']],
+['Cohere Models','foundry','Hosted in Foundry.',['foundry']],
+['NVIDIA Models','foundry','Hosted in Foundry.',['foundry']],
+['Stability AI Models','foundry','Hosted in Foundry.',['foundry']],
+['Black Forest Labs Models','foundry','Hosted in Foundry. Its image models are one of Microsoft’s named examples of models hosted and operated by Microsoft in Copilot.',['foundry']],
+['Guardrails','foundry','Customise model and agent safety in Foundry. Content filters for hate, sexual, self-harm and violence, each set stricter or looser. Also covers prompt attacks, indirect attacks, protected material, personal data and task adherence. Agents can have guardrails on tool calls. Choose to annotate, or annotate and block.',['foundry']],
+['Sovereignty','foundry','Choose where a model is hosted and where processing happens, so organisations with data residency requirements keep AI workloads in-region.',['foundry']],
+['Foundry Agent Service','foundry','A managed platform to build, deploy and scale agents (prompt agents and hosted agents), using any framework and any model in the catalogue. Handles conversations, tool calls, identity and safety. You pay for the models and tools agents use.',['foundry']],
+['Model Router','foundry','Generally available. A trained model that routes each prompt in real time to the best-fit model, balancing cost, performance and quality. Deployed like any Foundry model, and works in Agent Service.',['foundry']],
+['Observability and Evaluations','foundry','Tracing, monitoring and evaluation in one data model, with Application Insights and OpenTelemetry. The agent optimiser (preview) suggests better instructions, tools and model choices.',['foundry']],
+['Foundry Control Plane','foundry','Fleet-wide governance and monitoring for agents, models and tools across Foundry projects, including first- and third-party agents. Brings together controls, observability, security (Defender and Purview) and fleet operations. Priced on observability, guardrails and security usage.',['foundry']],
+['Foundry Tools','foundry','The Foundry tool catalog (generally available): built-in tools, catalogue tools including MCP servers, and your own custom tools. Toolbox shares a curated set of tools through one MCP endpoint.',['foundry']],
+['AI FinOps','foundry','Plan, track, control and optimise AI spend in the Foundry portal and Azure Cost Management. Cost by project, agent and model deployment, ready for chargeback. Cost controls (preview) alert or block at a budget. The open-source FinOps toolkit adds reports and an agent plugin.',['foundry']],
+['Agent 365 Cost Management','admin','Spending policies and alerts at tenant, group, user, agent and environment level; dashboards by user, group, feature and model family; choose which model families each group can use, including what Auto picks in Cowork; charge usage back to Azure subscriptions; route credit requests to tools such as ServiceNow. Core for Microsoft agents, premium for non-Microsoft agents and services.',['core','sep']],
+['Agent 365 Business Analytics','admin','Shows where AI spend delivers value: usage, spend forecasting and recommendations, with assisted hours, assisted value, success rate and satisfaction by use case. Covers Microsoft and non-Microsoft AI. Filter by organisation, gather feedback through Pulse, and export to Fabric, Power BI or MCP. Needs at least one Microsoft 365 Copilot licence in the tenant.',['core','sep','frontier'],'Confirm the licensing once it leaves Frontier.'],
+['Agent Registry','admin','Every agent in one inventory in the Microsoft 365 admin centre: owner, usage, permissions and risk signals. Connected Platforms sync agents from non-Microsoft platforms; multi-tenant management covers several tenants. Graph API access is premium.',['core', 'sep']],
+['Agent Map','admin','Premium. A visual map of agent connections, usage, behaviour and relationships across the tenant, grouped by platform.',['sep']],
+['Tools Registry','admin','Core. Microsoft, third-party and custom plugins, skills and MCP servers in one registry. Admins control which tools Copilot and Microsoft agents can use tenant-wide, and can block MCP servers.',['core']],
+['Entra Agent ID','admin','Each agent gets its own Entra identity for access and lifecycle (core). Premium adds access packages, sponsor-driven lifecycle workflows, and Conditional Access and identity protection for agents.',['core', 'sep']],
+['Agent Governance','admin','Approve, publish, deploy, block, delete, assign and reassign owners (core). Premium adds condition-based lifecycle rules and policy templates. Purview keeps audit records of agent activity.',['core', 'sep']],
+['Agent 365 SDK','admin','Core. For building agents that plug into Agent 365: identity, governed MCP tooling (including Work IQ) and notifications, with observability through OpenTelemetry.',['core']],
+['Enterprise Data Protection','admin','The green shield across all Copilots. About where the Copilot tooling and models run, not about your data or what it connects to. This is where localised processing and retention commitments come from, such as GDPR and other national requirements. Stands on its own.'],
+['Copilot Control System','admin','Microsoft\'s framework of admin controls for Copilot and agents, in three pillars: security and governance; management controls (licensing and metering, agent lifecycle, customisation); and measurement and reporting. Lives mainly in the Microsoft 365 admin centre, Power Platform admin centre and Copilot Studio.',['m365']],
+['Copilot Credits','admin','The common currency for agents since 1 September 2025 (previously messages), shared across eligible services. One Copilot credit is US$0.01 at the pay-as-you-go rate. Buy pay-as-you-go (flexible, no commitment) or as prepaid credits (annual, lowest per-credit cost), with the same controls. Microsoft\'s Copilot Credits Guide names what drives consumption: models, context, tools and runtime (Microsoft\'s billing slide calls runtime orchestration). Pays for Cowork, Code, Autopilot, consecutive Interpreter, Copilot Managed Runtime, the Work IQ API and MCP, Grok and Mistral models, and Studio usage beyond the licence.',['credits']],
+['Credits: Models','admin','Credit consumption driver: the AI models chosen for each task.',['credits']],
+['Credits: Context','admin','Credit consumption driver: context retrieval.',['credits']],
+['Credits: Runtime','admin','Credit consumption driver: the managed cloud orchestration that runs agents and keeps them working, including long-running tasks.',['credits']],
+['Credits: Tools','admin','Credit consumption driver: actions the system takes to get work done, such as tool calls.',['credits']],
+['Agent 365','admin','The registry of every agent: Microsoft, partner, your own and other platforms, plus Autopilot. Shows risk signals from Entra, Defender and Purview, and manages spend in Copilot credits. Two tiers: core capabilities are included with Microsoft cloud subscriptions (registry, Entra Agent ID, Tools Registry, basic governance and Microsoft-agent cost management). Premium needs the Agent 365 licence: US$15 per user per month standalone, or included in Microsoft 365 E7. Licensed per user (the people who use, own or sponsor agents); agents need no licence of their own. Works best with E5.',['core','sep']],
+['Microsoft Agents','admin','Agents built by Microsoft: Researcher, Analyst, Visual Creator, Idea Coach, Writing Coach, Prompt Coach, Learning Coach and Career Coach. In Teams: Facilitator and Channel Agent. Plus role-based agents for Sales, Service, Finance and Legal.',['m365']],
+['Third-party Agents','admin','Agents from partners.'],
+['Purview','admin','Data security and compliance for Copilot: DSPM for AI, auditing, data classification, sensitivity labels, encryption, DLP, Insider Risk Management, communication compliance, eDiscovery, retention and Compliance Manager. Links to the admin centre, Work IQ and Agent 365.',['sep']],
+['DLP','admin','Purview data loss prevention.',['sep']],
+['Sensitivity Labels','admin','Purview sensitivity labels.',['sep']],
+['SharePoint Advanced Management','admin','Oversharing controls in the Copilot admin area. Key to tidy up before rollout.',['m365']],
+['Usage Analysis','admin','Readiness and Usage reports in the Microsoft 365 admin centre; Copilot Dashboard and Copilot Analytics in Viva Insights; Copilot activity in the Purview audit log; Studio consumption in the Power Platform admin centre; per-agent analytics in Copilot Studio.',['m365']],
+['Viva Insights','admin','User analytics, including the Copilot Analytics dashboard.',['sep']],
+['Dynamics 365','studio','Business apps. Customer engagement apps such as Sales and Customer Service run on Dataverse; Finance and Supply Chain have their own database and integrate with Dataverse.',['sep']],
+['Copilot for Sales','admin','Role-based Microsoft agent for sellers. Included with the Microsoft 365 Copilot licence.',['m365']],
+['Copilot for Service','admin','Role-based Microsoft agent for service teams. Included with the Microsoft 365 Copilot licence.',['m365']],
+['Copilot for Finance','admin','Role-based Microsoft agent for finance teams. Included with the Microsoft 365 Copilot licence.',['m365']],
+['Copilot for Legal','admin','Generally available since 15 October 2026, with more than 20 legal skills: a legal plugin in Word (on by default) and a plugin in Cowork. Included with a Microsoft 365 Copilot commercial licence; Cowork use draws on Copilot credits.',['m365']],
+['Entra','admin','Identity, including identities for agents, and conditional access.',['sep']],
+['Intune','admin','Device management. MXC agent activity can connect to Intune, alongside Agent 365.',['sep']],
+['Hybrid Intelligence','hybrid','Microsoft Windows strategy announced 7 October 2026: run AI locally on the PC or in the cloud, wherever each task fits best, under user and IT control. Not linked to the main Copilot surfaces yet.',['cpc'],'Microsoft 365 Copilot has not been named yet. Watch for that.'],
+['Copilot+ PC','hybrid','Device requirement: an NPU of 40+ TOPS and 16 GB of RAM. Local Copilot context, actions and models are for Copilot+ PCs, so not every Windows device can do this.',['cpc']],
+['Windows 11','hybrid','Runs local agents and apps in Microsoft Execution Containers.'],
+['MXC','hybrid','Microsoft Execution Containers. Generally available on Windows 11. Organisations set which files and networks an agent can reach, enforced at runtime. Three modes: Enforcement, Learning and Permissive. Also the isolated environment Autopilot needs. Intune policy for MXC containers and Agent 365 on-device controls are both announced as coming soon, with no date.',0,'Watch for dates for Intune policy and Agent 365 controls.'],
+['Local Agents','hybrid','Agents that run locally on the PC, isolated inside an MXC container.'],
+['Local Apps','hybrid','Apps you build that run locally on the PC, isolated inside an MXC container.'],
+['Local Models','hybrid','On-device models. Windows ML adds llama.cpp support across GPU, NPU and CPU.',['cpc']],
+['GitHub HydraFusion','hybrid','Routes GitHub Copilot work between cloud and on-device models. Experimental preview in the GitHub Copilot app, GitHub Copilot CLI and Visual Studio Code.'],
+['Defender','admin','Threat detection and protection, including for agents.',['sep'],'Upskill on Defender for agents.']
+].map(([id,g,d,lic,res,planned])=>({id,g,d,lic:lic||[],res:res||'',planned:!!planned}));
+const E=`User>Copilot App|User>Copilot in M365 Apps|User>Copilot Studio|User>Agents|User>Data Sources|Copilot App>Windows|Copilot App>Browser|Copilot App>Mobile|Copilot App>Chat|Copilot App>Cowork|Copilot App>Code|Copilot App>Autopilots|Copilot App>Workflows|Copilot App>Workspaces|Copilot App>Plugins|Cowork>Model Choice|Code>Model Choice|Autopilots>Model Choice|Plugins>Data Sources|Plugins>Agents|Copilot in M365 Apps>Word|Copilot in M365 Apps>Excel|Copilot in M365 Apps>PowerPoint|Copilot in M365 Apps>Teams|Copilot in M365 Apps>Whiteboard|Copilot in M365 Apps>Model Choice|Chat>Copilot Chat|Copilot Chat>Web IQ|Copilot Chat>Work IQ|Copilot Chat>Model Choice|Copilot Studio>Agents (Studio)|Copilot Studio>Power Platform|Power Platform>Power Apps|Power Platform>Power Automate|Agents (Studio)>Harness Types|Agents (Studio)>Tools|Agents (Studio)>Data Sources|Agents (Studio)>Publishing|Agents (Studio)>Model Choice|Harness Types>Standard Harness|Harness Types>Microsoft Copilot Harness|Tools>Data Sources|Tools>MCP Servers|Tools>APIs|Publishing>Internal Channels|Publishing>External Channels|Internal Channels>M365 Copilot (channel)|Internal Channels>Teams|Internal Channels>SharePoint|External Channels>Websites|External Channels>Custom Apps|External Channels>Messaging Channels|Data Sources>Work IQ|Data Sources>Web IQ|Data Sources>MCP Servers|Data Sources>APIs|Model Choice>Auto|Model Choice>Anthropic Models|Model Choice>OpenAI Models|Model Choice>xAI Grok|Foundry Model Catalogue>Microsoft MAI Models|Foundry Model Catalogue>OpenAI Models|Foundry Model Catalogue>Anthropic Models|Foundry Model Catalogue>xAI Grok|Foundry Model Catalogue>Meta Models|Foundry Model Catalogue>Hugging Face Models|Foundry Model Catalogue>Sovereignty|Foundry Model Catalogue>Agents (Studio)|Teams>Work IQ|Teams>Transcription|Teams>Recap|Teams>Facilitator|Teams>Channel Agent|Teams>Interpreter|Teams>Agents in Chat and Group Chat|Transcription>Work IQ|Recap>Work IQ|Interpreter>Copilot Credits|Work IQ>OneDrive|Work IQ>SharePoint|Code>OneDrive|Code>SharePoint|Code>Copilot Managed Runtime|Copilot Managed Runtime>Copilot Credits|Foundry Model Catalogue>Guardrails|Copilot Control System>Copilot Credits|Copilot Control System>Model Choice|Copilot Control System>Agent 365|Copilot Control System>MCP Servers|Copilot Control System>Purview|Copilot Control System>Entra|Copilot Control System>Defender|Copilot Control System>Power Platform|Purview>Work IQ|Entra>Agents|Entra>Agents (Studio)|Defender>Agents|Defender>Agents (Studio)|Agent 365>Agents|Model Choice>Copilot Credits|Power Platform>Environments|Power Platform>Power Platform Connectors|Power Platform>Dataverse|Power Platform>Copilot Managed Runtime|Power Platform Connectors>APIs*|Purview>Sovereignty*|Hybrid Intelligence>Copilot+ PC|Hybrid Intelligence>Windows 11|Hybrid Intelligence>Local Models|Hybrid Intelligence>GitHub HydraFusion|Copilot+ PC>Windows 11|Windows 11>MXC|MXC>Agent 365*|MXC>Intune|GitHub HydraFusion>Local Models|Work IQ>Outlook|Work IQ>Agents|Work IQ>Work IQ Extensibility|Work IQ>Work IQ API|Work IQ>Work IQ MCP|Dataverse>Work IQ|Power Platform Connectors>Work IQ|Work IQ API>External Solutions|Work IQ MCP>External Solutions|Agent 365>Agents (Studio)|Agent 365>Microsoft Agents|Agent 365>Third-party Agents|Agents>Copilot Studio|Agents>Agent Builder|Copilot App>Agents|Copilot App>Home|Copilot App>Memory|Memory>Work IQ*|Workspaces>SharePoint|Workspaces>OneDrive|Autopilots>Agent 365|Agent 365>Windows 11|Agent Mode>Word|Agent Mode>Excel|Agent Mode>PowerPoint|Agent Mode>Model Choice|Cowork>MCP Servers|Cowork>Skills|Cowork>Work IQ|Cowork>Data Sources|Cowork>Workflows|Skills>Plugins|Power Platform Connectors>Data Sources|Data Sources>Fabric IQ|Data Sources>Foundry IQ|Work IQ>Microsoft IQ|Web IQ>Microsoft IQ|Fabric IQ>Microsoft IQ|Foundry IQ>Microsoft IQ|Copilot Connectors>Work IQ|Copilot Connectors>Data Sources|Purview>Agent 365|Purview>DLP|Purview>Sensitivity Labels|Copilot Control System>SharePoint Advanced Management|SharePoint Advanced Management>SharePoint|Copilot Control System>Usage Analysis|Usage Analysis>Viva Insights|MCP Servers>Microsoft MCP Servers|MCP Servers>Third-party MCP Servers|MCP Servers>Custom MCP Servers|Microsoft MCP Servers>Work IQ MCP|Microsoft MCP Servers>Dataverse|MCP Servers>Agent 365|MCP Servers>Entra|MCP Servers>External Solutions|Microsoft Agents>Copilot for Sales|Microsoft Agents>Copilot for Service|Microsoft Agents>Copilot for Finance|Copilot for Sales>Dynamics 365|Copilot for Service>Dynamics 365|Copilot for Finance>Dynamics 365|Dynamics 365>Dataverse|Microsoft Agents>Copilot for Legal|Copilot for Legal>Word|Copilot App>Today|Today>Outlook|Autopilots>MXC|Autopilots>Intune|Autopilots>Entra|Autopilots>Copilot Credits|Copilot in M365 Apps>OneNote|Copilot in M365 Apps>Outlook|Copilot in M365 Apps>SharePoint|OneNote>SharePoint|Harness Types>Customer Conversation Harness|Standard Harness>Data Sources|Microsoft Copilot Harness>Data Sources|Customer Conversation Harness>Data Sources|Cowork>Copilot Managed Runtime|Copilot Studio>Copilot Managed Runtime|Work IQ>Dynamics 365|Foundry Model Catalogue>Mistral AI Models|Foundry Model Catalogue>Cohere Models|Foundry Model Catalogue>NVIDIA Models|Foundry Model Catalogue>Stability AI Models|Foundry Model Catalogue>Black Forest Labs Models|Copilot Credits>Credits: Models|Copilot Credits>Credits: Context|Copilot Credits>Credits: Runtime|Copilot Credits>Credits: Tools|MXC>Local Agents|MXC>Local Apps|Model Choice>Mistral AI Models|Foundry Agent Service>Foundry Model Catalogue|Foundry Agent Service>Foundry IQ|Foundry Agent Service>Foundry Tools|Foundry Agent Service>Observability and Evaluations|Foundry Agent Service>Guardrails|Model Router>Foundry Model Catalogue|Foundry Control Plane>Foundry Agent Service|Foundry Control Plane>Observability and Evaluations|Foundry Tools>MCP Servers|AI FinOps>Foundry Agent Service|AI FinOps>Foundry Model Catalogue|Agent 365>Agent 365 Cost Management|Agent 365>Agent 365 Business Analytics|Agent 365 Cost Management>Copilot Credits|Agent 365 Business Analytics>Copilot Credits|Copilot Chat>Skills|Agents (Studio)>Skills|Foundry Agent Service>Skills|Power Platform Connectors>Custom Connectors|Power Platform Connectors>On-premises Data Gateway|Power Platform Connectors>Power Platform Data Policies|Power Platform>Power Platform Data Policies|Custom Connectors>APIs|Agent 365>Agent Registry|Agent 365>Agent Map|Agent 365>Tools Registry|Agent 365>Entra Agent ID|Agent 365>Agent Governance|Agent 365>Agent 365 SDK|Tools Registry>MCP Servers|Tools Registry>Plugins|Tools Registry>Skills|Entra Agent ID>Entra|Agent 365>Defender|Agent 365>Intune|Agent 365 SDK>MCP Servers|Model Choice>Model Hosting Levels|Foundry Model Catalogue>Model Hosting Levels`
+ .split('|').map(s=>{const t=s.endsWith('*');const[a,b]=s.replace('*','').split('>');return{source:a,target:b,tbc:t}});
+
+const LINKS={"Copilot App":[["Introducing the new Copilot with Home, Code and Autopilot","https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"],["Copilot Cowork common questions","https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq"],["The Microsoft 365 app transition to the Microsoft Copilot app","https://support.microsoft.com/microsoft-365-copilot/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app"]],"Windows":[["Copilot Cowork common questions","https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq"],["Introducing the new Copilot with Home, Code and Autopilot","https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"]],"Browser":[["Copilot Cowork common questions","https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq"],["Introducing the new Copilot with Home, Code and Autopilot","https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"]],"Mobile":[["Copilot Cowork common questions","https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq"],["Introducing the new Copilot with Home, Code and Autopilot","https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"]],"Home":[["Introducing the new Copilot with Home, Code and Autopilot","https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"]],"Chat":[["Privacy and protections in Copilot Chat","https://learn.microsoft.com/copilot/privacy-and-protections"],["Frequently asked questions about Copilot","https://learn.microsoft.com/en-us/copilot/faq"]],"Cowork":[["Copilot Cowork is now generally available","https://microsoft.com/en-us/microsoft-365/blog/2026/06/16/copilot-cowork-is-now-generally-available"],["Copilot Cowork overview","https://learn.microsoft.com/microsoft-365/copilot/cowork"],["Cowork admin and governance","https://learn.microsoft.com/en-ca/microsoft-365/copilot/cowork/cowork-admin-governance"]],"Code":[["Introducing the new Copilot with Home, Code and Autopilot","https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"],["Copilot Credits Guide","https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide"],["Copilot Managed Runtime","https://learn.microsoft.com/en-us/copilot/managed-runtime/"]],"Autopilots":[["Autopilot requirements","https://learn.microsoft.com/copilot/autopilot/requirements"],["Introducing the new Copilot with Home, Code and Autopilot","https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"]],"Plugins":[["Copilot Cowork common questions","https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq"],["Agent Builder, skills and plugins","https://learn.microsoft.com/plugins/agent-builder"]],"Skills":[["Create and edit skills with Copilot","https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot"],["Skills in Copilot Studio","https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-overview"],["Cowork plugin development","https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-plugin-development"],["Agent Skills in Microsoft Agent Framework","https://devblogs.microsoft.com/agent-framework/give-your-agents-domain-expertise-with-agent-skills-in-microsoft-agent-framework"]],"Memory":[["Work IQ overview","https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"]],"Copilot in M365 Apps":[["Microsoft 365 Copilot service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"],["How Copilot Chat works in Microsoft 365 apps","https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps"],["Microsoft 365 Copilot in the apps you use","https://www.microsoft.com/en-ca/microsoft-365-copilot/in-apps-for-work"]],"Word":[["How Copilot Chat works in Microsoft 365 apps","https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps"],["Microsoft 365 Copilot service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"],["What you can do with Microsoft Copilot","https://support.microsoft.com/en-au/topic/what-you-can-do-with-microsoft-copilot-e727a38d-0e68-4841-92d6-dc2e39a95ea6"]],"Excel":[["How Copilot Chat works in Microsoft 365 apps","https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps"],["Microsoft 365 Copilot service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"],["What you can do with Microsoft Copilot","https://support.microsoft.com/en-au/topic/what-you-can-do-with-microsoft-copilot-e727a38d-0e68-4841-92d6-dc2e39a95ea6"]],"PowerPoint":[["How Copilot Chat works in Microsoft 365 apps","https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps"],["Microsoft 365 Copilot service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"],["What you can do with Microsoft Copilot","https://support.microsoft.com/en-au/topic/what-you-can-do-with-microsoft-copilot-e727a38d-0e68-4841-92d6-dc2e39a95ea6"]],"OneNote":[["How Copilot Chat works in Microsoft 365 apps","https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps"],["Microsoft 365 Copilot service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"]],"Outlook":[["How Copilot Chat works in Microsoft 365 apps","https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps"],["Microsoft 365 Copilot service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"],["What you can do with Microsoft Copilot","https://support.microsoft.com/en-au/topic/what-you-can-do-with-microsoft-copilot-e727a38d-0e68-4841-92d6-dc2e39a95ea6"]],"Teams":[["Overview of AI in Microsoft Teams for IT admins","https://learn.microsoft.com/en-us/microsoftteams/copilot-ai-agents-overview"],["Use Copilot in Microsoft Teams meetings","https://support.microsoft.com/en-us/copilot-teams"],["Microsoft 365 Copilot service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"]],"Whiteboard":[["Microsoft 365 Copilot in the apps you use","https://www.microsoft.com/en-ca/microsoft-365-copilot/in-apps-for-work"],["Microsoft 365 Copilot video tutorials","https://support.microsoft.com/en-us/topic/25a1b328-79be-4e8a-af96-1f894e52bcf6"]],"Agent Mode":[["How Copilot Chat works in Microsoft 365 apps","https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps"]],"Transcription":[["Use Copilot in Microsoft Teams meetings","https://support.microsoft.com/en-us/copilot-teams"],["Overview of AI in Microsoft Teams for IT admins","https://learn.microsoft.com/en-us/microsoftteams/copilot-ai-agents-overview"]],"Recap":[["Use Copilot in Microsoft Teams meetings","https://support.microsoft.com/en-us/copilot-teams"],["Overview of AI in Microsoft Teams for IT admins","https://learn.microsoft.com/en-us/microsoftteams/copilot-ai-agents-overview"]],"Facilitator":[["Facilitator in Microsoft Teams meetings","https://support.microsoft.com/en-us/office/facilitator-in-microsoft-teams-meetings-37657f91-39b5-40eb-9421-45141e3ce9f6"],["Keep meetings focused with Facilitator in Teams","https://techcommunity.microsoft.com/blog/microsoft365insiderblog/keep-meetings-focused-and-production-with-facilitator-in-teams/4456029"],["Overview of AI in Microsoft Teams for IT admins","https://learn.microsoft.com/en-us/microsoftteams/copilot-ai-agents-overview"]],"Interpreter":[["Interpreter in Microsoft Teams meetings and calls","https://support.microsoft.com/en-us/topic/c7efe2bb-535d-42ab-a5c4-d2d91619b46d"],["Manage Interpreter agent for your organisation","https://learn.microsoft.com/microsoftteams/interpreter-agent-teams"],["Overview of AI in Microsoft Teams for IT admins","https://learn.microsoft.com/en-us/microsoftteams/copilot-ai-agents-overview"]],"Agents in Chat and Group Chat":[["Overview of AI in Microsoft Teams for IT admins","https://learn.microsoft.com/en-us/microsoftteams/copilot-ai-agents-overview"]],"Copilot Chat":[["Privacy and protections in Copilot Chat","https://learn.microsoft.com/copilot/privacy-and-protections"],["Frequently asked questions about Copilot","https://learn.microsoft.com/en-us/copilot/faq"],["How Copilot Chat works in Microsoft 365 apps","https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps"]],"Copilot Studio":[["Copilot Studio billing and licensing","https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"],["Copilot Studio harnesses overview","https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview"],["Key concepts: publish and deploy your agent","https://learn.microsoft.com/en-gb/microsoft-Copilot-studio/publication-fundamentals-publish-channels"]],"Agents (Studio)":[["Copilot Studio harnesses overview","https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview"],["Add tools to custom agents","https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent"],["Agents for Microsoft 365 Copilot","https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview"]],"Harness Types":[["Copilot Studio harnesses overview","https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview"],["Copilot Studio billing and licensing","https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"]],"Standard Harness":[["Copilot Studio harnesses overview","https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview"]],"Microsoft Copilot Harness":[["Copilot Studio harnesses overview","https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview"],["Copilot Studio billing and licensing","https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"]],"Customer Conversation Harness":[["Copilot Studio harnesses overview","https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview"],["Copilot Studio billing and licensing","https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"]],"Tools":[["Add tools to custom agents","https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent"],["Tools available in Copilot Studio","https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-available"],["Extend your agent with MCP","https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp"]],"Publishing":[["Key concepts: publish and deploy your agent","https://learn.microsoft.com/en-gb/microsoft-Copilot-studio/publication-fundamentals-publish-channels"],["Publish agents to channels and clients","https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels"],["Copilot Studio publication channels overview","https://learn.microsoft.com/en-za/microsoft-copilot-studio/agents-experience/publication-channels-overview"]],"Internal Channels":[["Publish Copilot Studio agents to Microsoft 365 Copilot","https://www.microsoft.com/en/microsoft-copilot/blog/copilot-studio/publish-your-microsoft-copilot-studio-agents-to-microsoft-365-copilot/"],["Publish an agent to SharePoint","https://learn.microsoft.com/en-au/microsoft-copilot-studio/publication-add-bot-to-sharepoint"],["Publish agents to channels and clients","https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels"]],"External Channels":[["Copilot Studio publication channels overview","https://learn.microsoft.com/en-za/microsoft-copilot-studio/agents-experience/publication-channels-overview"],["Data policy for agent publishing channels","https://learn.microsoft.com/en-us/microsoft-copilot-studio/dlp-example-6"],["Key concepts: publish and deploy your agent","https://learn.microsoft.com/en-gb/microsoft-Copilot-studio/publication-fundamentals-publish-channels"]],"M365 Copilot (channel)":[["Publish Copilot Studio agents to Microsoft 365 Copilot","https://www.microsoft.com/en/microsoft-copilot/blog/copilot-studio/publish-your-microsoft-copilot-studio-agents-to-microsoft-365-copilot/"],["Key concepts: publish and deploy your agent","https://learn.microsoft.com/en-gb/microsoft-Copilot-studio/publication-fundamentals-publish-channels"]],"Websites":[["Key concepts: publish and deploy your agent","https://learn.microsoft.com/en-gb/microsoft-Copilot-studio/publication-fundamentals-publish-channels"],["Publish agents to channels and clients","https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels"]],"Custom Apps":[["Publish agents to channels and clients","https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels"],["Key concepts: publish and deploy your agent","https://learn.microsoft.com/en-gb/microsoft-Copilot-studio/publication-fundamentals-publish-channels"]],"Messaging Channels":[["Copilot Studio publication channels overview","https://learn.microsoft.com/en-za/microsoft-copilot-studio/agents-experience/publication-channels-overview"],["Data policy for agent publishing channels","https://learn.microsoft.com/en-us/microsoft-copilot-studio/dlp-example-6"]],"Power Platform":[["Explore Microsoft Power Platform (training)","https://learn.microsoft.com/en-ca/training/modules/describe-business-value-microsoft-power-platform-services/2-explore-microsoft-power-platform"],["Power Platform developer overview","https://learn.microsoft.com/power-platform/developer/get-started"],["Power Platform environments overview","https://learn.microsoft.com/power-platform/admin/environments-overview"]],"Power Apps":[["Explore Microsoft Power Platform (training)","https://learn.microsoft.com/en-ca/training/modules/describe-business-value-microsoft-power-platform-services/2-explore-microsoft-power-platform"],["Power Platform developer overview","https://learn.microsoft.com/power-platform/developer/get-started"]],"Power Automate":[["Explore Microsoft Power Platform (training)","https://learn.microsoft.com/en-ca/training/modules/describe-business-value-microsoft-power-platform-services/2-explore-microsoft-power-platform"],["Power Platform developer overview","https://learn.microsoft.com/power-platform/developer/get-started"]],"Environments":[["Power Platform environments overview","https://learn.microsoft.com/power-platform/admin/environments-overview"],["Manage Power Platform environments","https://learn.microsoft.com/power-platform/admin/manage-environments"],["Create and manage environments","https://learn.microsoft.com/en-nz/power-platform/admin/create-environment"]],"Dataverse":[["Manage Power Platform environments","https://learn.microsoft.com/power-platform/admin/manage-environments"],["Get started with AI in Dynamics 365","https://learn.microsoft.com/en-us/dynamics365/copilot/ai-get-started"],["Explore Microsoft Power Platform (training)","https://learn.microsoft.com/en-ca/training/modules/describe-business-value-microsoft-power-platform-services/2-explore-microsoft-power-platform"]],"Power Platform Connectors":[["Examine Power Platform connectors","https://learn.microsoft.com/en-us/training/modules/identify-foundational-components-microsoft-power-platfor/5-examine-power-platform-connectors"],["Power Platform connectors","https://www.microsoft.com/en-us/power-platform/connectors"],["Add tools to custom agents","https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent"],["Add tools and resources from an MCP server","https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent"]],"Copilot Managed Runtime":[["Copilot Managed Runtime","https://learn.microsoft.com/en-us/copilot/managed-runtime/"]],"Data Sources":[["Microsoft IQ documentation","https://learn.microsoft.com/microsoft-iq/"],["Copilot connectors overview","https://learn.microsoft.com/microsoftsearch/connectors-overview"],["Work IQ overview","https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"]],"Work IQ":[["Work IQ overview","https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"],["Microsoft IQ documentation","https://learn.microsoft.com/microsoft-iq/"],["Microsoft IQ","https://www.microsoft.com/ai/microsoft-iq"]],"Work IQ API":[["Work IQ overview","https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"],["Introducing the new Microsoft IQ","https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/"]],"Work IQ MCP":[["Work IQ overview","https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"],["Introducing the new Microsoft IQ","https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/"]],"Work IQ Extensibility":[["Work IQ overview","https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"],["Introducing the new Microsoft IQ","https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/"]],"External Solutions":[["Work IQ overview","https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"],["Extend your agent with MCP","https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp"]],"Web IQ":[["Web IQ overview","https://learn.microsoft.com/en-us/web-iq/overview"],["What is Microsoft Web IQ?","https://devblogs.microsoft.com/webiq/what-is-microsoft-web-iq/"],["Microsoft Web IQ","https://www.microsoft.com/en-us/webiq"]],"Fabric IQ":[["Fabric IQ overview","https://learn.microsoft.com/en-us/fabric/iq/overview"],["Microsoft IQ documentation","https://learn.microsoft.com/microsoft-iq/"]],"Foundry IQ":[["Foundry IQ","https://azure.microsoft.com/en-us/products/foundry/IQ"],["Microsoft IQ documentation","https://learn.microsoft.com/microsoft-iq/"]],"Microsoft IQ":[["Microsoft IQ documentation","https://learn.microsoft.com/microsoft-iq/"],["Microsoft IQ","https://www.microsoft.com/ai/microsoft-iq"],["Introducing the new Microsoft IQ","https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/"]],"Copilot Connectors":[["Copilot connectors overview","https://learn.microsoft.com/microsoftsearch/connectors-overview"],["Microsoft-built Copilot connectors gallery","https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft"],["Bring external content into Microsoft 365 Copilot","https://learn.microsoft.com/graph/connecting-external-content-deploy-teams"]],"SharePoint":[["Microsoft 365 Copilot service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"],["Get ready for Copilot with SharePoint Advanced Management","https://learn.microsoft.com/sharepoint/sharepoint-copilot-best-practices"],["Publish an agent to SharePoint","https://learn.microsoft.com/en-au/microsoft-copilot-studio/publication-add-bot-to-sharepoint"]],"OneDrive":[["Privacy and protections in Copilot Chat","https://learn.microsoft.com/copilot/privacy-and-protections"],["Data protection and auditing for Microsoft Copilot","https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"]],"MCP Servers":[["Extend your agent with MCP","https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp"],["Add tools and resources from an MCP server","https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent"],["Connect your agent to an existing MCP server","https://learn.microsoft.com/en-za/microsoft-Copilot-studio/mcp-add-existing-server-to-agent"]],"Microsoft MCP Servers":[["Add tools and resources from an MCP server","https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent"],["Get started with AI in Dynamics 365","https://learn.microsoft.com/en-us/dynamics365/copilot/ai-get-started"]],"Third-party MCP Servers":[["Connect your agent to an existing MCP server","https://learn.microsoft.com/en-za/microsoft-Copilot-studio/mcp-add-existing-server-to-agent"],["Extend your agent with MCP","https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp"]],"Custom MCP Servers":[["Extend your agent with MCP","https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp"],["Connect your agent to an existing MCP server","https://learn.microsoft.com/en-za/microsoft-Copilot-studio/mcp-add-existing-server-to-agent"]],"APIs":[["Publish agents to channels and clients","https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels"],["Work IQ overview","https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"]],"Agents":[["Agents for Microsoft 365 Copilot","https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview"],["Agents built by Microsoft","https://support.microsoft.com/en-us/microsoft-365-copilot/agents-built-by-microsoft"],["Agent 365 overview","https://learn.microsoft.com/en-us/microsoft-agent-365/overview"]],"Agent Builder":[["Agent Builder in Microsoft 365 Copilot","https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder"],["Agent Builder, skills and plugins","https://learn.microsoft.com/plugins/agent-builder"],["Declarative agents for Microsoft 365 Copilot","https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-declarative-agent"]],"Model Choice":[["Choosing the right AI model in Microsoft 365","https://techcommunity.microsoft.com/blog/microsoft365insiderblog/choosing-the-right-ai-model-in-microsoft-365-flexibility-control-and-confidence/4530762"],["Expanding model choice in Microsoft 365 Copilot","https://microsoft.com/en-us/microsoft-365/blog/2025/09/24/expanding-model-choice-in-microsoft-365-copilot/"],["Anthropic models in Microsoft Online Services","https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor"]],"Auto":[["Choosing the right AI model in Microsoft 365","https://techcommunity.microsoft.com/blog/microsoft365insiderblog/choosing-the-right-ai-model-in-microsoft-365-flexibility-control-and-confidence/4530762"]],"Anthropic Models":[["Anthropic models in Microsoft Online Services","https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor"],["Anthropic joins the Copilot Studio model line-up","https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/anthropic-joins-the-multi-model-lineup-in-microsoft-copilot-studio"],["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Data, privacy and security for Claude models in Microsoft Foundry","https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy"],["Compare Azure-hosted and Anthropic-hosted Claude models","https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-hosting-comparison"],["Allow external models in Copilot Studio","https://learn.microsoft.com/en-za/power-platform/admin/allow-llm-generative-responses"]],"OpenAI Models":[["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"],["Choosing the right AI model in Microsoft 365","https://techcommunity.microsoft.com/blog/microsoft365insiderblog/choosing-the-right-ai-model-in-microsoft-365-flexibility-control-and-confidence/4530762"],["Understanding AI functionality and models in Microsoft Online Services","https://learn.microsoft.com/en-us/microsoft-365/copilot/ai-models-overview"]],"xAI Grok":[["Mistral Large 4 and more Grok availability in Copilot","https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-mistral-large-4-and-more-grok-availability-in/4582112"],["Expanding model choice in Copilot with Grok","https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/expanding-model-choice-in-copilot-with-grok/4555749"],["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"]],"Foundry Model Catalogue":[["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"],["Microsoft Foundry documentation","https://learn.microsoft.com/azure/ai-studio"]],"Meta Models":[["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"]],"Hugging Face Models":[["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"],["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"]],"Mistral AI Models":[["Mistral Large 4 and more Grok availability in Copilot","https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-mistral-large-4-and-more-grok-availability-in/4582112"],["Use the Mistral AI Large model in Copilot Cowork","https://learn.microsoft.com/copilot/implement/mistral-ai-large"],["Connect to Mistral AI models","https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-mistral-ai-models"]],"Cohere Models":[["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"]],"NVIDIA Models":[["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"]],"Stability AI Models":[["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"]],"Black Forest Labs Models":[["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"]],"Guardrails":[["Foundry guardrails overview","https://learn.microsoft.com/azure/ai-foundry/guardrails/guardrails-overview"],["Microsoft Foundry documentation","https://learn.microsoft.com/azure/ai-studio"]],"Sovereignty":[["Microsoft Sovereign Cloud","https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/microsoft-sovereign-cloud"],["Foundry region support","https://learn.microsoft.com/azure/foundry/reference/region-support"],["Foundry deployment types and data residency","https://learn.microsoft.com/azure/ai-services/openai/how-to/deployment-types"]],"Enterprise Data Protection":[["Enterprise data protection in Microsoft 365 Copilot and Copilot Chat","https://learn.microsoft.com/en-us/copilot/microsoft-365/enterprise-data-protection"],["Privacy and protections in Copilot Chat","https://learn.microsoft.com/copilot/privacy-and-protections"],["Data protection and auditing for Microsoft Copilot","https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"]],"Copilot Control System":[["Copilot Control System: management controls","https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-control-system/management-controls"],["Copilot Control System: measurement and reporting","https://learn.microsoft.com/en-us/copilot/microsoft-365/copilot-control-system/measurement-reporting"],["Microsoft 365 Copilot reports for admins","https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-reports-for-admins"]],"Copilot Credits":[["Copilot Credits Guide","https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide"],["Usage-based billing with Copilot Credits","https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits"],["Copilot Studio billing and licensing","https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"]],"Agent 365":[["Overview of Microsoft Agent 365","https://learn.microsoft.com/en-us/microsoft-agent-365/overview"],["Microsoft Agent 365 service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"],["Microsoft 365 E7 and Agent 365 are now generally available","https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-365-e7-and-agent-365-are-now-generally-available/4516295"],["Agent 365 licensing FAQ","https://www.microsoft.com/licensing/faqs/122"]],"Microsoft Agents":[["Agents built by Microsoft","https://support.microsoft.com/en-us/microsoft-365-copilot/agents-built-by-microsoft"],["Get started with Researcher","https://support.microsoft.com/microsoft-365-copilot/get-started-with-researcher-in-microsoft-365-copilot"],["Researcher agent FAQ","https://learn.microsoft.com/copilot/microsoft-365/faq-researcher"]],"Third-party Agents":[["Agent 365 overview","https://learn.microsoft.com/en-us/microsoft-agent-365/overview"],["Secure AI agents at scale with Agent 365","https://learn.microsoft.com/security/security-for-ai/agent-365-security"]],"Copilot for Sales":[["Use the Sales agent in Microsoft 365 Copilot","https://learn.microsoft.com/en-ie/microsoft-sales-copilot/use-sales-chat"],["Sales, service and finance in Microsoft 365 Copilot","https://www.microsoft.com/en-us/microsoft-365/blog/?p=279009"],["Copilots and generative AI in Dynamics 365","https://learn.microsoft.com/en-us/dynamics365/copilot/"]],"Copilot for Service":[["Sales, service and finance in Microsoft 365 Copilot","https://www.microsoft.com/en-us/microsoft-365/blog/?p=279009"],["Copilot for Dynamics 365 overview","https://learn.microsoft.com/en-us/copilot/roadmap/copilot-for-dynamics365"],["Copilots and generative AI in Dynamics 365","https://learn.microsoft.com/en-us/dynamics365/copilot/"]],"Copilot for Finance":[["Finance solution in Microsoft 365 Copilot","https://microsoft.com/en-us/dynamics-365/blog/it-professional/2025/10/20/empowering-finance-with-an-ai-assistant-in-microsoft-365-copilot"],["Get started with finance agents (training)","https://learn.microsoft.com/en-us/training/modules/get-started-copilot-for-finance"],["Sales, service and finance in Microsoft 365 Copilot","https://www.microsoft.com/en-us/microsoft-365/blog/?p=279009"]],"Copilot for Legal":[["Introducing Microsoft Copilot for Legal","https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-microsoft-copilot-for-legal/4564246"],["Get started with the Legal agent in Word","https://support.microsoft.com/en-us/word/get-started-with-the-legal-agent-frontier"]],"Dynamics 365":[["Dynamics 365 documentation","https://learn.microsoft.com/dynamics365"],["Get started with AI in Dynamics 365","https://learn.microsoft.com/en-us/dynamics365/copilot/ai-get-started"],["Copilots and generative AI in Dynamics 365","https://learn.microsoft.com/en-us/dynamics365/copilot/"]],"Purview":[["Purview protections for generative AI apps","https://learn.microsoft.com/purview/ai-microsoft-purview"],["Purview for Microsoft 365 Copilot","https://learn.microsoft.com/en-us/purview/ai-m365-copilot"],["Information protection considerations for Copilot","https://learn.microsoft.com/en-us/purview/ai-m365-copilot-considerations"]],"DLP":[["Purview DLP for Microsoft 365 Copilot","https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"],["Purview for Microsoft 365 Copilot","https://learn.microsoft.com/en-us/purview/ai-m365-copilot"]],"Sensitivity Labels":[["Information protection considerations for Copilot","https://learn.microsoft.com/en-us/purview/ai-m365-copilot-considerations"],["Purview for Microsoft 365 Copilot","https://learn.microsoft.com/en-us/purview/ai-m365-copilot"]],"SharePoint Advanced Management":[["SharePoint Advanced Management overview","https://learn.microsoft.com/en-us/sharepoint/advanced-management"],["Get ready for Copilot with SharePoint Advanced Management","https://learn.microsoft.com/sharepoint/sharepoint-copilot-best-practices"],["Prevent oversharing in Microsoft 365 Copilot: blueprint","https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing"]],"Usage Analysis":[["Microsoft 365 Copilot reports for admins","https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-reports-for-admins"],["Microsoft 365 Copilot usage report","https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"],["Copilot Control System: measurement and reporting","https://learn.microsoft.com/en-us/copilot/microsoft-365/copilot-control-system/measurement-reporting"]],"Viva Insights":[["Copilot Analytics introduction","https://learn.microsoft.com/viva/insights/copilot-analytics-introduction"],["Connect to the Microsoft Copilot Dashboard","https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard"]],"Entra":[["What is Microsoft Entra Agent ID?","https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id"],["Microsoft Entra security for AI overview","https://learn.microsoft.com/en-us/entra/agent-id/security-for-ai-overview"],["Entra Agent ID capabilities for Agent 365","https://learn.microsoft.com/microsoft-agent-365/admin/capabilities-entra"]],"Defender":[["How Microsoft Defender supports Agent 365","https://learn.microsoft.com/microsoft-agent-365/guidance/defender-agent-365"],["Detect and protect AI agents with Defender","https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection"],["AI agent runtime protection with Defender for Endpoint","https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview"]],"Intune":[["MXC and Intune policy (Windows blog)","https://blogs.windows.com/windows/2026/10/07/microsoft-execution-containers-policy-driven-containment-for-ai-agents/"],["Agent 365 now generally available","https://microsoft.com/en-us/security/blog/2026/05/01/microsoft-agent-365-now-generally-available-expands-capabilities-and-integrations"],["How Microsoft Defender supports Agent 365","https://learn.microsoft.com/microsoft-agent-365/guidance/defender-agent-365"]],"Hybrid Intelligence":[["Microsoft Execution Containers: policy-driven containment","https://blogs.windows.com/windowsdeveloper/2026/10/07/microsoft-execution-containers-policy-driven-containment-for-ai-agents/"],["AI development on Windows: llama.cpp to Windows ML","https://devblogs.microsoft.com/foundry-on-windows/build-on-winml-oct-7-26/"],["Microsoft Foundry on Windows overview","https://learn.microsoft.com/en-us/windows/ai/overview"]],"Copilot+ PC":[["Copilot+ PCs","https://www.microsoft.com/en-ie/windows/copilot-plus-pcs"],["Copilot+ PC minimum system requirements","https://support.microsoft.com/en-us/topic/windows-next-generation-ai-device-hardware-requirements-35782169-6eab-4d63-a5c5-c498c3037364"],["Windows 11 specifications","https://www.microsoft.com/en-IE/windows/windows-11-specifications"]],"Windows 11":[["Windows 11 specifications","https://www.microsoft.com/en-IE/windows/windows-11-specifications"],["Microsoft Execution Containers: policy-driven containment","https://blogs.windows.com/windowsdeveloper/2026/10/07/microsoft-execution-containers-policy-driven-containment-for-ai-agents/"]],"MXC":[["Microsoft Execution Containers: policy-driven containment","https://blogs.windows.com/windowsdeveloper/2026/10/07/microsoft-execution-containers-policy-driven-containment-for-ai-agents/"],["Microsoft Execution Containers on GitHub","https://github.com/microsoft/mxc"],["Windows platform security for AI agents","https://blogs.windows.com/windowsdeveloper/?p=57808"]],"Local Agents":[["Microsoft Execution Containers: policy-driven containment","https://blogs.windows.com/windowsdeveloper/2026/10/07/microsoft-execution-containers-policy-driven-containment-for-ai-agents/"],["AI agent runtime protection with Defender for Endpoint","https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview"]],"Local Apps":[["Microsoft Execution Containers on GitHub","https://github.com/microsoft/mxc"],["Microsoft Foundry on Windows overview","https://learn.microsoft.com/en-us/windows/ai/overview"]],"Local Models":[["Local LLMs on Windows","https://learn.microsoft.com/windows/ai/apis/local-llms"],["Get started with Foundry Local","https://learn.microsoft.com/en-us/windows/ai/foundry-local/get-started"],["AI development on Windows: llama.cpp to Windows ML","https://devblogs.microsoft.com/foundry-on-windows/build-on-winml-oct-7-26/"]],"GitHub HydraFusion":[["Project HydraFusion","https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/"],["HydraFusion in VS Code and the GitHub Copilot app","https://github.blog/changelog/2025-07-10-hydrafusion-in-vs-code-and-the-github-copilot-app/"]],"Credits: Models":[["Copilot Credits Guide","https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide"]],"Credits: Context":[["Copilot Credits Guide","https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide"]],"Credits: Runtime":[["Copilot Credits Guide","https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide"]],"Credits: Tools":[["Copilot Credits Guide","https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide"]],"Channel Agent":[["Overview of AI in Microsoft Teams for IT admins","https://learn.microsoft.com/en-us/microsoftteams/copilot-ai-agents-overview"]],"Foundry Agent Service":[["What is Microsoft Foundry Agent Service?","https://learn.microsoft.com/en-us/azure/foundry/agents/overview"],["Microsoft Foundry capability reference","https://learn.microsoft.com/en-us/azure/foundry/concepts/capability-reference"]],"Model Router":[["Model router concepts","https://learn.microsoft.com/azure/foundry/openai/concepts/model-router"],["Use model router for Microsoft Foundry","https://learn.microsoft.com/azure/foundry/openai/how-to/model-router"],["How model router works in Microsoft Foundry","https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works"]],"Observability and Evaluations":[["Microsoft Foundry product and capability map","https://learn.microsoft.com/en-us/azure/foundry/concepts/capabilities"],["What is Microsoft Foundry Agent Service?","https://learn.microsoft.com/en-us/azure/foundry/agents/overview"]],"Foundry Control Plane":[["What is Microsoft Foundry Control Plane?","https://learn.microsoft.com/azure/foundry/control-plane/overview"],["Manage agents in Foundry Control Plane","https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents"],["Monitor across your fleet","https://learn.microsoft.com/azure/foundry/control-plane/monitoring-across-fleet"]],"Foundry Tools":[["Agent tools overview for Foundry Agent Service","https://learn.microsoft.com/azure/ai-foundry/agents/concepts/tool-catalog"],["What is Toolbox in Foundry?","https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview"],["Microsoft catalog for MCP servers","https://learn.microsoft.com/en-us/mcp-servers/"]],"AI FinOps":[["Cost and FinOps in Microsoft Foundry","https://learn.microsoft.com/en-us/azure/foundry/concepts/manage-costs"],["FinOps in Microsoft Foundry: see your token spend, hit your quality bar for less, and set limits","https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/finops-in-microsoft-foundry-see-your-token-spend-hit-your-quality-bar-for-less-a/4570010"],["What's new in FinOps toolkit 15","https://techcommunity.microsoft.com/blog/finopsblog/whats-new-in-finops-toolkit-15-%E2%80%93-october-2026/4571153"]],"Agent 365 Cost Management":[["Microsoft Agent 365 service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"],["Overview of Microsoft Agent 365","https://learn.microsoft.com/en-us/microsoft-agent-365/overview"]],"Agent 365 Business Analytics":[["How to use the Agent 365 Business Analytics Agents page (Frontier)","https://learn.microsoft.com/en-us/a365-business-analytics/services/agents"],["What's new in Microsoft Agent 365: Ignite 2026","https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753"]],"Custom Connectors":[["Explore data connectors (custom connectors)","https://learn.microsoft.com/en-us/training/modules/introduction-power-platform-business-central/2-data-connectors"],["Power Platform connectors and certification","https://www.microsoft.com/en-us/power-platform/connectors"]],"On-premises Data Gateway":[["On-premises data gateway reference","https://learn.microsoft.com/power-automate/gateway-reference"]],"Power Platform Data Policies":[["Data policies (DLP) in Power Platform","https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention"],["Data policy strategy","https://learn.microsoft.com/en-us/power-platform/guidance/adoption/dlp-strategy"],["Configure data policies for Copilot Studio agents","https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention"]],"Agent Registry":[["Overview of Microsoft Agent 365","https://learn.microsoft.com/en-us/microsoft-agent-365/overview"],["Microsoft Agent 365 service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"]],"Agent Map":[["Microsoft Agent 365 service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"],["Microsoft Agent 365 resources","https://microsoft.github.io/agent-resources/agent365/"]],"Tools Registry":[["Microsoft Agent 365 service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"],["Agent 365 lifecycles, interfaces and APIs (FastTrack)","https://microsoft.github.io/FastTrack/copilot-agent-strategy/agent-365-lifecycle-atlas/"]],"Entra Agent ID":[["Microsoft Agent 365 service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"],["Microsoft Agent 365 resources","https://microsoft.github.io/agent-resources/agent365/"]],"Agent Governance":[["Overview of Microsoft Agent 365","https://learn.microsoft.com/en-us/microsoft-agent-365/overview"],["Microsoft Agent 365 service description","https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"]],"Agent 365 SDK":[["Microsoft Agent 365 SDK overview","https://learn.microsoft.com/en-us/microsoft-agent-365/developer/agent-365-sdk"],["Agent 365 lifecycles, interfaces and APIs (FastTrack)","https://microsoft.github.io/FastTrack/copilot-agent-strategy/agent-365-lifecycle-atlas/"]],"Model Hosting Levels":[["Understanding AI functionality and models in Microsoft Online Services","https://learn.microsoft.com/en-us/microsoft-365/copilot/ai-models-overview"],["Choose a model for Copilot Cowork","https://learn.microsoft.com/en-us/copilot/cowork/cowork-models"],["Compare Azure-hosted and Anthropic-hosted Claude models in Foundry","https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-hosting-comparison"]],"Microsoft MAI Models":[["New MAI models in Microsoft Foundry across text, image, voice and speech","https://azurefeeds.com/2026/06/03/new-mai-models-in-microsoft-foundry-across-text-image-voice-and-speech/"],["Announcing new MAI models, available in Foundry","https://microsoft.ai/news/today-were-announcing-3-new-world-class-mai-models-available-in-foundry/"],["Foundry model catalogue","https://azure.microsoft.com/en-us/products/ai-model-catalog"],["Microsoft Foundry Models overview","https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview"]]};
+const byId=new Map(N.map(n=>[n.id,n]));
+const nb=new Map(N.map(n=>[n.id,new Set()]));
+E.forEach(e=>{nb.get(e.source).add(e.target);nb.get(e.target).add(e.source)});
+N.forEach(n=>{n.deg=nb.get(n.id).size;n.r=n.id==='User'?20:5+Math.sqrt(n.deg)*2.6;n.hub=n.deg>=4||n.id==='User'});
+const LOGO={"Copilot App":["copilot-icon.png","Large"],"Cowork":["cowork-icon.png","Large"],"Agent 365":["agent365-icon.png","Large"],"Copilot Studio":["copilot-studio-icon.png","Large"],"Windows 11":["svg/windows-11.svg","Large"],"Foundry Model Catalogue":["foundry-icon.png","Medium"],"Copilot Chat":["copilot-icon.png","Small"],"Copilot Control System":["copilot-icon.png","Small"],"Copilot Managed Runtime":["copilot-icon.png","Small"],"Word":["svg/word.svg","Small"],"Excel":["svg/excel.svg","Small"],"PowerPoint":["svg/powerpoint.svg","Small"],"Outlook":["svg/outlook.svg","Small"],"Teams":["svg/teams.svg","Small"],"OneNote":["svg/onenote.svg","Small"],"SharePoint":["svg/sharepoint.svg","Small"],"OneDrive":["svg/onedrive.svg","Small"],"Power Platform":["svg/power-platform.svg","Small"],"Dynamics 365":["svg/dynamics-365.svg","Small"],"Purview":["svg/purview.svg","Small"],"Defender":["svg/defender.svg","Small"],"Intune":["svg/intune.svg","Small"],"Viva Insights":["svg/viva-insights.svg","Small"],"Fabric IQ":["svg/fabric-iq.svg","Small"],"Foundry IQ":["svg/foundry-iq.svg","Small"],"Local Models":["svg/foundry-local.svg","Small"],"GitHub HydraFusion":["svg/github-copilot.svg","Small"]},LS={Large:54,Medium:38,Small:24};
+N.forEach(n=>{const l=LOGO[n.id];if(l){n.logo=l[0];n.ls=LS[l[1]];n.big=l[1]!=='Small';n.r=Math.max(n.r,n.ls/2+6);if(n.big)n.hub=true}});
+const harness=`<h3>Harness comparison</h3><div class="scroll"><table><tr><th></th><th>MS Copilot</th><th>Customer Conv.</th><th>Standard</th></tr>${[['Best for','Complex multi-step processes','Contact-centre voice and chat','Rule-based, structured'],['Works with files','Yes','No','No'],['Skills and memory','Yes','Yes','No'],['Connectors, knowledge, MCP','Yes','Yes','Prompt library and knowledge'],['Publishing','Internal or external','Website chat or phone','Internal or external'],['Billing','Copilot credits (licence to build)','Copilot credits','Standard licensing']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div><p class="hint">From Microsoft's harnesses overview.</p>`;
+
+document.getElementById('sN').textContent=N.length;
+document.getElementById('sL').textContent=E.length;
+document.getElementById('sR').textContent=N.filter(n=>n.res).length;
+
+const anchors={core:[0,0],app:[-1,-.75],m365:[-1.3,.3],studio:[.95,.15],data:[-.55,1.05],models:[.15,-1],foundry:[1.15,-.85],admin:[.35,1.45],hybrid:[-1.45,-1.35]};
+const svg=d3.select('#g');
+const root=svg.append('g');
+const gl=root.append('g'),gn=root.append('g');
+let W=innerWidth,H=innerHeight,k=1,sel=null,hidden=new Set(),resOn=false,query='';
+
+const sim=d3.forceSimulation(N)
+ .force('link',d3.forceLink(E).id(d=>d.id).distance(e=>e.source.hub&&e.target.hub?150:72).strength(.45))
+ .force('charge',d3.forceManyBody().strength(d=>d.hub?-1400:-380))
+ .force('collide',d3.forceCollide(d=>d.r+24))
+ .force('x',d3.forceX(d=>anchors[d.g][0]*480).strength(.11))
+ .force('y',d3.forceY(d=>anchors[d.g][1]*380).strength(.11));
+
+const link=gl.selectAll('line').data(E).join('line').attr('class',d=>'link'+(d.tbc?' tbc':''));
+const node=gn.selectAll('g').data(N).join('g')
+ .attr('class',d=>'node'+(d.hub?' hub':'')+(d.planned?' planned':''))
+ .call(d3.drag().filter(()=>mode==='flat').on('start',(ev,d)=>{if(!ev.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y})
+  .on('drag',(ev,d)=>{d.fx=ev.x;d.fy=ev.y})
+  .on('end',(ev,d)=>{if(!ev.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
+node.append('circle').attr('class','halo').attr('r',d=>d.r+5).attr('stroke',d=>G[d.g].c);
+node.append('circle').attr('class','body').attr('r',d=>d.r)
+ .attr('fill',d=>d.id==='User'?'#0b2b40':`color-mix(in srgb,${G[d.g].c} 28%,#02070d)`)
+ .attr('stroke',d=>G[d.g].c)
+ .style('filter',d=>`drop-shadow(0 0 ${d.hub?9:5}px ${G[d.g].c})`);
+node.filter(d=>d.logo).append('image').attr('href',d=>'logos/'+d.logo).attr('x',d=>-d.ls/2).attr('y',d=>-d.ls/2).attr('width',d=>d.ls).attr('height',d=>d.ls).attr('preserveAspectRatio','xMidYMid meet').style('pointer-events','none');
+node.filter(d=>d.res).append('circle').attr('class','flag').attr('r',3.2).attr('cx',d=>d.r*.75).attr('cy',d=>-d.r*.75);
+const core=node.filter(d=>d.id==='User');
+[30,40].forEach((r,i)=>{core.append('circle').attr('class','spin').attr('r',r).attr('fill','none').attr('stroke','#39d5ff').attr('stroke-opacity',.55).attr('stroke-width',i?1:2).attr('stroke-dasharray',i?'2 6':'18 10')
+ .append('animateTransform').attr('attributeName','transform').attr('type','rotate').attr('from',i?'360':'0').attr('to',i?'0':'360').attr('dur',i?'26s':'14s').attr('repeatCount','indefinite')});
+core.append('circle').attr('r',8).attr('fill','#bff4ff').style('filter','drop-shadow(0 0 10px #39d5ff)');
+node.append('text').text(d=>d.id).attr('x',d=>d.r+7).attr('y',4).attr('dy',d=>d.id==='User'?56:0).attr('x',d=>d.id==='User'?-17:d.r+7);
+
+node.on('mouseenter',(ev,d)=>focus(d.id)).on('mouseleave',()=>focus(sel))
+ .on('click',(ev,d)=>{ev.stopPropagation();open(d.id,true)});
+svg.on('click',()=>{sel=null;focus(null);intro()});
+
+const zoom=d3.zoom().scaleExtent([.25,4]).on('zoom',ev=>{k=ev.transform.k;root.attr('transform',ev.transform);svg.classed('far',k<.6);node.selectAll('text').style('font-size',(13/Math.min(k,1))+'px')});
+zoom.filter(ev=>mode==='flat'?(!ev.ctrlKey||ev.type==='wheel')&&!ev.button:(ev.type==='wheel'||(ev.touches&&ev.touches.length>1)));
+svg.call(zoom).on('dblclick.zoom',null);
+
+sim.on('tick',()=>{
+ if(mode!=='flat')return;
+ link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+ node.attr('transform',d=>`translate(${d.x},${d.y})`);
+});
+let fitted=false;
+sim.on('tick.fit',()=>{if(mode==='flat'&&!fitted&&sim.alpha()<.12){fitted=true;fit(900)}});
+
+function fit(ms){
+ const vis=N.filter(n=>!hidden.has(n.g));if(!vis.length)return;
+ const x0=d3.min(vis,d=>d.x-d.r)-70,x1=d3.max(vis,d=>d.x+d.r)+150,y0=d3.min(vis,d=>d.y)-60,y1=d3.max(vis,d=>d.y)+60;
+ const narrow=W<760,padT=narrow?190:150,padB=narrow?(sel?H*.5:80):60,padR=narrow?0:380,padL=narrow?0:200;
+ const aw=W-padL-padR,ah=H-padT-padB;
+ const s=Math.max(.25,Math.min(2,Math.min(aw/(x1-x0),ah/(y1-y0))));
+ const t=d3.zoomIdentity.translate(padL+aw/2-s*(x0+x1)/2,padT+ah/2-s*(y0+y1)/2).scale(s);
+ svg.transition().duration(ms).call(zoom.transform,t);
+}
+function focus(id){
+ const set=id?new Set([id,...nb.get(id)]):null;
+ node.classed('dim',d=>hidden.has(d.g)||(set&&!set.has(d.id))).classed('on',d=>!!set&&set.has(d.id)).classed('sel',d=>d.id===sel);
+ link.classed('hot',d=>!!id&&(d.source.id===id||d.target.id===id))
+  .classed('dim',d=>hidden.has(d.source.g)||hidden.has(d.target.g)||(!!id&&d.source.id!==id&&d.target.id!==id));
+}
+function mark(){
+ node.classed('match',d=>(resOn&&!!d.res)||(!!query&&d.id.toLowerCase().includes(query)));
+}
+const P=document.getElementById('panel');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function open(id,centre){
+ sel=id;const n=byId.get(id);focus(id);
+ const lic=n.lic.length?n.lic.map(l=>`<span class="tag" style="color:${L[l][1]}">${L[l][0]}</span>`).join(''):'<span class="hint">Not tagged yet</span>';
+ const docs=LINKS[id]?`<div class="docs">${LINKS[id].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<small>${esc(u.replace(/^https?:\/\//,'').split('/')[0])}</small></a>`).join('')}</div>`:'<p class="hint">No official page found yet.</p>';
+ const links=[...nb.get(id)].sort().map(o=>`<button data-go="${esc(o)}"><i class="dot" style="color:${G[byId.get(o).g].c}"></i>${esc(o)}</button>`).join('');
+ P.innerHTML=`<button class="close" id="x">Close</button><div class="grp" style="color:${G[n.g].c}">${G[n.g].n}${n.planned?' · to build':''}</div>${n.logo?`<img class="plogo" src="logos/${esc(n.logo)}" alt="">`:''}<h2>${esc(n.id)}</h2><p>${esc(n.d)}</p>${n.res?`<div class="res">To research: ${esc(n.res)}</div>`:''}${id==='Harness Types'?harness:''}<h3>Licence and requirements</h3><div class="tags">${lic}</div>${INT[id]?`<h3>Integration type</h3><div class="tags"><span class="tag" style="color:${INTT[INT[id]][1]}">${INTT[INT[id]][0]}</span></div><p class="hint">${IDESC[INT[id]]}</p>`:''}<h3>Linked to ${n.deg}</h3><div class="links">${links}</div><h3>Official documentation</h3>${docs}`;
+ P.hidden=false;
+ P.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>open(b.dataset.go,true));
+ document.getElementById('x').onclick=()=>{sel=null;focus(null);intro()};
+ if(centre&&mode==='sphere'){faceNode(n);return}
+ if(centre){const s=Math.max(k,1.1),narrow=W<760;const cx=narrow?W/2:(W-380)/2+60,cy=narrow?H*.3:H/2;
+  svg.transition().duration(650).call(zoom.transform,d3.zoomIdentity.translate(cx-s*n.x,cy-s*n.y).scale(s))}
+}
+function intro(){
+ if(W<760){P.hidden=true;return}
+ P.hidden=false;
+ P.innerHTML=`<div class="grp" style="color:var(--cy)">Overview</div><h2>How Copilot connects</h2><p>The User sits at the centre. Branches run out to the Copilot app, Copilot in the Office apps, Copilot Studio and the data sources layer, where the Microsoft IQ family sits. Model choice is shared by almost everything, and Foundry feeds Studio agents only, for now. Hybrid intelligence sits on its own, reached through Windows 11 and MXC. The admin and security cluster holds the Copilot Control System, Copilot credits, Agent 365, Purview, Entra and Defender.</p><h3>Licence tags</h3><p class="hint">Turn on Licence view to colour every node by how it is paid for. A second ring means a second licence.</p><div class="tags">${Object.values(L).map(l=>`<span class="tag" style="color:${l[1]}">${l[0]}</span>`).join('')}</div><h3>Still to do</h3><p>find the missing logos · create the brain logo · set up the GitHub repository.</p><p class="hint">Drag to spin the sphere, or switch to the flat map. Click any node for its notes, links and official Microsoft documentation.</p>`;
+}
+const lg=document.getElementById('legend');
+lg.innerHTML=Object.entries(G).map(([g,v])=>`<button data-g="${g}" aria-pressed="true"><i class="dot" style="color:${v.c}"></i>${v.n}</button>`).join('');
+lg.querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;hidden.has(g)?hidden.delete(g):hidden.add(g);b.classList.toggle('off',hidden.has(g));b.setAttribute('aria-pressed',!hidden.has(g));focus(sel)});
+document.getElementById('bRes').onclick=e=>{resOn=!resOn;e.currentTarget.setAttribute('aria-pressed',resOn);mark()};
+const ORD=['m365','credits','foundry','chat','core','sep','cpc'];
+let licOn=false,intOn=false;
+const INTT={conn:['Connectors','#38bdf8'],mcp:['MCP','#a78bfa'],api:['APIs','#34d399'],a2a:['Agent to agent','#f472b6'],ext:['Extensions','#fbbf24'],out:['Outbound','#fb923c']};
+const INT={'Copilot Connectors':'conn','Power Platform Connectors':'conn','Custom Connectors':'conn','On-premises Data Gateway':'conn','MCP Servers':'mcp','Microsoft MCP Servers':'mcp','Third-party MCP Servers':'mcp','Custom MCP Servers':'mcp','Work IQ MCP':'mcp','Foundry Tools':'mcp','APIs':'api','Work IQ API':'api','Work IQ Extensibility':'a2a','Plugins':'ext','Skills':'ext','Tools':'ext','External Solutions':'out'};
+const IDESC={conn:'Bring outside data and services in: Copilot connectors index into Microsoft Graph; Power Platform connectors give agents and apps actions; the gateway reaches on-premises systems.',mcp:'Model Context Protocol servers give agents tools: Microsoft-built, third-party and custom, plus Work IQ MCP and the Foundry tool catalogue.',api:'REST APIs, including the Work IQ API and custom APIs behind connectors.',a2a:'Agents calling agents: Work IQ extensibility through A2A, plus REST, MCP, connectors and the CLI.',ext:'Packaged capability added to Copilot and agents: plugins, skills and agent tools.',out:'Systems outside Microsoft that use Work IQ through its API or MCP.'};
+function paint(){
+ const pick=(d,i)=>{const t=ORD.filter(x=>d.lic.includes(x));return t[i]};
+ const T=TH[theme];
+ const ic=d=>INT[d.id]?INTT[INT[d.id]][1]:T.none;
+ node.classed('idim',d=>intOn&&!INT[d.id]);link.classed('idim',d=>intOn&&!(INT[d.source.id]&&INT[d.target.id]));
+ const il=document.getElementById('ilegend');il.hidden=!intOn;il.innerHTML='<div class="ih">Integration types</div>'+Object.entries(INTT).map(([k,v])=>`<div><i class="dot" style="color:${v[1]}"></i>${v[0]} (${Object.values(INT).filter(x=>x===k).length})</div>`).join('');
+ if(intOn){node.select('circle.body').attr('stroke',ic).attr('fill',d=>d.id==='User'?T.user:d.logo?T.logoBg:`color-mix(in srgb,${ic(d)} ${T.mix}%,${T.base})`).style('filter',d=>INT[d.id]?T.glow(ic(d),d):'none');
+  node.select('circle.halo').attr('stroke',d=>INT[d.id]?ic(d):'transparent').attr('stroke-width',2).attr('stroke-opacity',.9);
+  document.getElementById('legend').style.display='none';if(!sel)intro();return}
+ node.select('circle.body').attr('stroke',d=>{if(!licOn)return G[d.g].c;const a=pick(d,0);return a?L[a][1]:T.none})
+  .attr('fill',d=>{if(d.id==='User')return T.user;if(d.logo)return T.logoBg;const c=licOn?(pick(d,0)?L[pick(d,0)][1]:T.none):G[d.g].c;return `color-mix(in srgb,${c} ${T.mix}%,${T.base})`})
+  .style('filter',d=>{const c=licOn?(pick(d,0)?L[pick(d,0)][1]:'transparent'):G[d.g].c;return T.glow(c,d)});
+ node.select('circle.halo').attr('stroke',d=>{if(!licOn)return G[d.g].c;const b=pick(d,1);return b?L[b][1]:'transparent'}).attr('stroke-width',licOn?2.5:1).attr('stroke-opacity',licOn?.95:T.halo);
+ document.getElementById('legend').style.display='';document.getElementById('legend').style.opacity=licOn?.35:1;
+ if(!sel)intro();
+}
+
+const PAL={
+ jarvis:{G:Object.fromEntries(Object.entries(G).map(([k,v])=>[k,v.c])),L:Object.fromEntries(Object.entries(L).map(([k,v])=>[k,v[1]]))},
+ fluent:{G:{core:'#0f6cbd',app:'#0078d4',m365:'#4f52b2',studio:'#8a3ffc',data:'#0b7a75',models:'#b35c00',foundry:'#c50f1f',admin:'#5c6b7a',hybrid:'#ca5010'},
+  L:{m365:'#0078d4',chat:'#0b7a75',credits:'#b35c00',foundry:'#c50f1f',core:'#498205',sep:'#616161',cpc:'#ca5010',frontier:'#8a3ffc',miq:'#038387',preview:'#c239b3',us:'#242424'}},
+ blueprint:{G:{core:'#ffffff',app:'#bfe6ff',m365:'#d6dcff',studio:'#ead6ff',data:'#c6f5e1',models:'#ffe9a6',foundry:'#ffc9c9',admin:'#f2f2f2',hybrid:'#ffd3ad'},
+  L:{m365:'#bfe6ff',chat:'#c6f5e1',credits:'#ffe9a6',foundry:'#ffc9c9',core:'#e2f7c4',sep:'#e4e4e4',cpc:'#ffd3ad',frontier:'#ead6ff',miq:'#a9f0ef',preview:'#ffc6ef',us:'#ffffff'}},
+ obsidian:{G:{core:'#dcddde',app:'#7aa2f7',m365:'#8f8cf2',studio:'#a882ff',data:'#53d3a8',models:'#e0af68',foundry:'#f7768e',admin:'#9aa0a6',hybrid:'#ff9e64'},
+  L:{m365:'#7aa2f7',chat:'#53d3a8',credits:'#e0af68',foundry:'#f7768e',core:'#9ece6a',sep:'#9aa0a6',cpc:'#ff9e64',frontier:'#a882ff',miq:'#5ccfe6',preview:'#f5a0d8',us:'#dcddde'}},
+ galaxy:{G:{core:'#fff6d6',app:'#7df9ff',m365:'#9fa8ff',studio:'#d48cff',data:'#6dffc4',models:'#ffd36e',foundry:'#ff6fa8',admin:'#c9d6ff',hybrid:'#ffa25e'},
+  L:{m365:'#7df9ff',chat:'#6dffc4',credits:'#ffd36e',foundry:'#ff6fa8',core:'#b6ff8a',sep:'#b8c4e8',cpc:'#ffa25e',frontier:'#d48cff',miq:'#8cf3ff',preview:'#ff9be8',us:'#ffffff'}}
+};
+const TH={
+ jarvis:{base:'#02070d',mix:28,none:'#33495a',user:'#0b2b40',logoBg:'#06131f',halo:.35,glow:(c,d)=>`drop-shadow(0 0 ${d.hub?9:5}px ${c})`},
+ fluent:{base:'#ffffff',mix:22,none:'#c8c8c8',user:'#ffffff',logoBg:'#ffffff',halo:.5,glow:(c,d)=>d.hub?'drop-shadow(0 2px 4px rgba(0,0,0,.18))':'drop-shadow(0 1px 1.5px rgba(0,0,0,.14))'},
+ blueprint:{base:'#0d47a1',mix:12,none:'#5d7fb8',user:'#0d47a1',logoBg:'#f4f8ff',halo:.7,glow:()=>'none'},
+ obsidian:{base:'#1e1e1e',mix:70,none:'#4a4a4a',user:'#dcddde',logoBg:'#2b2b2b',halo:0,glow:()=>'none'},
+ galaxy:{base:'#0a0320',mix:35,none:'#3a3460',user:'#1a0b3d',logoBg:'#140a33',halo:.45,glow:(c,d)=>`drop-shadow(0 0 ${d.hub?14:7}px ${c}) drop-shadow(0 0 2px ${c})`}
+};
+const THEMES=['fluent','blueprint','obsidian','galaxy'],DARK={jarvis:1,obsidian:1,galaxy:1,blueprint:1};
+let theme='jarvis';
+try{const t=localStorage.getItem('brainTheme');if(TH[t])theme=t}catch(e){}
+function setTheme(t){
+ theme=t;Object.entries(PAL[t].G).forEach(([k,c])=>{if(G[k])G[k].c=c});Object.entries(PAL[t].L).forEach(([k,c])=>{if(L[k])L[k][1]=c});
+ THEMES.forEach(x=>document.body.classList.toggle(x,x===t));document.documentElement.style.colorScheme=DARK[t]?'dark':'light';
+ document.getElementById('selTheme').value=t;
+ lg.querySelectorAll('button .dot').forEach(dt=>{dt.style.color=G[dt.parentNode.dataset.g].c});
+ try{localStorage.setItem('brainTheme',t)}catch(e){}
+ paint();if(sel)open(sel,false);
+}
+document.getElementById('selTheme').onchange=e=>setTheme(e.target.value);
+document.getElementById('bLic').onclick=e=>{licOn=!licOn;if(licOn){intOn=false;document.getElementById('bInt').setAttribute('aria-pressed',false)}e.currentTarget.setAttribute('aria-pressed',licOn);paint()};
+document.getElementById('bInt').onclick=e=>{intOn=!intOn;if(intOn){licOn=false;document.getElementById('bLic').setAttribute('aria-pressed',false)}e.currentTarget.setAttribute('aria-pressed',intOn);paint()};
+document.getElementById('bFit').onclick=()=>{sel=null;focus(null);intro();mode==='flat'?fit(700):sphereView(700)};
+const q=document.getElementById('q');
+q.oninput=()=>{query=q.value.trim().toLowerCase();mark()};
+q.onkeydown=e=>{if(e.key==='Enter'&&query){const m=N.find(n=>n.id.toLowerCase().includes(query));if(m)open(m.id,true)}};
+const ro=new ResizeObserver(()=>{W=innerWidth;H=innerHeight});ro.observe(document.body);
+let mode='sphere',yaw=0,pitch=-.28,tYaw=null,tPitch=null,dragging=false,lx=0,ly=0,moved=0;
+const RS=430,FOC=1500,RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GORD=['app','m365','studio','data','models','foundry','admin','hybrid'];
+{const list=N.filter(n=>n.id!=='User').sort((a,b)=>GORD.indexOf(a.g)-GORD.indexOf(b.g)||b.deg-a.deg);
+ const M=list.length,GA=Math.PI*(3-Math.sqrt(5));
+ list.forEach((n,i)=>{const y=1-2*(i+.5)/M,r=Math.sqrt(1-y*y),ph=i*GA;n.sx=Math.cos(ph)*r*RS;n.sy=y*RS;n.sz=Math.sin(ph)*r*RS});
+ const u=byId.get('User');u.sx=u.sy=u.sz=0;}
+function proj(n){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=n.sx*cy+n.sz*sy,z1=-n.sx*sy+n.sz*cy,y2=n.sy*cp-z1*sp,z2=n.sy*sp+z1*cp,f=FOC/(FOC-z2);
+ n.px=x1*f;n.py=y2*f;n.pz=z2;n.pf=f}
+function drawSphere(){
+ N.forEach(proj);
+ node.attr('transform',d=>`translate(${d.px},${d.py}) scale(${(d.pf*.95).toFixed(3)})`)
+  .style('opacity',d=>d.id==='User'?1:(.22+.78*((d.pz+RS)/(2*RS))).toFixed(2))
+  .classed('back',d=>d.pz<-RS*.15).classed('mid',d=>d.pz<RS*.3);
+ link.attr('x1',d=>d.source.px).attr('y1',d=>d.source.py).attr('x2',d=>d.target.px).attr('y2',d=>d.target.py)
+  .style('opacity',d=>(.25+.75*(((d.source.pz+d.target.pz)/2+RS)/(2*RS))).toFixed(2));
+ gn.selectAll('g.node').sort((a,b)=>a.pz-b.pz);
+}
+function sphereView(ms){
+ const narrow=W<760,s=Math.max(.3,Math.min(1.4,Math.min((narrow?W:W-420)/(2*RS+260),(H-(narrow?260:200))/(2*RS+160))));
+ const cx=narrow?W/2:(W-380)/2+90,cy=narrow?H*.52:H/2+40;
+ svg.transition().duration(ms).call(zoom.transform,d3.zoomIdentity.translate(cx,cy).scale(s));
+}
+function faceNode(n){
+ const a=Math.atan2(-n.sx,n.sz);let d=a-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));tYaw=yaw+d;
+ tPitch=Math.atan2(n.sy,Math.hypot(n.sx,n.sz));
+}
+function setMode(m){
+ mode=m;document.getElementById('bSph').setAttribute('aria-pressed',m==='sphere');
+ if(m==='sphere'){drawSphere();sphereView(600)}
+ else{node.style('opacity',null).classed('back',false).classed('mid',false);link.style('opacity',null);
+  node.attr('transform',d=>`translate(${d.x},${d.y})`);
+  link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+  sim.alpha(.15).restart();fit(600)}
+}
+document.getElementById('bSph').onclick=()=>setMode(mode==='sphere'?'flat':'sphere');
+const svgEl=svg.node();
+svgEl.addEventListener('pointerdown',e=>{if(mode!=='sphere'||e.button)return;dragging=true;moved=0;lx=e.clientX;ly=e.clientY;tYaw=tPitch=null});
+addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ yaw+=dx*.006;pitch=Math.max(-1.3,Math.min(1.3,pitch-dy*.006));drawSphere()});
+addEventListener('pointerup',()=>{dragging=false});
+svgEl.addEventListener('click',e=>{if(moved>6){e.stopPropagation();moved=0}},true);
+function loop(){
+ if(mode==='sphere'&&!dragging){
+  if(tYaw!==null){yaw+=(tYaw-yaw)*.12;pitch+=(tPitch-pitch)*.12;if(Math.abs(tYaw-yaw)<.002&&Math.abs(tPitch-pitch)<.002){tYaw=tPitch=null}drawSphere()}
+  else if(!RED&&!sel){yaw+=.0016;drawSphere()}
+ }
+ requestAnimationFrame(loop);
+}
+setMode('sphere');requestAnimationFrame(loop);
+intro();setTheme(theme);
+}
+</script>

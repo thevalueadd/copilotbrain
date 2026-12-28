@@ -1,0 +1,49 @@
+name: Correction or addition
+description: Suggest a fix or a new node for the Copilot Architectural Brain
+title: "[Brain] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the brain accurate. Please link an official Microsoft source (Microsoft Learn, a Microsoft blog or support page, a service description or a Message Center post).
+        An independent community project, not affiliated with or endorsed by Microsoft.
+  - type: input
+    id: node
+    attributes:
+      label: Node
+      description: Which node is this about? For a new node, suggest a name.
+      placeholder: e.g. Agent 365 Cost Management
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of change
+      options:
+        - Correction to a description
+        - Licence or status tag
+        - Link between nodes
+        - New node
+        - Official link
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The change
+      description: What should it say or show instead?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Microsoft source link
+      placeholder: https://learn.microsoft.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
