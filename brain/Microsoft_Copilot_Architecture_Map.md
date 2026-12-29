@@ -480,7 +480,7 @@ The registry of every agent: Microsoft, partner, your own and other platforms. S
 
 ## [[Hybrid Intelligence]]
 
-Microsoft's Windows strategy, announced 7 October 2026: run AI locally on the PC or in the cloud, wherever each task fits best, under user and IT control. Not linked to the main Copilot surfaces yet. #requires/copilot-plus-pc
+Microsoft's Windows strategy, announced 7 October 2026: run AI locally on the PC or in the cloud, wherever each task fits best, under user and IT control. Not linked to the main Copilot surfaces yet. #research (Microsoft 365 Copilot use)#requires/copilot-plus-pc
 
 → [[Copilot+ PC]], [[Windows 11]], [[Local Models]], [[GitHub HydraFusion]]
 
@@ -551,38 +551,6 @@ Every node tagged by how it is paid for. Nodes with two tags sit under both. On 
 [[Transcription]], [[Power Platform]], [[Environments]], [[Power Platform Connectors]], [[Custom Connectors]], [[On-premises Data Gateway]], [[Power Platform Data Policies]], [[Dataverse]], [[Power Apps]], [[Power Automate]], [[SharePoint]], [[OneDrive]], [[Fabric IQ]], [[Agent 365]], [[Agent 365 Cost Management]], [[Agent 365 Business Analytics]], [[Agent Registry]], [[Agent Map]], [[Entra Agent ID]], [[Agent Governance]], [[Purview]], [[DLP]], [[Sensitivity Labels]], [[Viva Insights]], [[Dynamics 365]], [[Entra]], [[Intune]], [[Defender]]
 
 Not tagged: structural hubs and placeholders (data sources, MCP servers, APIs, publishing channels, external solutions), and the hybrid intelligence cluster, which carries the Copilot+ PC tag instead.
-
----
-
-## GitHub launch plan (Copilot Architectural Brain)
-
-Decisions so far, for when the repository is set up.
-
-### Structure
-- **The brain** — this notes file — is the master: open data that the community contributes to.
-- **Things built on it** are separate contributions. The first is Alex's A1 poster, a showcase of what the brain makes possible. Others can build their own, such as the model bake-off posters.
-
-### Licence and credit
-- Put the notes and data under Creative Commons Attribution (CC BY).
-- Attribution line: "Built from the Copilot Architectural Brain by Alex".
-- Keep the brain logo outside the CC licence, with simple usage guidelines. Encourage people to add the badge to anything built from the brain, though the licence itself can only require the text credit.
-
-### Disclaimer
-- Add to the README, the poster and anything built from the brain: "An independent community project, not affiliated with or endorsed by Microsoft."
-- Microsoft logos (such as Copilot) may be used as non-commercial community content, in line with past MVP work like the Copilot cheese wheel. Check Microsoft's brand guidelines, or with an MVP contact, if unsure.
-- This is a starting point, not legal advice.
-
-### Contributions
-- Issue template asking for: the node, the change, and a Microsoft source link.
-- Review issues, fold accepted changes into the next version, and credit contributors.
-
-### Versioning
-- Small additions or fixes: 1.1, 1.2 and so on. A big Microsoft change, such as a new licence model: 2.0.
-- Keep a short changelog in this file.
-- The poster carries its version, date and the model that built it.
-
-### Launch ideas
-- Model bake-off: the same brief run through several models, with people voting on the posters.
 
 ---
 
@@ -730,116 +698,12 @@ No official page found yet: [[User]], [[Workflows]], [[Workspaces]], [[Today]].
 
 ---
 
-## Logo map
-
-One line per node that has a logo: file (in the logos folder), size, and source. Large logos mark the architecture pieces. All logos are Microsoft trademarks, so keep the "not affiliated with Microsoft" line on anything that uses them.
-
-| Node | Logo file | Size | Source |
-|---|---|---|---|
-| [[Copilot App]] | logos/copilot-icon.png | Large | Official: Microsoft Agent Resources |
-| [[Cowork]] | logos/cowork-icon.png | Large | Supplied by Alex |
-| [[Agent 365]] | logos/agent365-icon.png | Large | Official: Microsoft Agent Resources |
-| [[Copilot Studio]] | logos/copilot-studio-icon.png | Large | Supplied by Alex (matches official design) |
-| [[Windows 11]] | logos/svg/windows-11.svg | Large | Community: theSVG |
-| [[Foundry Model Catalogue]] | logos/foundry-icon.png | Medium | Official: Microsoft Agent Resources (SVG alternative: svg/foundry-models.svg) |
-| [[Copilot Chat]] | logos/copilot-icon.png | Small | Official: Microsoft Agent Resources |
-| [[Copilot Control System]] | logos/copilot-icon.png | Small | Official: Microsoft Agent Resources (stand-in: no logo of its own) |
-| [[Copilot Managed Runtime]] | logos/copilot-icon.png | Small | Official: Microsoft Agent Resources (stand-in: no logo of its own) |
-| [[Word]] | logos/svg/word.svg | Small | Community: theSVG |
-| [[Excel]] | logos/svg/excel.svg | Small | Community: theSVG |
-| [[PowerPoint]] | logos/svg/powerpoint.svg | Small | Community: theSVG |
-| [[Outlook]] | logos/svg/outlook.svg | Small | Community: theSVG |
-| [[Teams]] | logos/svg/teams.svg | Small | Community: theSVG |
-| [[OneNote]] | logos/svg/onenote.svg | Small | Community: theSVG |
-| [[SharePoint]] | logos/svg/sharepoint.svg | Small | Community: theSVG |
-| [[OneDrive]] | logos/svg/onedrive.svg | Small | Community: theSVG |
-| [[Power Platform]] | logos/svg/power-platform.svg | Small | Community: theSVG |
-| [[Dynamics 365]] | logos/svg/dynamics-365.svg | Small | Community: theSVG (proprietary, no redistribution licence) |
-| [[Purview]] | logos/svg/purview.svg | Small | Community: theSVG (proprietary, no redistribution licence) |
-| [[Defender]] | logos/svg/defender.svg | Small | Community: theSVG |
-| [[Intune]] | logos/svg/intune.svg | Small | Community: theSVG (stand-in: Azure-style icon, not the product logo) |
-| [[Viva Insights]] | logos/svg/viva-insights.svg | Small | Community: theSVG (proprietary, no redistribution licence) |
-| [[Fabric IQ]] | logos/svg/fabric-iq.svg | Small | Community: theSVG (proprietary, no redistribution licence) |
-| [[Foundry IQ]] | logos/svg/foundry-iq.svg | Small | Community: theSVG |
-| [[Local Models]] | logos/svg/foundry-local.svg | Small | Community: theSVG |
-| [[GitHub HydraFusion]] | logos/svg/github-copilot.svg | Small | Community: theSVG |
-
-Still missing: [[Whiteboard]], [[Power Apps]], [[Power Automate]], [[Dataverse]], [[Entra]]. Nodes not listed have no logo and stay text-only.
-
-Also held for later: logos/svg/azure.svg (for the Azure consumption tag), logos/svg/fabric.svg and logos/agent-framework-icon.png.
-
----
-
-## Logos to collect
-
-Official source found: Microsoft's Agent Resources site (microsoft.github.io/agent-resources), run by Microsoft's Copilot Acceleration Team. Its repository (github.com/microsoft/agent-resources) is MIT-licensed code, but the logos are Microsoft trademarks, so the MIT licence does not grant rights to the marks themselves. Files are kept in the logos folder.
-
-SVG logos for most of the remaining products come from theSVG (thesvg.org, github.com/glincker/thesvg), community library. theSVG lists most of these as MIT, but they are Microsoft trademarks whatever the library's licence field says. Keep the disclaimer line, and swap in official Microsoft files where you have them.
-
-Alex to collect the rest. Record each logo's source (official Microsoft or community) when it is added. Keep the "not affiliated with Microsoft" line on anything that uses them.
-
-### Must have
-- [x] Microsoft Copilot: [[Copilot App]], [[Copilot Chat]] — logos/copilot-icon.png (798 × 798 PNG, official, Agent Resources)
-- [x] Copilot Cowork: [[Cowork]] — logos/cowork-icon.png (264 × 272 PNG, supplied by Alex. An SVG would print better at A1)
-- [x] Microsoft Agent 365: [[Agent 365]] — logos/agent365-icon.png (1000 × 630 PNG, official, Agent Resources)
-- [x] Copilot Studio: [[Copilot Studio]] — logos/copilot-studio-icon.png (242 × 254 PNG, supplied by Alex; same design as the official Agent Resources icon. An SVG would still print better at A1)
-- [x] Microsoft Foundry: [[Foundry Model Catalogue]] — logos/foundry-icon.png (500 × 500 PNG, official, Agent Resources)
-- [x] Microsoft Agent Framework (not a node yet; for agent development) — logos/agent-framework-icon.png (314 × 328 PNG, official, Agent Resources)
-
-### Microsoft 365 apps
-- [x] Word: [[Word]] — logos/svg/word.svg
-- [x] Excel: [[Excel]] — logos/svg/excel.svg
-- [x] PowerPoint: [[PowerPoint]] — logos/svg/powerpoint.svg
-- [x] Outlook: [[Outlook]] — logos/svg/outlook.svg
-- [x] Teams: [[Teams]] — logos/svg/teams.svg
-- [x] OneNote: [[OneNote]] — logos/svg/onenote.svg
-- [x] SharePoint: [[SharePoint]] — logos/svg/sharepoint.svg
-- [x] OneDrive: [[OneDrive]] — logos/svg/onedrive.svg
-- [ ] Whiteboard: [[Whiteboard]] (not on theSVG)
-
-### Power Platform and business apps
-- [x] Power Platform: [[Power Platform]] — logos/svg/power-platform.svg
-- [ ] Power Apps: [[Power Apps]] (not on theSVG)
-- [ ] Power Automate: [[Power Automate]] (not on theSVG)
-- [ ] Dataverse: [[Dataverse]] (not on theSVG)
-- [x] Dynamics 365: [[Dynamics 365]] — logos/svg/dynamics-365.svg (listed by theSVG as a Microsoft proprietary icon with no redistribution licence)
-
-### Security and management
-- [x] Microsoft Purview: [[Purview]] — logos/svg/purview.svg (listed by theSVG as a Microsoft proprietary icon with no redistribution licence)
-- [ ] Microsoft Entra: [[Entra]] (theSVG only has Entra sub-service icons, not the main logo)
-- [x] Microsoft Defender: [[Defender]] — logos/svg/defender.svg
-- [x] Microsoft Intune: [[Intune]] — logos/svg/intune.svg (an Azure architecture-style icon, not the current Intune product logo; replace if you find the product logo)
-- [x] Viva Insights: [[Viva Insights]] — logos/svg/viva-insights.svg (listed by theSVG as a Microsoft proprietary icon with no redistribution licence)
-
-### Data, platforms and devices
-- [x] Microsoft Fabric: [[Fabric IQ]] — logos/svg/fabric.svg, plus svg/fabric-iq.svg for [[Fabric IQ]]
-- [x] Azure: Azure consumption tag — logos/svg/azure.svg
-- [x] Windows 11: [[Windows 11]] — logos/svg/windows-11.svg
-- [x] GitHub Copilot: [[GitHub HydraFusion]] — logos/svg/github-copilot.svg (black version for light backgrounds)
-
-### Logo sizes (for the architecture diagram)
-
-The biggest products are the architecture pieces, so their logos are largest. Everything else uses small logos.
-
-- **Large (hero):** [[Copilot App]] (Microsoft Copilot), [[Cowork]], [[Agent 365]], [[Copilot Studio]], and [[Windows 11]] for the hybrid intelligence corner.
-- **Medium:** [[Foundry Model Catalogue]] (Microsoft Foundry), which anchors the models band.
-- **Small:** everything else, including the Microsoft 365 apps, Power Platform, Dynamics 365, the security products, Fabric, Azure, GitHub Copilot, the IQ family, and the Copilot logo where it stands in for [[Copilot Control System]] and [[Copilot Managed Runtime]].
-
-### Bonus SVGs from theSVG
-- [x] Foundry IQ: [[Foundry IQ]] — logos/svg/foundry-iq.svg
-- [x] Foundry Models: [[Foundry Model Catalogue]] — logos/svg/foundry-models.svg (SVG alternative to the Foundry PNG)
-- [x] Foundry Local: [[Local Models]] — logos/svg/foundry-local.svg
-- [~] Microsoft Copilot SVG — logos/svg/copilot.svg (older Copilot design; use the official PNG from Agent Resources instead)
-
-### Check whether a logo exists
-- [ ] Microsoft IQ family (Work IQ, Web IQ, Fabric IQ, Foundry IQ): [[Microsoft IQ]]
-- [x] Copilot Control System: [[Copilot Control System]] — no logo of its own; use logos/copilot-icon.png (decided by Alex)
-- [x] Copilot Managed Runtime: [[Copilot Managed Runtime]] — no logo of its own; use logos/copilot-icon.png (decided by Alex)
-- [ ] Copilot app features (Home, Code, Autopilot, Workspaces): likely in-app icons only
-
----
-
 ## Changelog
+
+### 29 December 2026 — brain kept to the architecture
+
+- Removed four sections about outputs rather than the architecture: GitHub launch plan, Logo map, Logos to collect and Still to do. Visuals built from the brain are now worked on separately.
+- The hybrid intelligence watch item from Still to do moved onto [[Hybrid Intelligence]] as a #research note. The other watch items were already tagged on their nodes.
 
 ### 29 December 2026 — model providers made consistent
 - xAI Grok renamed xAI Models, like the other providers.
@@ -903,12 +767,3 @@ The biggest products are the architecture pieces, so their logos are largest. Ev
 - Workspaces: Frontier tag added. MXC and Intune: marked preview. Copilot Chat basic tier: Outlook exception noted.
 - Naming: Microsoft 365 Copilot app renamed the Microsoft Copilot app; noted on the Copilot app.
 - Not changed: the review said Copilot Chat and standard harness agents come at no extra cost while the Microsoft Copilot harness falls outside the licence. Microsoft's billing page still says the licence lets you build on the Microsoft Copilot harness, with agent usage in credits, so the map follows that wording.
-
----
-
-## Still to do
-
-- Create a logo for the Copilot Architectural Brain
-- Set up the GitHub repository (see GitHub launch plan)
-- Find the missing logos: Whiteboard, Power Apps, Power Automate, Dataverse, Entra
-- Watch: hybrid intelligence for Microsoft 365 Copilot, a date for Agent 365 controls and Intune policy on [[MXC]]
