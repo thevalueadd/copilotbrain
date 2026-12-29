@@ -245,8 +245,8 @@ Model choice appears almost everywhere, so it is one shared node that many parts
 - [[Auto]] — Microsoft picks the model
 - [[Anthropic Models]] — Microsoft subprocessor in Copilot; independent processor in Foundry (see [[Model Hosting Levels]])
 - [[OpenAI Models]] — mostly hosted and operated by Microsoft in Copilot; OpenAI-operated models are a subprocessor
-- [[xAI Grok]] — beyond Frontier from 15 December 2026 (admin setting, off by default; on by default from 21 January 2027); usage billed in Copilot credits #licence/copilot-credits #research (hosting level in Copilot not confirmed)
-- [[Mistral AI Models]] — in Copilot Studio; a Mistral model rolling out through Cowork for Frontier customers from mid-December 2026; usage billed in Copilot credits; a Microsoft subprocessor in Copilot
+- [[xAI Models]] — in Copilot, a Microsoft subprocessor (Microsoft lists the provider as SpaceXAI), switched on by admins through its own setting; also hosted in Foundry. Rollout: beyond Frontier from 15 December 2026, off by default, on by default from 21 January 2027.
+- [[Mistral AI Models]] — in Copilot, a Microsoft subprocessor, available in Copilot Studio and Cowork (rolling out through Cowork for Frontier customers from mid-December 2026); also hosted in Foundry.
 
 ### Where model choice appears
 
@@ -263,7 +263,7 @@ Microsoft classifies every AI provider into one of three levels. The level, not 
 | Level | Who runs it | Terms | Admin control | Examples |
 |---|---|---|---|---|
 | Hosted and operated by Microsoft | Microsoft, on Azure | Microsoft DPA and Product Terms; data does not leave Microsoft | Standard | OpenAI models hosted in Azure, Microsoft MAI models, Black Forest Labs image models |
-| Microsoft subprocessor | Third party, on Microsoft's behalf | Microsoft DPA, Product Terms and enterprise data protection still apply | Admin setting in the Microsoft 365 admin centre ("AI providers operating as Microsoft subprocessors") | Anthropic (since 7 January 2026), OpenAI-operated models, Mistral AI |
+| Microsoft subprocessor | Third party, on Microsoft's behalf | Microsoft DPA, Product Terms and enterprise data protection still apply | Admin setting in the Microsoft 365 admin centre ("AI providers operating as Microsoft subprocessors") | Anthropic (since 7 January 2026), OpenAI-operated models, Mistral AI, xAI (SpaceXAI) |
 | Independent processor | Third party, under its own terms | Provider's own terms, outside Microsoft's DPA and Product Terms | Off unless admins turn it on, in the Microsoft 365 or Power Platform admin centre | Microsoft's page names none |
 
 - EU Data Boundary: Anthropic in Copilot has been outside it; processing moves inside the EU Data Boundary for EU and EFTA from December 2026 (admin setting changed 9 December 2026). Anthropic is on by default outside the EU and EFTA since January 2026.
@@ -278,7 +278,6 @@ Microsoft classifies every AI provider into one of three levels. The level, not 
 - In Foundry, sold directly by Azure; speech models are also offered through Azure Speech.
 - Several are still in private or public preview; none are open source.
 - Not linked to [[Model Choice]] yet: they power features in the background rather than appearing in Copilot's model picker. #research (watch)
-- #research Confirm xAI Grok's level in Copilot.
 
 ---
 
@@ -287,7 +286,7 @@ Microsoft classifies every AI provider into one of three levels. The level, not 
 All models in this catalogue are hosted in Microsoft Foundry. Foundry is the hosting layer; Copilot Studio consumes them from there.
 
 - Scale: 11,000+ models
-- Providers: [[Microsoft MAI Models]], [[OpenAI Models]], [[Anthropic Models]], [[xAI Grok]], [[Meta Models]], [[Mistral AI Models]], [[Cohere Models]], [[Hugging Face Models]], [[NVIDIA Models]], [[Stability AI Models]], [[Black Forest Labs Models]]
+- Providers: [[Microsoft MAI Models]], [[OpenAI Models]], [[Anthropic Models]], [[xAI Models]], [[Meta Models]], [[Mistral AI Models]], [[Cohere Models]], [[Hugging Face Models]], [[NVIDIA Models]], [[Stability AI Models]], [[Black Forest Labs Models]]
 - Premium models are not named individually, as they change quickly.
 - Two sourcing groups: models sold directly by Azure (Microsoft terms, support and SLAs), and models from partners and community, which are most of the catalogue.
 - Deployment: serverless pay-per-token (Global, Data Zone or regional; standard, provisioned or batch), managed compute (VM hours in your subscription), and instant access (preview).
@@ -529,15 +528,15 @@ Every node tagged by how it is paid for. Nodes with two tags sit under both. On 
 
 ### Microsoft 365 Copilot licence
 
-[[Copilot App]], [[Windows]], [[Browser]], [[Mobile]], [[Chat]], [[Cowork]], [[Code]], [[Autopilots]], [[Workflows]], [[Workspaces]], [[Plugins]], [[Home]], [[Today]], [[Memory]], [[Skills]], [[Copilot in M365 Apps]], [[Word]], [[Excel]], [[PowerPoint]], [[Teams]], [[Recap]], [[Facilitator]], [[Channel Agent]], [[Interpreter]], [[Agents in Chat and Group Chat]], [[Whiteboard]], [[OneNote]], [[Agent Mode]], [[Copilot Chat]], [[Copilot Studio]], [[Agents (Studio)]], [[Harness Types]], [[Standard Harness]], [[Microsoft Copilot Harness]], [[Tools]], [[Publishing]], [[Work IQ]], [[Web IQ]], [[Microsoft IQ]], [[Outlook]], [[Copilot Connectors]], [[Agents]], [[Agent Builder]], [[Model Choice]], [[Auto]], [[Anthropic Models]], [[OpenAI Models]], [[xAI Grok]], [[Mistral AI Models]], [[Copilot Control System]], [[Microsoft Agents]], [[SharePoint Advanced Management]], [[Usage Analysis]], [[Copilot for Sales]], [[Copilot for Service]], [[Copilot for Finance]], [[Copilot for Legal]]
+[[Copilot App]], [[Windows]], [[Browser]], [[Mobile]], [[Chat]], [[Cowork]], [[Code]], [[Autopilots]], [[Workflows]], [[Workspaces]], [[Plugins]], [[Home]], [[Today]], [[Memory]], [[Skills]], [[Copilot in M365 Apps]], [[Word]], [[Excel]], [[PowerPoint]], [[Teams]], [[Recap]], [[Facilitator]], [[Channel Agent]], [[Interpreter]], [[Agents in Chat and Group Chat]], [[Whiteboard]], [[OneNote]], [[Agent Mode]], [[Copilot Chat]], [[Copilot Studio]], [[Agents (Studio)]], [[Harness Types]], [[Standard Harness]], [[Microsoft Copilot Harness]], [[Tools]], [[Publishing]], [[Work IQ]], [[Web IQ]], [[Microsoft IQ]], [[Outlook]], [[Copilot Connectors]], [[Agents]], [[Agent Builder]], [[Model Choice]], [[Auto]], [[Anthropic Models]], [[OpenAI Models]], [[xAI Models]], [[Mistral AI Models]], [[Copilot Control System]], [[Microsoft Agents]], [[SharePoint Advanced Management]], [[Usage Analysis]], [[Copilot for Sales]], [[Copilot for Service]], [[Copilot for Finance]], [[Copilot for Legal]]
 
 ### Copilot credits
 
-[[Cowork]], [[Code]], [[Autopilots]], [[Interpreter]], [[Copilot Studio]], [[Copilot Managed Runtime]], [[Agents (Studio)]], [[Harness Types]], [[Standard Harness]], [[Microsoft Copilot Harness]], [[Customer Conversation Harness]], [[Tools]], [[Publishing]], [[Work IQ API]], [[Work IQ MCP]], [[xAI Grok]], [[Mistral AI Models]], [[Copilot Credits]], [[Credits: Models]], [[Credits: Context]], [[Credits: Runtime]], [[Credits: Tools]]
+[[Cowork]], [[Code]], [[Autopilots]], [[Interpreter]], [[Copilot Studio]], [[Copilot Managed Runtime]], [[Agents (Studio)]], [[Harness Types]], [[Standard Harness]], [[Microsoft Copilot Harness]], [[Customer Conversation Harness]], [[Tools]], [[Publishing]], [[Work IQ API]], [[Work IQ MCP]], [[Copilot Credits]], [[Credits: Models]], [[Credits: Context]], [[Credits: Runtime]], [[Credits: Tools]]
 
 ### Azure consumption
 
-[[Foundry IQ]], [[Anthropic Models]], [[OpenAI Models]], [[xAI Grok]], [[Foundry Model Catalogue]], [[Microsoft MAI Models]], [[Meta Models]], [[Hugging Face Models]], [[Mistral AI Models]], [[Cohere Models]], [[NVIDIA Models]], [[Stability AI Models]], [[Black Forest Labs Models]], [[Foundry Agent Service]], [[Model Router]], [[Observability and Evaluations]], [[Foundry Control Plane]], [[Foundry Tools]], [[AI FinOps]], [[Guardrails]], [[Sovereignty]]
+[[Foundry IQ]], [[Anthropic Models]], [[OpenAI Models]], [[xAI Models]], [[Foundry Model Catalogue]], [[Microsoft MAI Models]], [[Meta Models]], [[Hugging Face Models]], [[Mistral AI Models]], [[Cohere Models]], [[NVIDIA Models]], [[Stability AI Models]], [[Black Forest Labs Models]], [[Foundry Agent Service]], [[Model Router]], [[Observability and Evaluations]], [[Foundry Control Plane]], [[Foundry Tools]], [[AI FinOps]], [[Guardrails]], [[Sovereignty]]
 
 ### Copilot Chat (basic)
 
@@ -668,7 +667,7 @@ Official Microsoft sources for each node (Microsoft Learn first, then Microsoft 
 - [[Auto]]: [Choosing the right AI model in Microsoft 365](https://techcommunity.microsoft.com/blog/microsoft365insiderblog/choosing-the-right-ai-model-in-microsoft-365-flexibility-control-and-confidence/4530762)
 - [[Anthropic Models]]: [Anthropic models in Microsoft Online Services](https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor) · [Anthropic joins the Copilot Studio model line-up](https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/anthropic-joins-the-multi-model-lineup-in-microsoft-copilot-studio) · [Foundry model catalogue](https://azure.microsoft.com/en-us/products/ai-model-catalog) · [Data, privacy and security for Claude models in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy) · [Compare Azure-hosted and Anthropic-hosted Claude models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-hosting-comparison) · [Allow external models in Copilot Studio](https://learn.microsoft.com/en-za/power-platform/admin/allow-llm-generative-responses)
 - [[OpenAI Models]]: [Foundry model catalogue](https://azure.microsoft.com/en-us/products/ai-model-catalog) · [Microsoft Foundry Models overview](https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview) · [Choosing the right AI model in Microsoft 365](https://techcommunity.microsoft.com/blog/microsoft365insiderblog/choosing-the-right-ai-model-in-microsoft-365-flexibility-control-and-confidence/4530762) · [Understanding AI functionality and models in Microsoft Online Services](https://learn.microsoft.com/en-us/microsoft-365/copilot/ai-models-overview)
-- [[xAI Grok]]: [Mistral Large 4 and more Grok availability in Copilot](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-mistral-large-4-and-more-grok-availability-in/4582112) · [Expanding model choice in Copilot with Grok](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/expanding-model-choice-in-copilot-with-grok/4555749) · [Foundry model catalogue](https://azure.microsoft.com/en-us/products/ai-model-catalog)
+- [[xAI Models]]: [Mistral Large 4 and more Grok availability in Copilot](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-mistral-large-4-and-more-grok-availability-in/4582112) · [Expanding model choice in Copilot with Grok](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/expanding-model-choice-in-copilot-with-grok/4555749) · [Foundry model catalogue](https://azure.microsoft.com/en-us/products/ai-model-catalog)
 - [[Foundry Model Catalogue]]: [Foundry model catalogue](https://azure.microsoft.com/en-us/products/ai-model-catalog) · [Microsoft Foundry Models overview](https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview) · [Microsoft Foundry documentation](https://learn.microsoft.com/azure/ai-studio)
 - [[Microsoft MAI Models]]: [New MAI models in Microsoft Foundry across text, image, voice and speech](https://azurefeeds.com/2026/06/03/new-mai-models-in-microsoft-foundry-across-text-image-voice-and-speech/) · [Announcing new MAI models, available in Foundry](https://microsoft.ai/news/today-were-announcing-3-new-world-class-mai-models-available-in-foundry/) · [Foundry model catalogue](https://azure.microsoft.com/en-us/products/ai-model-catalog) · [Microsoft Foundry Models overview](https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview)
 - [[Meta Models]]: [Foundry model catalogue](https://azure.microsoft.com/en-us/products/ai-model-catalog) · [Microsoft Foundry Models overview](https://learn.microsoft.com/azure/ai-foundry/concepts/foundry-models-overview)
@@ -841,6 +840,11 @@ The biggest products are the architecture pieces, so their logos are largest. Ev
 ---
 
 ## Changelog
+
+### 29 December 2026 — model providers made consistent
+- xAI Grok renamed xAI Models, like the other providers.
+- xAI confirmed as a Microsoft subprocessor (listed as SpaceXAI); watch flag removed and added to the hosting levels table.
+- xAI and Mistral no longer carry their own Copilot credits tag, in line with the rule that premium models aren't tagged individually; every Copilot model provider now carries the same two tags.
 
 ### 28 December 2026 — MAI models
 - Microsoft Models renamed Microsoft MAI Models and described by modality (no model names); marked hosted by Microsoft; watch flag for Copilot model choice.
