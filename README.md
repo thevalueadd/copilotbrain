@@ -7,7 +7,12 @@ The brain describes:
 - how each part is licensed;
 - the official Microsoft documentation for every part.
 
-It is plain Markdown, so you can read it, search it, drop it into Obsidian, or build your own diagrams, posters, spreadsheets and tools from it.
+The repository has two parts:
+
+- **The brain:** one plain Markdown file you can read, search, drop into Obsidian, or build your own diagrams, posters, spreadsheets and tools from.
+- **JARVIS:** an interactive map that shows the brain as a 3D sphere of connected nodes, so you can explore it, filter it by licence and integration type, and click any node for its notes and official links.
+
+![JARVIS showing the Copilot Architectural Brain](images/jarvis-map.png)
 
 > **An independent community project, not affiliated with or endorsed by Microsoft.**
 > Licensing and features change often. Always check Microsoft's official documentation before you plan or buy.
@@ -38,6 +43,21 @@ It is plain Markdown, so you can read it, search it, drop it into Obsidian, or b
 - **Official links:** Microsoft Learn first, then Microsoft blogs and support pages.
 - **Research flags:** anything still to confirm is tagged `#research`.
 
+## JARVIS: the interactive map
+
+[`jarvis/index.html`](jarvis/index.html) is a single web page. Download the `jarvis` folder and open `index.html` in a browser. It needs an internet connection for its fonts and the D3 library.
+
+- **Sphere view or flat map:** drag to spin, scroll to zoom.
+- **Click a node** to see its description, licence tags, every link to and from it, and the official Microsoft documentation.
+- **Licence view** colours every node by how it's paid for. A second ring means a second licence.
+- **Integration view** shows every connector, MCP, API, agent-to-agent, extension and outbound integration.
+- **Research flags** highlight anything still to confirm.
+- **Find a node** to jump straight to it, and pick from five colour themes.
+
+![JARVIS with Agent 365 selected](images/jarvis-agent-365.png)
+
+JARVIS is built from the brain. When the brain changes, JARVIS is updated to match, and both are logged in the change log.
+
 ## Using it
 
 - **Read it** on GitHub, or in any Markdown editor.
@@ -46,7 +66,7 @@ It is plain Markdown, so you can read it, search it, drop it into Obsidian, or b
 
 ## Built with the brain
 
-What people make from the brain is shared separately, not in this repository, so the brain stays the brain.
+JARVIS lives here alongside the brain. Anything else people make from it, such as posters or spreadsheets, is shared separately.
 
 If you've built something from it, open an issue with a link and we'll list it here.
 
@@ -81,6 +101,6 @@ When you use or build on it, credit:
 
 > Built from the Copilot Architectural Brain by Alex
 
-Microsoft product names are trademarks of Microsoft and are not covered by this licence. The Copilot Architectural Brain logo is also outside the CC licence.
+Microsoft product names are trademarks of Microsoft and are not covered by this licence. The Copilot Architectural Brain logo is also outside the CC licence. The Microsoft product logos in `jarvis/logos` belong to Microsoft and are not covered by this licence.
 
 This is a starting point, not legal advice.
