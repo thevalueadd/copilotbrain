@@ -64,7 +64,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules the brain follows.
 - **1.1, 1.2 and so on:** small additions and fixes.
 - **2.0:** a big Microsoft change, such as a new licence model.
 
-See [CHANGELOG.md](CHANGELOG.md). The brain also keeps a detailed changelog at its end.
+Every change is logged in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
