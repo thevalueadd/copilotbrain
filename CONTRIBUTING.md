@@ -8,7 +8,7 @@ Thank you for helping keep the brain accurate.
 2. Name the node, say what should change, and link an official Microsoft source: Microsoft Learn, a Microsoft blog, a support page, a service description or a Message Center post.
 3. Accepted changes are folded into the next version, and contributors are credited in the changelog.
 
-If you'd rather send a pull request, change `brain/Microsoft_Copilot_Architecture_Map.md`. This repository holds the brain only. Things built from it are shared separately.
+If you'd rather send a pull request, change `brain/Microsoft_Copilot_Architecture_Map.md`. JARVIS (`jarvis/index.html`) is updated from the brain, so changes start in the brain.
 
 ## House rules
 

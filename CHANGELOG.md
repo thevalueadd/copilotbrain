@@ -11,3 +11,4 @@ All changes to the brain are logged here. Each change is also a commit or pull r
 - **Power Platform:** connectors, custom connectors, the on-premises data gateway and data policies.
 - **Integration types:** connector, MCP, API, A2A, extension and outbound, across 17 nodes.
 - **Enterprise Data Protection** and the Copilot Control System.
+- **JARVIS:** the interactive map of the brain, with sphere and flat views, licence and integration views, research flags and five themes.
