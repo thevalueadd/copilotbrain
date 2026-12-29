@@ -1,0 +1,13 @@
+# Changelog
+
+All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
+
+## 1.0 — 29 December 2026: first release
+
+- **Size:** 139 nodes and 247 links, each tagged by licence and status, with official Microsoft links.
+- **Copilot:** surfaces, Work IQ, data sources, model choice and model hosting levels, Microsoft MAI models, Copilot credits (pay-as-you-go and prepaid), Copilot Studio, Skills and Cowork.
+- **Agent 365:** core (included) and premium tiers, Agent Registry, Agent Map, Tools Registry, Entra Agent ID, Agent Governance, the Agent 365 SDK, Cost Management and Business Analytics.
+- **Foundry:** model catalogue, Agent Service, Model Router, Observability and Evaluations, Control Plane, Tools, AI FinOps and sovereignty.
+- **Power Platform:** connectors, custom connectors, the on-premises data gateway and data policies.
+- **Integration types:** connector, MCP, API, A2A, extension and outbound, across 17 nodes.
+- **Enterprise Data Protection** and the Copilot Control System.
