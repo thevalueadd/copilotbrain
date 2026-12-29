@@ -2,6 +2,11 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.1 — 29 December 2026
+
+- **Agent Mode** now hangs off Copilot in Microsoft 365 Apps, and is noted as Word, Excel and PowerPoint only (248 links).
+- **Agent Builder** moved into the Copilot app cluster.
+
 ## 1.0 — 29 December 2026: first release
 
 - **Size:** 139 nodes and 247 links, each tagged by licence and status, with official Microsoft links.

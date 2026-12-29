@@ -44,6 +44,7 @@ The Microsoft 365 Copilot app has been renamed the Microsoft Copilot app (rollin
   - Needs a Microsoft 365 Copilot licence plus Copilot credits (the licence does not include Autopilot usage), Frontier enrolment, an Entra Agent ID, and an MXC isolated environment (Intune Plan 1 or E3).
 - [[Memory]] → [[Work IQ]] — Work IQ MCP exposes the user memory profile to authorised agents, read-only (rolling out December 2026). Not described as part of Work IQ itself.
 - [[Agents]] has its own tab; [[Copilot App]], [[Plugins]] and [[Agents]] form a triangle.
+- [[Agent Builder]] — build agents inside the Copilot app. Sits in the Copilot app cluster; reached through [[Agents]].
 - Pages is a cross-app feature, not a navigation item, so it is left off.
 - [[Cowork]], [[Code]], [[Autopilots]] → [[Model Choice]]
 
@@ -78,7 +79,7 @@ Needs a Microsoft 365 Copilot licence; usage is billed in Copilot credits, price
 
 ## [[Copilot in Microsoft 365 Apps]]
 
-→ [[Word]], [[Excel]], [[PowerPoint]], [[Teams]], [[Whiteboard]] → [[Model Choice]]
+→ [[Word]], [[Excel]], [[PowerPoint]], [[Teams]], [[Whiteboard]], [[Agent Mode]] → [[Model Choice]]
 
 Microsoft lists Word, Excel, PowerPoint, [[OneNote]], [[Outlook]], Teams and [[SharePoint]].
 
@@ -102,7 +103,10 @@ Microsoft lists Word, Excel, PowerPoint, [[OneNote]], [[Outlook]], Teams and [[S
 
 ### [[Agent Mode]]
 
+← [[Copilot in Microsoft 365 Apps]]
 → [[Word]], [[Excel]], [[PowerPoint]], [[Model Choice]]
+
+- Only in Word, Excel and PowerPoint.
 
 - Premium models in agent mode are credit-billed through [[Model Choice]]; no direct credits link.
 
@@ -470,7 +474,6 @@ The registry of every agent: Microsoft, partner, your own and other platforms. S
 
 → [[Agent 365]], [[Copilot Studio]], [[Agent Builder]], [[Work IQ]], [[Plugins]], [[Copilot App]], [[Entra]], [[Defender]]
 
-- [[Agent Builder]] — build agents inside Copilot.
 
 ### [[Intune]]
 
