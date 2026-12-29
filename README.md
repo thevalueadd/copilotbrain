@@ -66,6 +66,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules the brain follows.
 
 Every change is logged in [CHANGELOG.md](CHANGELOG.md).
 
+## About me
+
+I'm Alex Pearce, a Microsoft MVP since 2008. I built the Copilot Architectural Brain to give the community one place that shows how Microsoft AI fits together and how it's licensed.
+
+- [LinkedIn](https://www.linkedin.com/in/ajp15)
+- [Microsoft MVP profile](https://mvp.microsoft.com/en-US/mvp/profile/312d88ae-3c9a-e411-93f2-9cb65495d3c4)
+
 ## Licence
 
 The brain is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
