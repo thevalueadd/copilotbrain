@@ -2,6 +2,10 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.2 — 30 December 2026
+
+- **Agent Builder** is now tagged Copilot Chat (basic), since Copilot Chat users can build agents with it, and links to Copilot Studio (249 links).
+
 ## 1.1 — 29 December 2026
 
 - **Agent Mode** now hangs off Copilot in Microsoft 365 Apps, and is noted as Word, Excel and PowerPoint only (248 links).
