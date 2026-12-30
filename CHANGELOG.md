@@ -2,6 +2,10 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.9 — 30 December 2026
+
+- **JARVIS:** renamed from "Copilot architecture map" to "Copilot Brain".
+
 ## 1.8 — 30 December 2026
 
 - **JARVIS:** removed the "built with" model line from the subtitle.
