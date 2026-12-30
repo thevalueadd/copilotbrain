@@ -105,7 +105,9 @@ Microsoft lists Word, Excel, PowerPoint, [[OneNote]], [[Outlook]], Teams and [[S
 ← [[Copilot in Microsoft 365 Apps]]
 → [[Word]], [[Excel]], [[PowerPoint]], [[Model Choice]]
 
-- Only in Word, Excel and PowerPoint.
+- Only in Word, Excel and PowerPoint. Microsoft now calls it Edit with Copilot.
+- Licensed users get it with the Microsoft 365 Copilot licence. #licence/m365-copilot
+- Users without a licence get it with standard access in tenants of fewer than 2,000 seats (Microsoft 365 Copilot (Basic)). In larger tenants they have no Copilot in the apps, so no Agent Mode. #licence/copilot-chat
 
 - Premium models in agent mode are credit-billed through [[Model Choice]]; no direct credits link.
 
@@ -542,7 +544,7 @@ Every node tagged by how it is paid for. Nodes with two tags sit under both. On 
 
 ### Copilot Chat (basic)
 
-[[Chat]], [[Copilot Chat]], [[Web IQ]], [[Agent Builder]]
+[[Chat]], [[Copilot Chat]], [[Web IQ]], [[Agent Builder]], [[Agent Mode]] (tenants under 2,000 seats)
 
 ### Included with Microsoft 365 (core)
 
