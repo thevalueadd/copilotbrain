@@ -2,6 +2,11 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.11 — 30 December 2026
+
+- **Renamed:** JARVIS is now the Copilot Brain map, in the `copilot-brain` folder. (The JARVIS colour theme keeps its name.)
+- **Credit:** now reads "Built from the Copilot Architectural Brain by Alex Pearce".
+
 ## 1.10 — 30 December 2026
 
 - **JARVIS:** the sphere now starts facing the Copilot app, and Reset view returns to it.
