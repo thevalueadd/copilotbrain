@@ -2,6 +2,11 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.10 — 30 December 2026
+
+- **JARVIS:** the sphere now starts facing the Copilot app, and Reset view returns to it.
+- **JARVIS:** removed the overview's leftover pointer to the old Licence view.
+
 ## 1.9 — 30 December 2026
 
 - **JARVIS:** renamed from "Copilot architecture map" to "Copilot Brain".
