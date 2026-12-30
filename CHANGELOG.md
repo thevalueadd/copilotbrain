@@ -2,6 +2,11 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.4 — 30 December 2026
+
+- **JARVIS:** research flags removed (button, counter, markers and notes). Research stays in the brain as `#research` tags.
+- **JARVIS:** fixed the pressed-button styling in the Fluent, Blueprint, Obsidian and Galaxy themes.
+
 ## 1.3 — 30 December 2026
 
 - **JARVIS:** Licence view button removed. Licences still show on each node's panel.
