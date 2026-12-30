@@ -2,6 +2,10 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.7 — 30 December 2026
+
+- **JARVIS:** "Created by Alex Pearce, Microsoft MVP" under the title, with links to LinkedIn and this GitHub repository.
+
 ## 1.6 — 30 December 2026
 
 - **Agent Mode** now also carries the Copilot Chat (basic) colour, for unlicensed users in tenants of fewer than 2,000 seats (see issue #14).
