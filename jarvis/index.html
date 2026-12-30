@@ -65,7 +65,7 @@ button,select{cursor:pointer}
 select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 select option{color:#111;background:#fff}
 button:hover,input:focus{border-color:var(--cy);box-shadow:0 0 12px rgba(57,213,255,.35);outline:none}
-#bRes[aria-pressed=true],#bLic[aria-pressed=true],#bInt[aria-pressed=true],#bSph[aria-pressed=true]{background:rgba(255,193,69,.16);border-color:var(--gold);color:#ffe2a3}
+#bRes[aria-pressed=true],#bInt[aria-pressed=true],#bSph[aria-pressed=true]{background:rgba(255,193,69,.16);border-color:var(--gold);color:#ffe2a3}
 .legend{position:fixed;left:max(32px,env(safe-area-inset-left,0px));bottom:30px;display:flex;flex-direction:column;gap:6px;max-width:calc(100% - 64px)}
 .legend button{display:flex;align-items:center;gap:8px;min-height:34px;font-size:14px;background:rgba(2,10,18,.7);text-align:left}
 .legend button.off{opacity:.35}
@@ -106,7 +106,7 @@ body.fluent{--cy:#0f6cbd;--dim:#616161;--gold:#b35c00;--ink:#242424;color:#24242
 .fluent input,.fluent button,.fluent select{background:#fff;color:#242424;border:1px solid #d1d1d1;border-radius:6px;font-family:"Segoe UI",system-ui,sans-serif;font-size:14px}
 .fluent input::placeholder{color:#707070}
 .fluent button:hover,.fluent input:focus{border-color:#0078d4;box-shadow:0 0 0 1px #0078d4}
-.fluent #bRes[aria-pressed=true],.fluent #bLic[aria-pressed=true],.fluent #bInt[aria-pressed=true],.fluent #bSph[aria-pressed=true]{background:#ebf3fc;border-color:#0078d4;color:#0f548c}
+.fluent #bRes[aria-pressed=true],.fluent .fluent #bInt[aria-pressed=true],.fluent #bSph[aria-pressed=true]{background:#ebf3fc;border-color:#0078d4;color:#0f548c}
 .fluent .legend button{background:rgba(255,255,255,.9)}
 .fluent .dot{box-shadow:none}
 .fluent aside{background:rgba(255,255,255,.94);border:1px solid #e0e0e0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
@@ -139,7 +139,7 @@ body.blueprint{--cy:#ffffff;--dim:#b9cdf0;--gold:#ffe08a;--ink:#ffffff;font-fami
 .blueprint input,.blueprint button,.blueprint select{font-family:"IBM Plex Mono",monospace;font-size:13px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:0}
 .blueprint input::placeholder{color:#b9cdf0}
 .blueprint button:hover,.blueprint input:focus,.blueprint select:focus{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
-.blueprint #bRes[aria-pressed=true],.blueprint #bLic[aria-pressed=true],.blueprint #bInt[aria-pressed=true],.blueprint #bSph[aria-pressed=true]{background:#fff;color:#0d47a1;border-color:#fff}
+.blueprint #bRes[aria-pressed=true],.blueprint .blueprint #bInt[aria-pressed=true],.blueprint #bSph[aria-pressed=true]{background:#fff;color:#0d47a1;border-color:#fff}
 .blueprint .legend button{background:rgba(13,71,161,.85)}
 .blueprint .dot{box-shadow:none;border:1px solid #fff}
 .blueprint aside{background:rgba(13,71,161,.95);border:1px solid #fff;border-radius:0;box-shadow:6px 6px 0 rgba(255,255,255,.18);backdrop-filter:none}
@@ -165,7 +165,7 @@ body.obsidian{--cy:#a882ff;--dim:#8a8a8a;--gold:#e0af68;--ink:#dcddde;font-famil
 .obsidian .stat.r b{color:#e0af68}
 .obsidian input,.obsidian button,.obsidian select{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;background:#2b2b2b;color:#dcddde;border:1px solid #3f3f3f;border-radius:6px}
 .obsidian button:hover,.obsidian input:focus,.obsidian select:focus{border-color:#a882ff;box-shadow:none}
-.obsidian #bRes[aria-pressed=true],.obsidian #bLic[aria-pressed=true],.obsidian #bInt[aria-pressed=true],.obsidian #bSph[aria-pressed=true]{background:#3d3459;border-color:#a882ff;color:#e6dcff}
+.obsidian #bRes[aria-pressed=true],.obsidian .obsidian #bInt[aria-pressed=true],.obsidian #bSph[aria-pressed=true]{background:#3d3459;border-color:#a882ff;color:#e6dcff}
 .obsidian .legend button{background:#262626}
 .obsidian .dot{box-shadow:none}
 .obsidian aside{background:#262626;border:1px solid #363636;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:none}
@@ -195,7 +195,7 @@ body.galaxy{--cy:#c9a7ff;--dim:#9a8fc7;--gold:#ffd36e;--ink:#f3eeff;font-family:
 .galaxy input,.galaxy button,.galaxy select{font-family:Sora,system-ui,sans-serif;font-size:14px;background:rgba(20,10,51,.75);color:#f3eeff;border:1px solid rgba(201,167,255,.4);border-radius:999px;padding:0 16px}
 .galaxy select{padding-right:32px}
 .galaxy button:hover,.galaxy input:focus,.galaxy select:focus{border-color:#d48cff;box-shadow:0 0 14px rgba(212,140,255,.45)}
-.galaxy #bRes[aria-pressed=true],.galaxy #bLic[aria-pressed=true],.galaxy #bInt[aria-pressed=true],.galaxy #bSph[aria-pressed=true]{background:rgba(212,140,255,.22);border-color:#d48cff;color:#fff}
+.galaxy #bRes[aria-pressed=true],.galaxy .galaxy #bInt[aria-pressed=true],.galaxy #bSph[aria-pressed=true]{background:rgba(212,140,255,.22);border-color:#d48cff;color:#fff}
 .galaxy .legend button{background:rgba(12,5,35,.7)}
 .galaxy aside{background:rgba(14,6,40,.82);border:1px solid rgba(201,167,255,.35);border-radius:18px;box-shadow:0 0 40px rgba(140,80,255,.18)}
 .galaxy aside h2{font-family:Sora,system-ui,sans-serif}
@@ -226,7 +226,7 @@ aside{left:12px;right:12px;width:auto;top:auto;bottom:calc(64px + env(safe-area-
 <i class="frame tl"></i><i class="frame tr"></i><i class="frame bl"></i><i class="frame br"></i>
 
 <div class="top"><header>
-  <div><h1>Copilot architecture map</h1><div class="sub">Microsoft AI · release 1.2 · 30 December 2026 · built with Claude Opus 5.5</div></div>
+  <div><h1>Copilot architecture map</h1><div class="sub">Microsoft AI · release 1.3 · 30 December 2026 · built with Claude Opus 5.5</div></div>
   <div class="stats"><div class="stat"><b id="sN">0</b><span>nodes</span></div><div class="stat"><b id="sL">0</b><span>links</span></div><div class="stat r"><b id="sR">0</b><span>to research</span></div></div>
 </header>
 
@@ -235,7 +235,6 @@ aside{left:12px;right:12px;width:auto;top:auto;bottom:calc(64px + env(safe-area-
   <button id="bRes" aria-pressed="false">Research flags</button>
   <select id="selTheme" aria-label="Design"><option value="jarvis">JARVIS</option><option value="fluent">Fluent</option><option value="blueprint">Blueprint</option><option value="obsidian">Obsidian</option><option value="galaxy">Galaxy</option></select>
   <button id="bSph" aria-pressed="true">Sphere view</button>
-  <button id="bLic" aria-pressed="false">Licence view</button>
   <button id="bInt" aria-pressed="false">Integration view</button>
   <button id="bFit">Reset view</button>
 </div></div>
@@ -509,12 +508,12 @@ lg.innerHTML=Object.entries(G).map(([g,v])=>`<button data-g="${g}" aria-pressed=
 lg.querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;hidden.has(g)?hidden.delete(g):hidden.add(g);b.classList.toggle('off',hidden.has(g));b.setAttribute('aria-pressed',!hidden.has(g));focus(sel)});
 document.getElementById('bRes').onclick=e=>{resOn=!resOn;e.currentTarget.setAttribute('aria-pressed',resOn);mark()};
 const ORD=['m365','credits','foundry','chat','core','sep','cpc'];
-let licOn=false,intOn=false;
+let intOn=false;
 const INTT={conn:['Connectors','#38bdf8'],mcp:['MCP','#a78bfa'],api:['APIs','#34d399'],a2a:['Agent to agent','#f472b6'],ext:['Extensions','#fbbf24'],out:['Outbound','#fb923c']};
 const INT={'Copilot Connectors':'conn','Power Platform Connectors':'conn','Custom Connectors':'conn','On-premises Data Gateway':'conn','MCP Servers':'mcp','Microsoft MCP Servers':'mcp','Third-party MCP Servers':'mcp','Custom MCP Servers':'mcp','Work IQ MCP':'mcp','Foundry Tools':'mcp','APIs':'api','Work IQ API':'api','Work IQ Extensibility':'a2a','Plugins':'ext','Skills':'ext','Tools':'ext','External Solutions':'out'};
 const IDESC={conn:'Bring outside data and services in: Copilot connectors index into Microsoft Graph; Power Platform connectors give agents and apps actions; the gateway reaches on-premises systems.',mcp:'Model Context Protocol servers give agents tools: Microsoft-built, third-party and custom, plus Work IQ MCP and the Foundry tool catalogue.',api:'REST APIs, including the Work IQ API and custom APIs behind connectors.',a2a:'Agents calling agents: Work IQ extensibility through A2A, plus REST, MCP, connectors and the CLI.',ext:'Packaged capability added to Copilot and agents: plugins, skills and agent tools.',out:'Systems outside Microsoft that use Work IQ through its API or MCP.'};
 function paint(){
- const pick=(d,i)=>{const t=ORD.filter(x=>d.lic.includes(x));return t[i]};
+ 
  const T=TH[theme];
  const ic=d=>INT[d.id]?INTT[INT[d.id]][1]:T.none;
  node.classed('idim',d=>intOn&&!INT[d.id]);link.classed('idim',d=>intOn&&!(INT[d.source.id]&&INT[d.target.id]));
@@ -522,11 +521,11 @@ function paint(){
  if(intOn){node.select('circle.body').attr('stroke',ic).attr('fill',d=>d.id==='User'?T.user:d.logo?T.logoBg:`color-mix(in srgb,${ic(d)} ${T.mix}%,${T.base})`).style('filter',d=>INT[d.id]?T.glow(ic(d),d):'none');
   node.select('circle.halo').attr('stroke',d=>INT[d.id]?ic(d):'transparent').attr('stroke-width',2).attr('stroke-opacity',.9);
   document.getElementById('legend').style.display='none';if(!sel)intro();return}
- node.select('circle.body').attr('stroke',d=>{if(!licOn)return G[d.g].c;const a=pick(d,0);return a?L[a][1]:T.none})
-  .attr('fill',d=>{if(d.id==='User')return T.user;if(d.logo)return T.logoBg;const c=licOn?(pick(d,0)?L[pick(d,0)][1]:T.none):G[d.g].c;return `color-mix(in srgb,${c} ${T.mix}%,${T.base})`})
-  .style('filter',d=>{const c=licOn?(pick(d,0)?L[pick(d,0)][1]:'transparent'):G[d.g].c;return T.glow(c,d)});
- node.select('circle.halo').attr('stroke',d=>{if(!licOn)return G[d.g].c;const b=pick(d,1);return b?L[b][1]:'transparent'}).attr('stroke-width',licOn?2.5:1).attr('stroke-opacity',licOn?.95:T.halo);
- document.getElementById('legend').style.display='';document.getElementById('legend').style.opacity=licOn?.35:1;
+ node.select('circle.body').attr('stroke',d=>G[d.g].c)
+  .attr('fill',d=>{if(d.id==='User')return T.user;if(d.logo)return T.logoBg;const c=G[d.g].c;return `color-mix(in srgb,${c} ${T.mix}%,${T.base})`})
+  .style('filter',d=>T.glow(G[d.g].c,d));
+ node.select('circle.halo').attr('stroke',d=>G[d.g].c).attr('stroke-width',1).attr('stroke-opacity',T.halo);
+ document.getElementById('legend').style.display='';document.getElementById('legend').style.opacity=1;
  if(!sel)intro();
 }
 
@@ -560,8 +559,7 @@ function setTheme(t){
  paint();if(sel)open(sel,false);
 }
 document.getElementById('selTheme').onchange=e=>setTheme(e.target.value);
-document.getElementById('bLic').onclick=e=>{licOn=!licOn;if(licOn){intOn=false;document.getElementById('bInt').setAttribute('aria-pressed',false)}e.currentTarget.setAttribute('aria-pressed',licOn);paint()};
-document.getElementById('bInt').onclick=e=>{intOn=!intOn;if(intOn){licOn=false;document.getElementById('bLic').setAttribute('aria-pressed',false)}e.currentTarget.setAttribute('aria-pressed',intOn);paint()};
+document.getElementById('bInt').onclick=e=>{intOn=!intOn;e.currentTarget.setAttribute('aria-pressed',intOn);paint()};
 document.getElementById('bFit').onclick=()=>{sel=null;focus(null);intro();mode==='flat'?fit(700):sphereView(700)};
 const q=document.getElementById('q');
 q.oninput=()=>{query=q.value.trim().toLowerCase();mark()};
