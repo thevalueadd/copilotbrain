@@ -10,7 +10,7 @@ The brain describes:
 The repository has two parts:
 
 - **The brain:** one plain Markdown file you can read, search, drop into Obsidian, or build your own diagrams, posters, spreadsheets and tools from.
-- **JARVIS:** an interactive map that shows the brain as a 3D sphere of connected nodes, so you can explore it, filter it by licence and integration type, and click any node for its notes and official links.
+- **JARVIS:** an interactive map that shows the brain as a 3D sphere of connected nodes, so you can explore it, filter it by integration type, and click any node for its notes and official links.
 
 ![JARVIS showing the Copilot Architectural Brain](images/jarvis-map.png)
 
@@ -49,7 +49,6 @@ The repository has two parts:
 
 - **Sphere view or flat map:** drag to spin, scroll to zoom.
 - **Click a node** to see its description, licence tags, every link to and from it, and the official Microsoft documentation.
-- **Licence view** colours every node by how it's paid for. A second ring means a second licence.
 - **Integration view** shows every connector, MCP, API, agent-to-agent, extension and outbound integration.
 - **Research flags** highlight anything still to confirm.
 - **Find a node** to jump straight to it, and pick from five colour themes.
