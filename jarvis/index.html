@@ -1,5 +1,5 @@
 <title>Copilot architecture map</title>
-<meta name="claude:search" content="An interactive network graph of how Microsoft 365 Copilot fits together: users, Copilot apps, Copilot in the Office apps, Copilot Studio, connections, model choice and the Foundry model catalogue. Product logos mark the main architecture pieces. Choose a design: a glowing JARVIS hologram, light Microsoft Fluent, an architect's blueprint, a quiet Obsidian graph, or a galaxy of stars. Spin it as a 3D sphere or switch to a flat map, and click nodes to see their links, licence tags, open research questions and official Microsoft documentation. Styled as a glowing holographic heads-up display, like an Obsidian graph view or a sci-fi command console.">
+<meta name="claude:search" content="An interactive network graph of how Microsoft 365 Copilot fits together: users, Copilot apps, Copilot in the Office apps, Copilot Studio, connections, model choice and the Foundry model catalogue. Product logos mark the main architecture pieces. Choose a design: a glowing JARVIS hologram, light Microsoft Fluent, an architect's blueprint, a quiet Obsidian graph, or a galaxy of stars. Spin it as a 3D sphere or switch to a flat map, and click nodes to see their links, licence tags and official Microsoft documentation. Styled as a glowing holographic heads-up display, like an Obsidian graph view or a sci-fi command console.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@ button,select{cursor:pointer}
 select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 select option{color:#111;background:#fff}
 button:hover,input:focus{border-color:var(--cy);box-shadow:0 0 12px rgba(57,213,255,.35);outline:none}
-#bRes[aria-pressed=true],#bInt[aria-pressed=true],#bSph[aria-pressed=true]{background:rgba(255,193,69,.16);border-color:var(--gold);color:#ffe2a3}
+#bInt[aria-pressed=true],#bSph[aria-pressed=true]{background:rgba(255,193,69,.16);border-color:var(--gold);color:#ffe2a3}
 .legend{position:fixed;left:max(32px,env(safe-area-inset-left,0px));bottom:30px;display:flex;flex-direction:column;gap:6px;max-width:calc(100% - 64px)}
 .legend button{display:flex;align-items:center;gap:8px;min-height:34px;font-size:14px;background:rgba(2,10,18,.7);text-align:left}
 .legend button.off{opacity:.35}
@@ -106,7 +106,7 @@ body.fluent{--cy:#0f6cbd;--dim:#616161;--gold:#b35c00;--ink:#242424;color:#24242
 .fluent input,.fluent button,.fluent select{background:#fff;color:#242424;border:1px solid #d1d1d1;border-radius:6px;font-family:"Segoe UI",system-ui,sans-serif;font-size:14px}
 .fluent input::placeholder{color:#707070}
 .fluent button:hover,.fluent input:focus{border-color:#0078d4;box-shadow:0 0 0 1px #0078d4}
-.fluent #bRes[aria-pressed=true],.fluent .fluent #bInt[aria-pressed=true],.fluent #bSph[aria-pressed=true]{background:#ebf3fc;border-color:#0078d4;color:#0f548c}
+.fluent #bInt[aria-pressed=true],.fluent #bSph[aria-pressed=true]{background:#ebf3fc;border-color:#0078d4;color:#0f548c}
 .fluent .legend button{background:rgba(255,255,255,.9)}
 .fluent .dot{box-shadow:none}
 .fluent aside{background:rgba(255,255,255,.94);border:1px solid #e0e0e0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
@@ -139,7 +139,7 @@ body.blueprint{--cy:#ffffff;--dim:#b9cdf0;--gold:#ffe08a;--ink:#ffffff;font-fami
 .blueprint input,.blueprint button,.blueprint select{font-family:"IBM Plex Mono",monospace;font-size:13px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:0}
 .blueprint input::placeholder{color:#b9cdf0}
 .blueprint button:hover,.blueprint input:focus,.blueprint select:focus{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
-.blueprint #bRes[aria-pressed=true],.blueprint .blueprint #bInt[aria-pressed=true],.blueprint #bSph[aria-pressed=true]{background:#fff;color:#0d47a1;border-color:#fff}
+.blueprint #bInt[aria-pressed=true],.blueprint #bSph[aria-pressed=true]{background:#fff;color:#0d47a1;border-color:#fff}
 .blueprint .legend button{background:rgba(13,71,161,.85)}
 .blueprint .dot{box-shadow:none;border:1px solid #fff}
 .blueprint aside{background:rgba(13,71,161,.95);border:1px solid #fff;border-radius:0;box-shadow:6px 6px 0 rgba(255,255,255,.18);backdrop-filter:none}
@@ -165,7 +165,7 @@ body.obsidian{--cy:#a882ff;--dim:#8a8a8a;--gold:#e0af68;--ink:#dcddde;font-famil
 .obsidian .stat.r b{color:#e0af68}
 .obsidian input,.obsidian button,.obsidian select{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;background:#2b2b2b;color:#dcddde;border:1px solid #3f3f3f;border-radius:6px}
 .obsidian button:hover,.obsidian input:focus,.obsidian select:focus{border-color:#a882ff;box-shadow:none}
-.obsidian #bRes[aria-pressed=true],.obsidian .obsidian #bInt[aria-pressed=true],.obsidian #bSph[aria-pressed=true]{background:#3d3459;border-color:#a882ff;color:#e6dcff}
+.obsidian #bInt[aria-pressed=true],.obsidian #bSph[aria-pressed=true]{background:#3d3459;border-color:#a882ff;color:#e6dcff}
 .obsidian .legend button{background:#262626}
 .obsidian .dot{box-shadow:none}
 .obsidian aside{background:#262626;border:1px solid #363636;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:none}
@@ -195,7 +195,7 @@ body.galaxy{--cy:#c9a7ff;--dim:#9a8fc7;--gold:#ffd36e;--ink:#f3eeff;font-family:
 .galaxy input,.galaxy button,.galaxy select{font-family:Sora,system-ui,sans-serif;font-size:14px;background:rgba(20,10,51,.75);color:#f3eeff;border:1px solid rgba(201,167,255,.4);border-radius:999px;padding:0 16px}
 .galaxy select{padding-right:32px}
 .galaxy button:hover,.galaxy input:focus,.galaxy select:focus{border-color:#d48cff;box-shadow:0 0 14px rgba(212,140,255,.45)}
-.galaxy #bRes[aria-pressed=true],.galaxy .galaxy #bInt[aria-pressed=true],.galaxy #bSph[aria-pressed=true]{background:rgba(212,140,255,.22);border-color:#d48cff;color:#fff}
+.galaxy #bInt[aria-pressed=true],.galaxy #bSph[aria-pressed=true]{background:rgba(212,140,255,.22);border-color:#d48cff;color:#fff}
 .galaxy .legend button{background:rgba(12,5,35,.7)}
 .galaxy aside{background:rgba(14,6,40,.82);border:1px solid rgba(201,167,255,.35);border-radius:18px;box-shadow:0 0 40px rgba(140,80,255,.18)}
 .galaxy aside h2{font-family:Sora,system-ui,sans-serif}
@@ -226,13 +226,12 @@ aside{left:12px;right:12px;width:auto;top:auto;bottom:calc(64px + env(safe-area-
 <i class="frame tl"></i><i class="frame tr"></i><i class="frame bl"></i><i class="frame br"></i>
 
 <div class="top"><header>
-  <div><h1>Copilot architecture map</h1><div class="sub">Microsoft AI · release 1.3 · 30 December 2026 · built with Claude Opus 5.5</div></div>
-  <div class="stats"><div class="stat"><b id="sN">0</b><span>nodes</span></div><div class="stat"><b id="sL">0</b><span>links</span></div><div class="stat r"><b id="sR">0</b><span>to research</span></div></div>
+  <div><h1>Copilot architecture map</h1><div class="sub">Microsoft AI · release 1.4 · 30 December 2026 · built with Claude Opus 5.5</div></div>
+  <div class="stats"><div class="stat"><b id="sN">0</b><span>nodes</span></div><div class="stat"><b id="sL">0</b><span>links</span></div></div>
 </header>
 
 <div class="tools">
   <input id="q" type="search" placeholder="Find a node…" aria-label="Find a node">
-  <button id="bRes" aria-pressed="false">Research flags</button>
   <select id="selTheme" aria-label="Design"><option value="jarvis">JARVIS</option><option value="fluent">Fluent</option><option value="blueprint">Blueprint</option><option value="obsidian">Obsidian</option><option value="galaxy">Galaxy</option></select>
   <button id="bSph" aria-pressed="true">Sphere view</button>
   <button id="bInt" aria-pressed="false">Integration view</button>
@@ -344,7 +343,7 @@ const N=[
 ['OpenAI Models','models','In Copilot, mostly hosted and operated by Microsoft in Azure, so data does not leave Microsoft. Models operated by OpenAI itself run as a Microsoft subprocessor, with their own admin setting. In Foundry, sold directly by Azure under Microsoft Product Terms.',['m365', 'foundry']],
 ['xAI Models','models','In Copilot, xAI (listed by Microsoft as SpaceXAI) is a Microsoft subprocessor, switched on by admins through its own setting. In Foundry, hosted in the model catalogue.',['m365', 'foundry']],
 ['Foundry Model Catalogue','foundry','11,000+ models, all hosted in Foundry. Copilot Studio consumes them from there. Charged per token on consumption. Providers include Microsoft, OpenAI, Anthropic, xAI, Meta, Mistral AI, Cohere, Hugging Face, NVIDIA, Stability AI and Black Forest Labs.',['foundry']],
-['Microsoft MAI Models','foundry','Microsoft AI’s own model family across reasoning, coding, image, voice and transcription. Hosted and operated by Microsoft, so data does not leave Microsoft. Already inside Copilot features such as image generation in Copilot and PowerPoint, and in GitHub Copilot; sold directly by Azure in Foundry, with speech models also in Azure Speech. Several are still in preview, and none are open source.',['foundry'],'Watch whether MAI models become selectable in Copilot model choice; for now they power features in the background.'],
+['Microsoft MAI Models','foundry','Microsoft AI’s own model family across reasoning, coding, image, voice and transcription. Hosted and operated by Microsoft, so data does not leave Microsoft. Already inside Copilot features such as image generation in Copilot and PowerPoint, and in GitHub Copilot; sold directly by Azure in Foundry, with speech models also in Azure Speech. Several are still in preview, and none are open source.',['foundry'],0],
 ['Meta Models','foundry','Hosted in Foundry.',['foundry']],
 ['Hugging Face Models','foundry','Hosted in Foundry.',['foundry']],
 ['Mistral AI Models','foundry','In Copilot, Mistral AI is a Microsoft subprocessor, available in Copilot Studio and Cowork. In Foundry, hosted in the model catalogue.',['m365', 'foundry']],
@@ -361,7 +360,7 @@ const N=[
 ['Foundry Tools','foundry','The Foundry tool catalog (generally available): built-in tools, catalogue tools including MCP servers, and your own custom tools. Toolbox shares a curated set of tools through one MCP endpoint.',['foundry']],
 ['AI FinOps','foundry','Plan, track, control and optimise AI spend in the Foundry portal and Azure Cost Management. Cost by project, agent and model deployment, ready for chargeback. Cost controls (preview) alert or block at a budget. The open-source FinOps toolkit adds reports and an agent plugin.',['foundry']],
 ['Agent 365 Cost Management','admin','Spending policies and alerts at tenant, group, user, agent and environment level; dashboards by user, group, feature and model family; choose which model families each group can use, including what Auto picks in Cowork; charge usage back to Azure subscriptions; route credit requests to tools such as ServiceNow. Core for Microsoft agents, premium for non-Microsoft agents and services.',['core','sep']],
-['Agent 365 Business Analytics','admin','Shows where AI spend delivers value: usage, spend forecasting and recommendations, with assisted hours, assisted value, success rate and satisfaction by use case. Covers Microsoft and non-Microsoft AI. Filter by organisation, gather feedback through Pulse, and export to Fabric, Power BI or MCP. Needs at least one Microsoft 365 Copilot licence in the tenant.',['core','sep','frontier'],'Confirm the licensing once it leaves Frontier.'],
+['Agent 365 Business Analytics','admin','Shows where AI spend delivers value: usage, spend forecasting and recommendations, with assisted hours, assisted value, success rate and satisfaction by use case. Covers Microsoft and non-Microsoft AI. Filter by organisation, gather feedback through Pulse, and export to Fabric, Power BI or MCP. Needs at least one Microsoft 365 Copilot licence in the tenant.',['core','sep','frontier'],0],
 ['Agent Registry','admin','Every agent in one inventory in the Microsoft 365 admin centre: owner, usage, permissions and risk signals. Connected Platforms sync agents from non-Microsoft platforms; multi-tenant management covers several tenants. Graph API access is premium.',['core', 'sep']],
 ['Agent Map','admin','Premium. A visual map of agent connections, usage, behaviour and relationships across the tenant, grouped by platform.',['sep']],
 ['Tools Registry','admin','Core. Microsoft, third-party and custom plugins, skills and MCP servers in one registry. Admins control which tools Copilot and Microsoft agents can use tenant-wide, and can block MCP servers.',['core']],
@@ -391,16 +390,16 @@ const N=[
 ['Copilot for Legal','admin','Generally available since 15 October 2026, with more than 20 legal skills: a legal plugin in Word (on by default) and a plugin in Cowork. Included with a Microsoft 365 Copilot commercial licence; Cowork use draws on Copilot credits.',['m365']],
 ['Entra','admin','Identity, including identities for agents, and conditional access.',['sep']],
 ['Intune','admin','Device management. MXC agent activity can connect to Intune, alongside Agent 365.',['sep']],
-['Hybrid Intelligence','hybrid','Microsoft Windows strategy announced 7 October 2026: run AI locally on the PC or in the cloud, wherever each task fits best, under user and IT control. Not linked to the main Copilot surfaces yet.',['cpc'],'Microsoft 365 Copilot has not been named yet. Watch for that.'],
+['Hybrid Intelligence','hybrid','Microsoft Windows strategy announced 7 October 2026: run AI locally on the PC or in the cloud, wherever each task fits best, under user and IT control. Not linked to the main Copilot surfaces yet.',['cpc'],0],
 ['Copilot+ PC','hybrid','Device requirement: an NPU of 40+ TOPS and 16 GB of RAM. Local Copilot context, actions and models are for Copilot+ PCs, so not every Windows device can do this.',['cpc']],
 ['Windows 11','hybrid','Runs local agents and apps in Microsoft Execution Containers.'],
-['MXC','hybrid','Microsoft Execution Containers. Generally available on Windows 11. Organisations set which files and networks an agent can reach, enforced at runtime. Three modes: Enforcement, Learning and Permissive. Also the isolated environment Autopilot needs. Intune policy for MXC containers and Agent 365 on-device controls are both announced as coming soon, with no date.',0,'Watch for dates for Intune policy and Agent 365 controls.'],
+['MXC','hybrid','Microsoft Execution Containers. Generally available on Windows 11. Organisations set which files and networks an agent can reach, enforced at runtime. Three modes: Enforcement, Learning and Permissive. Also the isolated environment Autopilot needs. Intune policy for MXC containers and Agent 365 on-device controls are both announced as coming soon, with no date.',0,0],
 ['Local Agents','hybrid','Agents that run locally on the PC, isolated inside an MXC container.'],
 ['Local Apps','hybrid','Apps you build that run locally on the PC, isolated inside an MXC container.'],
 ['Local Models','hybrid','On-device models. Windows ML adds llama.cpp support across GPU, NPU and CPU.',['cpc']],
 ['GitHub HydraFusion','hybrid','Routes GitHub Copilot work between cloud and on-device models. Experimental preview in the GitHub Copilot app, GitHub Copilot CLI and Visual Studio Code.'],
-['Defender','admin','Threat detection and protection, including for agents.',['sep'],'Upskill on Defender for agents.']
-].map(([id,g,d,lic,res,planned])=>({id,g,d,lic:lic||[],res:res||'',planned:!!planned}));
+['Defender','admin','Threat detection and protection, including for agents.',['sep'],0]
+].map(([id,g,d,lic,res,planned])=>({id,g,d,lic:lic||[],planned:!!planned}));
 const E=`User>Copilot App|User>Copilot in M365 Apps|User>Copilot Studio|User>Agents|User>Data Sources|Copilot App>Windows|Copilot App>Browser|Copilot App>Mobile|Copilot App>Chat|Copilot App>Cowork|Copilot App>Code|Copilot App>Autopilots|Copilot App>Workflows|Copilot App>Workspaces|Copilot App>Plugins|Cowork>Model Choice|Code>Model Choice|Autopilots>Model Choice|Plugins>Data Sources|Plugins>Agents|Copilot in M365 Apps>Word|Copilot in M365 Apps>Excel|Copilot in M365 Apps>PowerPoint|Copilot in M365 Apps>Teams|Copilot in M365 Apps>Whiteboard|Copilot in M365 Apps>Model Choice|Copilot in M365 Apps>Agent Mode|Chat>Copilot Chat|Copilot Chat>Web IQ|Copilot Chat>Work IQ|Copilot Chat>Model Choice|Copilot Studio>Agents (Studio)|Copilot Studio>Power Platform|Power Platform>Power Apps|Power Platform>Power Automate|Agents (Studio)>Harness Types|Agents (Studio)>Tools|Agents (Studio)>Data Sources|Agents (Studio)>Publishing|Agents (Studio)>Model Choice|Harness Types>Standard Harness|Harness Types>Microsoft Copilot Harness|Tools>Data Sources|Tools>MCP Servers|Tools>APIs|Publishing>Internal Channels|Publishing>External Channels|Internal Channels>M365 Copilot (channel)|Internal Channels>Teams|Internal Channels>SharePoint|External Channels>Websites|External Channels>Custom Apps|External Channels>Messaging Channels|Data Sources>Work IQ|Data Sources>Web IQ|Data Sources>MCP Servers|Data Sources>APIs|Model Choice>Auto|Model Choice>Anthropic Models|Model Choice>OpenAI Models|Model Choice>xAI Models|Foundry Model Catalogue>Microsoft MAI Models|Foundry Model Catalogue>OpenAI Models|Foundry Model Catalogue>Anthropic Models|Foundry Model Catalogue>xAI Models|Foundry Model Catalogue>Meta Models|Foundry Model Catalogue>Hugging Face Models|Foundry Model Catalogue>Sovereignty|Foundry Model Catalogue>Agents (Studio)|Teams>Work IQ|Teams>Transcription|Teams>Recap|Teams>Facilitator|Teams>Channel Agent|Teams>Interpreter|Teams>Agents in Chat and Group Chat|Transcription>Work IQ|Recap>Work IQ|Interpreter>Copilot Credits|Work IQ>OneDrive|Work IQ>SharePoint|Code>OneDrive|Code>SharePoint|Code>Copilot Managed Runtime|Copilot Managed Runtime>Copilot Credits|Foundry Model Catalogue>Guardrails|Copilot Control System>Copilot Credits|Copilot Control System>Model Choice|Copilot Control System>Agent 365|Copilot Control System>MCP Servers|Copilot Control System>Purview|Copilot Control System>Entra|Copilot Control System>Defender|Copilot Control System>Power Platform|Purview>Work IQ|Entra>Agents|Entra>Agents (Studio)|Defender>Agents|Defender>Agents (Studio)|Agent 365>Agents|Model Choice>Copilot Credits|Power Platform>Environments|Power Platform>Power Platform Connectors|Power Platform>Dataverse|Power Platform>Copilot Managed Runtime|Power Platform Connectors>APIs*|Purview>Sovereignty*|Hybrid Intelligence>Copilot+ PC|Hybrid Intelligence>Windows 11|Hybrid Intelligence>Local Models|Hybrid Intelligence>GitHub HydraFusion|Copilot+ PC>Windows 11|Windows 11>MXC|MXC>Agent 365*|MXC>Intune|GitHub HydraFusion>Local Models|Work IQ>Outlook|Work IQ>Agents|Work IQ>Work IQ Extensibility|Work IQ>Work IQ API|Work IQ>Work IQ MCP|Dataverse>Work IQ|Power Platform Connectors>Work IQ|Work IQ API>External Solutions|Work IQ MCP>External Solutions|Agent 365>Agents (Studio)|Agent 365>Microsoft Agents|Agent 365>Third-party Agents|Agents>Copilot Studio|Agents>Agent Builder|Agent Builder>Copilot Studio|Copilot App>Agents|Copilot App>Home|Copilot App>Memory|Memory>Work IQ*|Workspaces>SharePoint|Workspaces>OneDrive|Autopilots>Agent 365|Agent 365>Windows 11|Agent Mode>Word|Agent Mode>Excel|Agent Mode>PowerPoint|Agent Mode>Model Choice|Cowork>MCP Servers|Cowork>Skills|Cowork>Work IQ|Cowork>Data Sources|Cowork>Workflows|Skills>Plugins|Power Platform Connectors>Data Sources|Data Sources>Fabric IQ|Data Sources>Foundry IQ|Work IQ>Microsoft IQ|Web IQ>Microsoft IQ|Fabric IQ>Microsoft IQ|Foundry IQ>Microsoft IQ|Copilot Connectors>Work IQ|Copilot Connectors>Data Sources|Purview>Agent 365|Purview>DLP|Purview>Sensitivity Labels|Copilot Control System>SharePoint Advanced Management|SharePoint Advanced Management>SharePoint|Copilot Control System>Usage Analysis|Usage Analysis>Viva Insights|MCP Servers>Microsoft MCP Servers|MCP Servers>Third-party MCP Servers|MCP Servers>Custom MCP Servers|Microsoft MCP Servers>Work IQ MCP|Microsoft MCP Servers>Dataverse|MCP Servers>Agent 365|MCP Servers>Entra|MCP Servers>External Solutions|Microsoft Agents>Copilot for Sales|Microsoft Agents>Copilot for Service|Microsoft Agents>Copilot for Finance|Copilot for Sales>Dynamics 365|Copilot for Service>Dynamics 365|Copilot for Finance>Dynamics 365|Dynamics 365>Dataverse|Microsoft Agents>Copilot for Legal|Copilot for Legal>Word|Copilot App>Today|Today>Outlook|Autopilots>MXC|Autopilots>Intune|Autopilots>Entra|Autopilots>Copilot Credits|Copilot in M365 Apps>OneNote|Copilot in M365 Apps>Outlook|Copilot in M365 Apps>SharePoint|OneNote>SharePoint|Harness Types>Customer Conversation Harness|Standard Harness>Data Sources|Microsoft Copilot Harness>Data Sources|Customer Conversation Harness>Data Sources|Cowork>Copilot Managed Runtime|Copilot Studio>Copilot Managed Runtime|Work IQ>Dynamics 365|Foundry Model Catalogue>Mistral AI Models|Foundry Model Catalogue>Cohere Models|Foundry Model Catalogue>NVIDIA Models|Foundry Model Catalogue>Stability AI Models|Foundry Model Catalogue>Black Forest Labs Models|Copilot Credits>Credits: Models|Copilot Credits>Credits: Context|Copilot Credits>Credits: Runtime|Copilot Credits>Credits: Tools|MXC>Local Agents|MXC>Local Apps|Model Choice>Mistral AI Models|Foundry Agent Service>Foundry Model Catalogue|Foundry Agent Service>Foundry IQ|Foundry Agent Service>Foundry Tools|Foundry Agent Service>Observability and Evaluations|Foundry Agent Service>Guardrails|Model Router>Foundry Model Catalogue|Foundry Control Plane>Foundry Agent Service|Foundry Control Plane>Observability and Evaluations|Foundry Tools>MCP Servers|AI FinOps>Foundry Agent Service|AI FinOps>Foundry Model Catalogue|Agent 365>Agent 365 Cost Management|Agent 365>Agent 365 Business Analytics|Agent 365 Cost Management>Copilot Credits|Agent 365 Business Analytics>Copilot Credits|Copilot Chat>Skills|Agents (Studio)>Skills|Foundry Agent Service>Skills|Power Platform Connectors>Custom Connectors|Power Platform Connectors>On-premises Data Gateway|Power Platform Connectors>Power Platform Data Policies|Power Platform>Power Platform Data Policies|Custom Connectors>APIs|Agent 365>Agent Registry|Agent 365>Agent Map|Agent 365>Tools Registry|Agent 365>Entra Agent ID|Agent 365>Agent Governance|Agent 365>Agent 365 SDK|Tools Registry>MCP Servers|Tools Registry>Plugins|Tools Registry>Skills|Entra Agent ID>Entra|Agent 365>Defender|Agent 365>Intune|Agent 365 SDK>MCP Servers|Model Choice>Model Hosting Levels|Foundry Model Catalogue>Model Hosting Levels`
  .split('|').map(s=>{const t=s.endsWith('*');const[a,b]=s.replace('*','').split('>');return{source:a,target:b,tbc:t}});
 
@@ -415,13 +414,12 @@ const harness=`<h3>Harness comparison</h3><div class="scroll"><table><tr><th></t
 
 document.getElementById('sN').textContent=N.length;
 document.getElementById('sL').textContent=E.length;
-document.getElementById('sR').textContent=N.filter(n=>n.res).length;
 
 const anchors={core:[0,0],app:[-1,-.75],m365:[-1.3,.3],studio:[.95,.15],data:[-.55,1.05],models:[.15,-1],foundry:[1.15,-.85],admin:[.35,1.45],hybrid:[-1.45,-1.35]};
 const svg=d3.select('#g');
 const root=svg.append('g');
 const gl=root.append('g'),gn=root.append('g');
-let W=innerWidth,H=innerHeight,k=1,sel=null,hidden=new Set(),resOn=false,query='';
+let W=innerWidth,H=innerHeight,k=1,sel=null,hidden=new Set(),query='';
 
 const sim=d3.forceSimulation(N)
  .force('link',d3.forceLink(E).id(d=>d.id).distance(e=>e.source.hub&&e.target.hub?150:72).strength(.45))
@@ -442,7 +440,6 @@ node.append('circle').attr('class','body').attr('r',d=>d.r)
  .attr('stroke',d=>G[d.g].c)
  .style('filter',d=>`drop-shadow(0 0 ${d.hub?9:5}px ${G[d.g].c})`);
 node.filter(d=>d.logo).append('image').attr('href',d=>'logos/'+d.logo).attr('x',d=>-d.ls/2).attr('y',d=>-d.ls/2).attr('width',d=>d.ls).attr('height',d=>d.ls).attr('preserveAspectRatio','xMidYMid meet').style('pointer-events','none');
-node.filter(d=>d.res).append('circle').attr('class','flag').attr('r',3.2).attr('cx',d=>d.r*.75).attr('cy',d=>-d.r*.75);
 const core=node.filter(d=>d.id==='User');
 [30,40].forEach((r,i)=>{core.append('circle').attr('class','spin').attr('r',r).attr('fill','none').attr('stroke','#39d5ff').attr('stroke-opacity',.55).attr('stroke-width',i?1:2).attr('stroke-dasharray',i?'2 6':'18 10')
  .append('animateTransform').attr('attributeName','transform').attr('type','rotate').attr('from',i?'360':'0').attr('to',i?'0':'360').attr('dur',i?'26s':'14s').attr('repeatCount','indefinite')});
@@ -481,7 +478,7 @@ function focus(id){
   .classed('dim',d=>hidden.has(d.source.g)||hidden.has(d.target.g)||(!!id&&d.source.id!==id&&d.target.id!==id));
 }
 function mark(){
- node.classed('match',d=>(resOn&&!!d.res)||(!!query&&d.id.toLowerCase().includes(query)));
+ node.classed('match',d=>!!query&&d.id.toLowerCase().includes(query));
 }
 const P=document.getElementById('panel');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -490,7 +487,7 @@ function open(id,centre){
  const lic=n.lic.length?n.lic.map(l=>`<span class="tag" style="color:${L[l][1]}">${L[l][0]}</span>`).join(''):'<span class="hint">Not tagged yet</span>';
  const docs=LINKS[id]?`<div class="docs">${LINKS[id].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<small>${esc(u.replace(/^https?:\/\//,'').split('/')[0])}</small></a>`).join('')}</div>`:'<p class="hint">No official page found yet.</p>';
  const links=[...nb.get(id)].sort().map(o=>`<button data-go="${esc(o)}"><i class="dot" style="color:${G[byId.get(o).g].c}"></i>${esc(o)}</button>`).join('');
- P.innerHTML=`<button class="close" id="x">Close</button><div class="grp" style="color:${G[n.g].c}">${G[n.g].n}${n.planned?' · to build':''}</div>${n.logo?`<img class="plogo" src="logos/${esc(n.logo)}" alt="">`:''}<h2>${esc(n.id)}</h2><p>${esc(n.d)}</p>${n.res?`<div class="res">To research: ${esc(n.res)}</div>`:''}${id==='Harness Types'?harness:''}<h3>Licence and requirements</h3><div class="tags">${lic}</div>${INT[id]?`<h3>Integration type</h3><div class="tags"><span class="tag" style="color:${INTT[INT[id]][1]}">${INTT[INT[id]][0]}</span></div><p class="hint">${IDESC[INT[id]]}</p>`:''}<h3>Linked to ${n.deg}</h3><div class="links">${links}</div><h3>Official documentation</h3>${docs}`;
+ P.innerHTML=`<button class="close" id="x">Close</button><div class="grp" style="color:${G[n.g].c}">${G[n.g].n}${n.planned?' · to build':''}</div>${n.logo?`<img class="plogo" src="logos/${esc(n.logo)}" alt="">`:''}<h2>${esc(n.id)}</h2><p>${esc(n.d)}</p>${id==='Harness Types'?harness:''}<h3>Licence and requirements</h3><div class="tags">${lic}</div>${INT[id]?`<h3>Integration type</h3><div class="tags"><span class="tag" style="color:${INTT[INT[id]][1]}">${INTT[INT[id]][0]}</span></div><p class="hint">${IDESC[INT[id]]}</p>`:''}<h3>Linked to ${n.deg}</h3><div class="links">${links}</div><h3>Official documentation</h3>${docs}`;
  P.hidden=false;
  P.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>open(b.dataset.go,true));
  document.getElementById('x').onclick=()=>{sel=null;focus(null);intro()};
@@ -506,7 +503,6 @@ function intro(){
 const lg=document.getElementById('legend');
 lg.innerHTML=Object.entries(G).map(([g,v])=>`<button data-g="${g}" aria-pressed="true"><i class="dot" style="color:${v.c}"></i>${v.n}</button>`).join('');
 lg.querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;hidden.has(g)?hidden.delete(g):hidden.add(g);b.classList.toggle('off',hidden.has(g));b.setAttribute('aria-pressed',!hidden.has(g));focus(sel)});
-document.getElementById('bRes').onclick=e=>{resOn=!resOn;e.currentTarget.setAttribute('aria-pressed',resOn);mark()};
 const ORD=['m365','credits','foundry','chat','core','sep','cpc'];
 let intOn=false;
 const INTT={conn:['Connectors','#38bdf8'],mcp:['MCP','#a78bfa'],api:['APIs','#34d399'],a2a:['Agent to agent','#f472b6'],ext:['Extensions','#fbbf24'],out:['Outbound','#fb923c']};

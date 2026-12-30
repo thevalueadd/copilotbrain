@@ -50,7 +50,6 @@ The repository has two parts:
 - **Sphere view or flat map:** drag to spin, scroll to zoom.
 - **Click a node** to see its description, licence tags, every link to and from it, and the official Microsoft documentation.
 - **Integration view** shows every connector, MCP, API, agent-to-agent, extension and outbound integration.
-- **Research flags** highlight anything still to confirm.
 - **Find a node** to jump straight to it, and pick from five colour themes.
 
 ![JARVIS with Agent 365 selected](images/jarvis-agent-365.png)
