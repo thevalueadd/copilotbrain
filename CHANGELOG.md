@@ -2,6 +2,10 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.5 — 30 December 2026
+
+- **Research moved to GitHub issues:** the six open research items are now issues #7 to #12 with the `research` label, and the `#research` tags are gone from the brain.
+
 ## 1.4 — 30 December 2026
 
 - **JARVIS:** research flags removed (button, counter, markers and notes). Research stays in the brain as `#research` tags.
