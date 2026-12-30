@@ -41,7 +41,7 @@ The repository has two parts:
 - **Integration types:** connectors, MCP, APIs, agent to agent, extensions and outbound.
 - **Model hosting levels:** hosted by Microsoft, Microsoft subprocessor, or independent processor, and how Foundry differs.
 - **Official links:** Microsoft Learn first, then Microsoft blogs and support pages.
-- **Research flags:** anything still to confirm is tagged `#research`.
+- **Open questions:** anything still to confirm or watch is tracked as a [GitHub issue with the research label](https://github.com/thevalueadd/copilotbrain/issues?q=label%3Aresearch).
 
 ## JARVIS: the interactive map
 

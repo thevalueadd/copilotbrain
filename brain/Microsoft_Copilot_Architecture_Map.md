@@ -19,7 +19,6 @@ Last updated: 28 December 2026 (Agent 365 expanded)
 - #status/private-preview — in private preview (Today)
 - #status/frontier — limited to Microsoft's Frontier early-access programme
 - #availability/us-only — US only for now
-- #research — confirm current names and licensing
 
 ---
 
@@ -281,7 +280,7 @@ Microsoft classifies every AI provider into one of three levels. The level, not 
 - Already inside Copilot features: image generation in Copilot and PowerPoint (also Bing), and coding in GitHub Copilot and VS Code.
 - In Foundry, sold directly by Azure; speech models are also offered through Azure Speech.
 - Several are still in private or public preview; none are open source.
-- Not linked to [[Model Choice]] yet: they power features in the background rather than appearing in Copilot's model picker. #research (watch)
+- Not linked to [[Model Choice]] yet: they power features in the background rather than appearing in Copilot's model picker.
 
 ---
 
@@ -298,7 +297,7 @@ All models in this catalogue are hosted in Microsoft Foundry. Foundry is the hos
 
 ### Where Foundry models go
 
-→ [[Agents (Studio)]] only, for now. They do not yet reach the wider Copilot surfaces (Copilot App, Office apps, Copilot Chat). #research (watch for change)
+→ [[Agents (Studio)]] only, for now. They do not yet reach the wider Copilot surfaces (Copilot App, Office apps, Copilot Chat).
 
 ### Billing
 
@@ -421,7 +420,7 @@ Its own node. The common currency for agents since 1 September 2025 (previously 
 
 - [[Purview]] → [[Copilot Control System]], [[Work IQ]], [[Agent 365]], [[DLP]], [[Sensitivity Labels]] — data security and compliance. Microsoft lists 11 capabilities for Copilot: DSPM for AI, auditing, data classification, sensitivity labels, encryption, DLP, Insider Risk Management (risky AI usage), communication compliance, eDiscovery, Data Lifecycle Management (retention) and Compliance Manager.
 - [[Entra]] → [[Agents]], [[Agents (Studio)]] — identity for agents, and conditional access
-- [[Defender]] → [[Agents]], [[Agents (Studio)]] — threat detection and protection #research (upskill)
+- [[Defender]] → [[Agents]], [[Agents (Studio)]] — threat detection and protection
 
 ### [[Agent 365]]
 
@@ -455,7 +454,7 @@ The registry of every agent: Microsoft, partner, your own and other platforms. S
 - Security: risk signals from [[Defender]], [[Entra]] and [[Purview]] in one place; block a risky agent straight away. Purview stops oversharing, Defender watches for threats and can block tool calls, [[Intune]] adds device compliance for agents.
 
 - [[Agent 365 Cost Management]] → [[Copilot Credits]] — spending policies and alerts at tenant, group, user, agent and environment level; dashboards by user, group, feature and model family; set which model families each group can use, including what Auto picks in Cowork; charge usage to Azure subscriptions or resource groups; delegate policy management; route credit requests to tools such as ServiceNow; manage via Graph APIs; project spend in the action centre. Users see their own credit use in Copilot Studio and Copilot Code. Core for Microsoft agents; non-Microsoft agents and services are premium. #licence/included-core #licence/separate
-- [[Agent 365 Business Analytics]] → [[Copilot Credits]] — where AI spend delivers value: usage, spend forecasting and recommendations, measured by use case with assisted hours, assisted value, success rate and satisfaction. Covers Microsoft and non-Microsoft AI. Filter by manager hierarchy, organisation and job function; gather feedback through Pulse; export to Fabric, Power BI, data warehouses or MCP. Needs at least one Microsoft 365 Copilot licence in the tenant. Roadmap 583100 adds AI value and task completion metrics to the admin centre. #licence/included-core #licence/separate #status/frontier #research (licensing after Frontier)
+- [[Agent 365 Business Analytics]] → [[Copilot Credits]] — where AI spend delivers value: usage, spend forecasting and recommendations, measured by use case with assisted hours, assisted value, success rate and satisfaction. Covers Microsoft and non-Microsoft AI. Filter by manager hierarchy, organisation and job function; gather feedback through Pulse; export to Fabric, Power BI, data warehouses or MCP. Needs at least one Microsoft 365 Copilot licence in the tenant. Roadmap 583100 adds AI value and task completion metrics to the admin centre. #licence/included-core #licence/separate #status/frontier
 
 - [[Microsoft Agents]] — Microsoft's support page names eight: Researcher, Analyst, Visual Creator, Idea Coach, Writing Coach, Prompt Coach, Learning Coach and Career Coach. In Teams: Facilitator and [[Channel Agent]]. Plus the role-based agents below.
   - [[Copilot for Sales]], [[Copilot for Service]], [[Copilot for Finance]] → [[Dynamics 365]] — role-based agents, included with the Microsoft 365 Copilot licence #licence/m365-copilot
@@ -483,7 +482,7 @@ The registry of every agent: Microsoft, partner, your own and other platforms. S
 
 ## [[Hybrid Intelligence]]
 
-Microsoft's Windows strategy, announced 7 October 2026: run AI locally on the PC or in the cloud, wherever each task fits best, under user and IT control. Not linked to the main Copilot surfaces yet. #research (Microsoft 365 Copilot use)#requires/copilot-plus-pc
+Microsoft's Windows strategy, announced 7 October 2026: run AI locally on the PC or in the cloud, wherever each task fits best, under user and IT control. Not linked to the main Copilot surfaces yet. #requires/copilot-plus-pc
 
 → [[Copilot+ PC]], [[Windows 11]], [[Local Models]], [[GitHub HydraFusion]]
 
@@ -491,12 +490,12 @@ Microsoft's Windows strategy, announced 7 October 2026: run AI locally on the PC
 - [[Windows 11]] → [[MXC]]
 - [[MXC]] — Microsoft Execution Containers. Generally available on Windows 11. Local agents and apps run in a container; organisations set which files and networks an agent can reach, enforced at runtime. Already supported by GitHub Copilot, Codex and OpenClaw. Three modes: Enforcement, Learning and Permissive. Also the isolated environment Autopilot needs. Intune policy for MXC process containers is announced as "coming soon", with no date.
   - [[MXC]] → [[Local Agents]], [[Local Apps]] — both run locally on the PC, isolated inside the container.
-  - [[MXC]] → [[Agent 365]] (on-device controls announced, no date yet) #research, [[Intune]]
+  - [[MXC]] → [[Agent 365]] (on-device controls announced, no date yet), [[Intune]]
 - [[Local Models]] — on-device models; Windows ML adds llama.cpp support across GPU, NPU and CPU. #requires/copilot-plus-pc
 - [[GitHub HydraFusion]] → [[Local Models]] — routes GitHub Copilot work between cloud and on-device models. Experimental preview in the GitHub Copilot app, GitHub Copilot CLI and Visual Studio Code.
 
 Fact check (14 December 2026):
-- The October announcement named GitHub Copilot (through HydraFusion). It did not name Microsoft 365 Copilot. #research (watch for this)
+- The October announcement named GitHub Copilot (through HydraFusion). It did not name Microsoft 365 Copilot.
 - There is no "efficient" mode; MXC's modes are Enforcement, Learning and Permissive.
 
 ## Integration types

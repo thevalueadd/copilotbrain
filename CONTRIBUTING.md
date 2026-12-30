@@ -18,7 +18,7 @@ If you'd rather send a pull request, change `brain/Microsoft_Copilot_Architectur
 - **Enterprise Data Protection stands alone**, with no links.
 - **Sovereignty belongs to Foundry only.** There is no data-residency node.
 - **Copilot credits:** 1 credit = US$0.01 pay-as-you-go. Prepaid credits are annual. The four drivers are models, context, tools and runtime.
-- **Flag what's unconfirmed.** Use `#research`.
+- **Flag what's unconfirmed.** Open an issue with the `research` label rather than adding notes to the brain.
 - **UK English** throughout.
 
 ## Disclaimer
