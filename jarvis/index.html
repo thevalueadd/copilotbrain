@@ -226,7 +226,7 @@ aside{left:12px;right:12px;width:auto;top:auto;bottom:calc(64px + env(safe-area-
 <i class="frame tl"></i><i class="frame tr"></i><i class="frame bl"></i><i class="frame br"></i>
 
 <div class="top"><header>
-  <div><h1>Copilot Brain</h1><div class="sub">Microsoft AI · release 1.9 · 30 December 2026</div><div class="by">Created by Alex Pearce, Microsoft MVP · <a href="https://www.linkedin.com/in/ajp15" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/thevalueadd/copilotbrain" target="_blank" rel="noopener">GitHub</a></div></div>
+  <div><h1>Copilot Brain</h1><div class="sub">Microsoft AI · release 1.10 · 30 December 2026</div><div class="by">Created by Alex Pearce, Microsoft MVP · <a href="https://www.linkedin.com/in/ajp15" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/thevalueadd/copilotbrain" target="_blank" rel="noopener">GitHub</a></div></div>
   <div class="stats"><div class="stat"><b id="sN">0</b><span>nodes</span></div><div class="stat"><b id="sL">0</b><span>links</span></div></div>
 </header>
 
@@ -498,7 +498,7 @@ function open(id,centre){
 function intro(){
  if(W<760){P.hidden=true;return}
  P.hidden=false;
- P.innerHTML=`<div class="grp" style="color:var(--cy)">Overview</div><h2>How Copilot connects</h2><p>The User sits at the centre. Branches run out to the Copilot app, Copilot in the Office apps, Copilot Studio and the data sources layer, where the Microsoft IQ family sits. Model choice is shared by almost everything, and Foundry feeds Studio agents only, for now. Hybrid intelligence sits on its own, reached through Windows 11 and MXC. The admin and security cluster holds the Copilot Control System, Copilot credits, Agent 365, Purview, Entra and Defender.</p><h3>Licence tags</h3><p class="hint">Turn on Licence view to colour every node by how it is paid for. A second ring means a second licence.</p><div class="tags">${Object.values(L).map(l=>`<span class="tag" style="color:${l[1]}">${l[0]}</span>`).join('')}</div><p class="hint">Drag to spin the sphere, or switch to the flat map. Click any node for its notes, links and official Microsoft documentation.</p>`;
+ P.innerHTML=`<div class="grp" style="color:var(--cy)">Overview</div><h2>How Copilot connects</h2><p>The User sits at the centre. Branches run out to the Copilot app, Copilot in the Office apps, Copilot Studio and the data sources layer, where the Microsoft IQ family sits. Model choice is shared by almost everything, and Foundry feeds Studio agents only, for now. Hybrid intelligence sits on its own, reached through Windows 11 and MXC. The admin and security cluster holds the Copilot Control System, Copilot credits, Agent 365, Purview, Entra and Defender.</p><h3>Licence tags</h3><p class="hint">Open any node to see how it is licensed.</p><div class="tags">${Object.values(L).map(l=>`<span class="tag" style="color:${l[1]}">${l[0]}</span>`).join('')}</div><p class="hint">Drag to spin the sphere, or switch to the flat map. Click any node for its notes, links and official Microsoft documentation.</p>`;
 }
 const lg=document.getElementById('legend');
 lg.innerHTML=Object.entries(G).map(([g,v])=>`<button data-g="${g}" aria-pressed="true"><i class="dot" style="color:${v.c}"></i>${v.n}</button>`).join('');
@@ -556,13 +556,13 @@ function setTheme(t){
 }
 document.getElementById('selTheme').onchange=e=>setTheme(e.target.value);
 document.getElementById('bInt').onclick=e=>{intOn=!intOn;e.currentTarget.setAttribute('aria-pressed',intOn);paint()};
-document.getElementById('bFit').onclick=()=>{sel=null;focus(null);intro();mode==='flat'?fit(700):sphereView(700)};
+document.getElementById('bFit').onclick=()=>{sel=null;focus(null);intro();if(mode==='flat')fit(700);else{[tYaw,tPitch]=startAngles();sphereView(700)}};
 const q=document.getElementById('q');
 q.oninput=()=>{query=q.value.trim().toLowerCase();mark()};
 q.onkeydown=e=>{if(e.key==='Enter'&&query){const m=N.find(n=>n.id.toLowerCase().includes(query));if(m)open(m.id,true)}};
 const ro=new ResizeObserver(()=>{W=innerWidth;H=innerHeight});ro.observe(document.body);
 let mode='sphere',yaw=0,pitch=-.28,tYaw=null,tPitch=null,dragging=false,lx=0,ly=0,moved=0;
-const RS=430,FOC=1500,RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const START_TILT=-.35,RS=430,FOC=1500,RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GORD=['app','m365','studio','data','models','foundry','admin','hybrid'];
 {const list=N.filter(n=>n.id!=='User').sort((a,b)=>GORD.indexOf(a.g)-GORD.indexOf(b.g)||b.deg-a.deg);
  const M=list.length,GA=Math.PI*(3-Math.sqrt(5));
@@ -585,6 +585,7 @@ function sphereView(ms){
  const cx=narrow?W/2:(W-380)/2+90,cy=narrow?H*.52:H/2+40;
  svg.transition().duration(ms).call(zoom.transform,d3.zoomIdentity.translate(cx,cy).scale(s));
 }
+function startAngles(){const n=N.find(x=>x.id==='Copilot App');return [Math.atan2(-n.sx,n.sz),Math.max(-1.2,Math.min(1.2,Math.atan2(n.sy,Math.hypot(n.sx,n.sz))+START_TILT))]}
 function faceNode(n){
  const a=Math.atan2(-n.sx,n.sz);let d=a-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));tYaw=yaw+d;
  tPitch=Math.atan2(n.sy,Math.hypot(n.sx,n.sz));
@@ -611,7 +612,7 @@ function loop(){
  }
  requestAnimationFrame(loop);
 }
-setMode('sphere');requestAnimationFrame(loop);
+[yaw,pitch]=startAngles();setMode('sphere');requestAnimationFrame(loop);
 intro();setTheme(theme);
 }
 </script>
