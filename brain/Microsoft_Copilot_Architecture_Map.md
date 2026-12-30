@@ -44,7 +44,7 @@ The Microsoft 365 Copilot app has been renamed the Microsoft Copilot app (rollin
   - Needs a Microsoft 365 Copilot licence plus Copilot credits (the licence does not include Autopilot usage), Frontier enrolment, an Entra Agent ID, and an MXC isolated environment (Intune Plan 1 or E3).
 - [[Memory]] → [[Work IQ]] — Work IQ MCP exposes the user memory profile to authorised agents, read-only (rolling out December 2026). Not described as part of Work IQ itself.
 - [[Agents]] has its own tab; [[Copilot App]], [[Plugins]] and [[Agents]] form a triangle.
-- [[Agent Builder]] — build agents inside the Copilot app. Sits in the Copilot app cluster; reached through [[Agents]].
+- [[Agent Builder]] → [[Copilot Studio]] — build agents inside the Copilot app, included with Copilot Chat (basic). Agents can be copied to Copilot Studio to take them further. Sits in the Copilot app cluster; reached through [[Agents]]. #licence/copilot-chat
 - Pages is a cross-app feature, not a navigation item, so it is left off.
 - [[Cowork]], [[Code]], [[Autopilots]] → [[Model Choice]]
 
@@ -531,7 +531,7 @@ Every node tagged by how it is paid for. Nodes with two tags sit under both. On 
 
 ### Microsoft 365 Copilot licence
 
-[[Copilot App]], [[Windows]], [[Browser]], [[Mobile]], [[Chat]], [[Cowork]], [[Code]], [[Autopilots]], [[Workflows]], [[Workspaces]], [[Plugins]], [[Home]], [[Today]], [[Memory]], [[Skills]], [[Copilot in M365 Apps]], [[Word]], [[Excel]], [[PowerPoint]], [[Teams]], [[Recap]], [[Facilitator]], [[Channel Agent]], [[Interpreter]], [[Agents in Chat and Group Chat]], [[Whiteboard]], [[OneNote]], [[Agent Mode]], [[Copilot Chat]], [[Copilot Studio]], [[Agents (Studio)]], [[Harness Types]], [[Standard Harness]], [[Microsoft Copilot Harness]], [[Tools]], [[Publishing]], [[Work IQ]], [[Web IQ]], [[Microsoft IQ]], [[Outlook]], [[Copilot Connectors]], [[Agents]], [[Agent Builder]], [[Model Choice]], [[Auto]], [[Anthropic Models]], [[OpenAI Models]], [[xAI Models]], [[Mistral AI Models]], [[Copilot Control System]], [[Microsoft Agents]], [[SharePoint Advanced Management]], [[Usage Analysis]], [[Copilot for Sales]], [[Copilot for Service]], [[Copilot for Finance]], [[Copilot for Legal]]
+[[Copilot App]], [[Windows]], [[Browser]], [[Mobile]], [[Chat]], [[Cowork]], [[Code]], [[Autopilots]], [[Workflows]], [[Workspaces]], [[Plugins]], [[Home]], [[Today]], [[Memory]], [[Skills]], [[Copilot in M365 Apps]], [[Word]], [[Excel]], [[PowerPoint]], [[Teams]], [[Recap]], [[Facilitator]], [[Channel Agent]], [[Interpreter]], [[Agents in Chat and Group Chat]], [[Whiteboard]], [[OneNote]], [[Agent Mode]], [[Copilot Chat]], [[Copilot Studio]], [[Agents (Studio)]], [[Harness Types]], [[Standard Harness]], [[Microsoft Copilot Harness]], [[Tools]], [[Publishing]], [[Work IQ]], [[Web IQ]], [[Microsoft IQ]], [[Outlook]], [[Copilot Connectors]], [[Agents]], [[Model Choice]], [[Auto]], [[Anthropic Models]], [[OpenAI Models]], [[xAI Models]], [[Mistral AI Models]], [[Copilot Control System]], [[Microsoft Agents]], [[SharePoint Advanced Management]], [[Usage Analysis]], [[Copilot for Sales]], [[Copilot for Service]], [[Copilot for Finance]], [[Copilot for Legal]]
 
 ### Copilot credits
 
@@ -543,7 +543,7 @@ Every node tagged by how it is paid for. Nodes with two tags sit under both. On 
 
 ### Copilot Chat (basic)
 
-[[Chat]], [[Copilot Chat]], [[Web IQ]]
+[[Chat]], [[Copilot Chat]], [[Web IQ]], [[Agent Builder]]
 
 ### Included with Microsoft 365 (core)
 
