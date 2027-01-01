@@ -12,6 +12,8 @@ The repository has two parts:
 - **The brain:** one plain Markdown file you can read, search, drop into Obsidian, or build your own diagrams, posters, spreadsheets and tools from.
 - **Copilot Brain:** an interactive map that shows the brain as a 3D sphere of connected nodes, so you can explore it, filter it by integration type, and click any node for its notes and official links.
 
+**[Open the live Copilot Brain map](https://thevalueadd.github.io/copilotbrain/copilot-brain/)**
+
 ![Copilot Brain, the interactive map of the brain](images/copilot-brain-map.png)
 
 > **An independent community project, not affiliated with or endorsed by Microsoft.**
@@ -45,7 +47,9 @@ The repository has two parts:
 
 ## Copilot Brain: the interactive map
 
-[`copilot-brain/index.html`](copilot-brain/index.html) is a single web page. Download the `copilot-brain` folder and open `index.html` in a browser. It needs an internet connection for its fonts and the D3 library.
+**Live map:** [thevalueadd.github.io/copilotbrain/copilot-brain](https://thevalueadd.github.io/copilotbrain/copilot-brain/)
+
+[`copilot-brain/index.html`](copilot-brain/index.html) is a single web page. To run it offline, download the `copilot-brain` folder and open `index.html` in a browser. It needs an internet connection for its fonts and the D3 library.
 
 - **Sphere view or flat map:** drag to spin, scroll to zoom.
 - **Click a node** to see its description, licence tags, every link to and from it, and the official Microsoft documentation.
