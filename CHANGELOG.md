@@ -2,6 +2,10 @@
 
 All changes to the brain are logged here. Each change is also a commit or pull request in this repository.
 
+## 1.12 — 1 January 2027
+
+- **New node: DSPM for AI** (Purview Data Security Posture Management for AI), in Admin and security. Tagged separate licence (E5, E5 Compliance or the Purview suite) and Azure consumption (pay-as-you-go for third-party AI apps). Linked from Purview and to Copilot Chat, the Copilot app and Copilot Studio. Now 140 nodes and 253 links.
+
 ## 1.11 — 30 December 2026
 
 - **Renamed:** JARVIS is now the Copilot Brain map, in the `copilot-brain` folder. (The JARVIS colour theme keeps its name.)

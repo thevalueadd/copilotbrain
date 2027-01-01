@@ -420,9 +420,19 @@ Its own node. The common currency for agents since 1 September 2025 (previously 
 
 ### Security trio
 
-- [[Purview]] → [[Copilot Control System]], [[Work IQ]], [[Agent 365]], [[DLP]], [[Sensitivity Labels]] — data security and compliance. Microsoft lists 11 capabilities for Copilot: DSPM for AI, auditing, data classification, sensitivity labels, encryption, DLP, Insider Risk Management (risky AI usage), communication compliance, eDiscovery, Data Lifecycle Management (retention) and Compliance Manager.
+- [[Purview]] → [[Copilot Control System]], [[Work IQ]], [[Agent 365]], [[DLP]], [[Sensitivity Labels]], [[DSPM for AI]] — data security and compliance. Microsoft lists 11 capabilities for Copilot: DSPM for AI, auditing, data classification, sensitivity labels, encryption, DLP, Insider Risk Management (risky AI usage), communication compliance, eDiscovery, Data Lifecycle Management (retention) and Compliance Manager.
 - [[Entra]] → [[Agents]], [[Agents (Studio)]] — identity for agents, and conditional access
 - [[Defender]] → [[Agents]], [[Agents (Studio)]] — threat detection and protection
+
+### [[DSPM for AI]]
+
+← [[Purview]]
+→ [[Copilot Chat]], [[Copilot App]], [[Copilot Studio]]
+
+- Data Security Posture Management for AI in the Purview portal. Monitors AI use across Copilot, agents and third-party AI apps: prompts, risky use, shadow AI and oversharing.
+- Runs a weekly data risk assessment of the top 100 SharePoint sites with no setup, and offers one-click recommended policies.
+- Full policy-driven use comes with Microsoft 365 E5, E5 Compliance or the Purview suite; E3 gets reduced visibility. Microsoft's licensing pages don't state this directly. #licence/separate
+- Monitoring Microsoft 365 Copilot needs users with a Microsoft 365 Copilot licence and auditing turned on. Monitoring other AI apps uses Purview pay-as-you-go billing through Azure. #licence/azure-consumption
 
 ### [[Agent 365]]
 
@@ -540,7 +550,7 @@ Every node tagged by how it is paid for. Nodes with two tags sit under both. On 
 
 ### Azure consumption
 
-[[Foundry IQ]], [[Anthropic Models]], [[OpenAI Models]], [[xAI Models]], [[Foundry Model Catalogue]], [[Microsoft MAI Models]], [[Meta Models]], [[Hugging Face Models]], [[Mistral AI Models]], [[Cohere Models]], [[NVIDIA Models]], [[Stability AI Models]], [[Black Forest Labs Models]], [[Foundry Agent Service]], [[Model Router]], [[Observability and Evaluations]], [[Foundry Control Plane]], [[Foundry Tools]], [[AI FinOps]], [[Guardrails]], [[Sovereignty]]
+[[Foundry IQ]], [[Anthropic Models]], [[OpenAI Models]], [[xAI Models]], [[Foundry Model Catalogue]], [[Microsoft MAI Models]], [[Meta Models]], [[Hugging Face Models]], [[Mistral AI Models]], [[Cohere Models]], [[NVIDIA Models]], [[Stability AI Models]], [[Black Forest Labs Models]], [[Foundry Agent Service]], [[Model Router]], [[Observability and Evaluations]], [[Foundry Control Plane]], [[Foundry Tools]], [[AI FinOps]], [[Guardrails]], [[Sovereignty]], [[DSPM for AI]]
 
 ### Copilot Chat (basic)
 
@@ -552,7 +562,7 @@ Every node tagged by how it is paid for. Nodes with two tags sit under both. On 
 
 ### Separate licence
 
-[[Transcription]], [[Power Platform]], [[Environments]], [[Power Platform Connectors]], [[Custom Connectors]], [[On-premises Data Gateway]], [[Power Platform Data Policies]], [[Dataverse]], [[Power Apps]], [[Power Automate]], [[SharePoint]], [[OneDrive]], [[Fabric IQ]], [[Agent 365]], [[Agent 365 Cost Management]], [[Agent 365 Business Analytics]], [[Agent Registry]], [[Agent Map]], [[Entra Agent ID]], [[Agent Governance]], [[Purview]], [[DLP]], [[Sensitivity Labels]], [[Viva Insights]], [[Dynamics 365]], [[Entra]], [[Intune]], [[Defender]]
+[[Transcription]], [[Power Platform]], [[Environments]], [[Power Platform Connectors]], [[Custom Connectors]], [[On-premises Data Gateway]], [[Power Platform Data Policies]], [[Dataverse]], [[Power Apps]], [[Power Automate]], [[SharePoint]], [[OneDrive]], [[Fabric IQ]], [[Agent 365]], [[Agent 365 Cost Management]], [[Agent 365 Business Analytics]], [[Agent Registry]], [[Agent Map]], [[Entra Agent ID]], [[Agent Governance]], [[Purview]], [[DLP]], [[Sensitivity Labels]], [[Viva Insights]], [[Dynamics 365]], [[Entra]], [[Intune]], [[Defender]], [[DSPM for AI]]
 
 Not tagged: structural hubs and placeholders (data sources, MCP servers, APIs, publishing channels, external solutions), and the hybrid intelligence cluster, which carries the Copilot+ PC tag instead.
 
@@ -676,6 +686,7 @@ Official Microsoft sources for each node (Microsoft Learn first, then Microsoft 
 - [[Microsoft Agents]]: [Agents built by Microsoft](https://support.microsoft.com/en-us/microsoft-365-copilot/agents-built-by-microsoft) · [Get started with Researcher](https://support.microsoft.com/microsoft-365-copilot/get-started-with-researcher-in-microsoft-365-copilot) · [Researcher agent FAQ](https://learn.microsoft.com/copilot/microsoft-365/faq-researcher)
 - [[Third-party Agents]]: [Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) · [Secure AI agents at scale with Agent 365](https://learn.microsoft.com/security/security-for-ai/agent-365-security)
 - [[Purview]]: [Purview protections for generative AI apps](https://learn.microsoft.com/purview/ai-microsoft-purview) · [Purview for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/purview/ai-m365-copilot) · [Information protection considerations for Copilot](https://learn.microsoft.com/en-us/purview/ai-m365-copilot-considerations)
+- [[DSPM for AI]]: [Learn about Data Security Posture Management for AI](https://learn.microsoft.com/purview/dspm-for-ai) · [Considerations for deploying DSPM for AI](https://learn.microsoft.com/purview/ai-microsoft-purview-considerations)
 - [[DLP]]: [Purview DLP for Microsoft 365 Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about) · [Purview for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/purview/ai-m365-copilot)
 - [[Sensitivity Labels]]: [Information protection considerations for Copilot](https://learn.microsoft.com/en-us/purview/ai-m365-copilot-considerations) · [Purview for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/purview/ai-m365-copilot)
 - [[SharePoint Advanced Management]]: [SharePoint Advanced Management overview](https://learn.microsoft.com/en-us/sharepoint/advanced-management) · [Get ready for Copilot with SharePoint Advanced Management](https://learn.microsoft.com/sharepoint/sharepoint-copilot-best-practices) · [Prevent oversharing in Microsoft 365 Copilot: blueprint](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing)

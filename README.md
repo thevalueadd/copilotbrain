@@ -21,7 +21,7 @@ The repository has two parts:
 
 [`brain/Microsoft_Copilot_Architecture_Map.md`](brain/Microsoft_Copilot_Architecture_Map.md) is the whole brain, in one Obsidian-style notes file with wikilinks and tags.
 
-- **139 nodes and 249 links.** They cover:
+- **140 nodes and 253 links.** They cover:
   - the Copilot app;
   - Copilot in Microsoft 365 apps;
   - Copilot Studio and Power Platform;
